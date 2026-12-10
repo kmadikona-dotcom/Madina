@@ -50,7 +50,6 @@ def page(i,theme,body,moon=False,extra=""):
 
 slides=[
  page(1,"cream","", extra='''<img src="girl3.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover;transform:translateY(130px);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%)">
-  <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(to bottom,rgba(247,243,236,0),rgba(247,243,236,.92) 60%)"></div>
   <div style="position:absolute;left:0;right:0;top:138px;display:flex;justify-content:center">
    <div style="background:rgba(247,243,236,.9);border-radius:32px;padding:26px 46px 24px;box-shadow:0 16px 40px rgba(31,43,40,.10);border-top:6px solid #E8742F">
     <div class=quote style="column-gap:20px;row-gap:4px">
