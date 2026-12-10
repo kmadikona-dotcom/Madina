@@ -58,6 +58,8 @@ body{{background:#333;display:flex;flex-wrap:wrap;gap:30px;padding:30px}}
 .la{{font:700 50px/1.45 Amiri;direction:rtl;color:#fff;min-width:190px;text-align:right}}
 .lt{{font:500 31px/1.2 Montserrat;color:#E6FAF5}}
 .lt b{{color:#A5E0D5}}
+.gift{{gap:24px 20px}}
+.gift span{{font:700 80px/1.5 Amiri;padding:0 30px;border-radius:26px}}
 .cta{{background:#fff;color:#175852;border-radius:30px;padding:26px 44px;font:700 40px Montserrat}}
 .chips{{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px}}
 .chips span{{font:700 54px Amiri;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(165,224,213,.4);border-radius:20px;padding:0 22px}}
@@ -70,11 +72,11 @@ def page(part,words,start):
 <div class="ar">{a}</div><div class="tr">({t})</div>
 <div class="ic"><svg viewBox="0 0 200 200">{DEFS}{CI[k]}</svg></div>
 <div class="{cls}">{r}</div><div class="sw">Листайте 👉</div></section>''')
-    rows=''.join(f'<div class="lr"><span class="la">{a}</span><span class="lt"><b>{t}</b> — {r}</span></div>' for a,t,r,k in words)
-    out.append(f'''<section class="s d" id="p{n}" style="gap:22px;padding:130px 60px 60px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
-<div class="big" style="font-size:74px;line-height:1.1">КАКОЕ СЛОВО<br><span class="pl">ТВОЁ ЛЮБИМОЕ?</span></div>
-<div class="it" style="font-size:42px">Оставь в комментариях 👇</div>
-<div class="list">{rows}</div></section>''')
+    chips=''.join(f'<span>{a}</span>' for a,*_ in words)
+    out.append(f'''<section class="s d" id="p{n}" style="gap:44px;padding:150px 60px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
+<div class="big" style="font-size:80px;line-height:1.15">КАКОЕ СЛОВО<br><span class="pl">ТЫ БЫ ПОДАРИЛ(А)</span><br>БЛИЗКОМУ ЧЕЛОВЕКУ?</div>
+<div class="chips gift">{chips}</div>
+<div class="it" style="font-size:44px">Напиши в комментариях 🤍</div></section>''')
     return f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Слова для души — часть {part}</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{''.join(out)}</body></html>'''
