@@ -37,6 +37,8 @@ body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;back
 .tile{background:#fff;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:0 12px 30px rgba(31,43,40,.12)}
 .tile img{width:100%;height:100%;object-fit:contain;display:block}
 .tile.wide{grid-column:1/3}
+.cut{display:flex;align-items:flex-end;justify-content:center;gap:24px;width:960px;margin-top:34px}
+.cut img{display:block;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(20,30,28,.28))}
 .hint{position:absolute;bottom:250px;left:0;right:0;text-align:center;font-weight:600;font-size:34px;color:var(--brand)}
 """
 
@@ -60,17 +62,17 @@ slides = [
  """, moon=True),
  page("cream", f"""
   <div class=h style="font-size:96px">Первая новость<br><span class=o>−30% на все книги</span></div>
-  <div class=tiles>
-   <div class="tile wide" style="height:350px;padding:0"><img src="img/p_arabic.jpg" style="object-fit:cover;object-position:center 48%"></div>
-   <div class=tile style="height:220px;padding:0"><img src="img/p_kids.jpg" style="transform:scale(1.1)"></div>
-   <div class=tile style="height:220px;padding:4px"><img src="img/p_juz.jpg"></div>
+  <div class=cut style="height:600px;position:relative;display:block">
+   <img src="img/c_arabic.png" style="position:absolute;left:40px;top:0;height:380px">
+   <img src="img/c_juz.png" style="position:absolute;right:40px;top:20px;height:330px">
+   <img src="img/c_kids.png" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:270px">
   </div>
   <div class=card>В честь <b>Дня независимости Казахстана</b> дарим вам скидку <span class=o style="color:#F7B183">30%</span> на ВСЕ наши книги 😍</div>
   <div class=t style="font-size:38px">Акция действует <span class=o>до&nbsp;16&nbsp;декабря включительно</span></div>
  """),
  page("cream", f"""
   <div class=h style="font-size:92px">Вторая новость<br><span class=o>Бестселлер снова<br>в наличии!</span></div>
-  <div class=tiles><div class="tile wide" style="height:440px;padding:6px"><img src="img/p_illus.jpg"></div></div>
+  <div class=cut style="height:470px"><img src="img/c_illus.png" style="height:470px"></div>
   <div class=card style="font-size:35px"><b>«Иллюстрированный таджвид»</b> — книга шейха доктора Аймана Рушди Сувейда, которую многие из вас так долго ждали</div>
   <div class=t style="font-size:35px">Количество ограничено — <b>всего 2&nbsp;000 экземпляров.</b><br>До&nbsp;16&nbsp;декабря — <span class=o>со скидкой 30%!</span></div>
  """),
@@ -91,10 +93,7 @@ slides = [
  """),
  page("green", f"""
   <div class=h style="font-size:96px">Станьте одним<br>из первых<br><span class=o>обладателей книги</span></div>
-  <div class=tiles style="grid-template-columns:0.78fr 1.22fr">
-   <div class=tile style="height:330px"><img src="img/p_cover.jpg"></div>
-   <div class=tile style="height:330px"><img src="img/p_spread.jpg"></div>
-  </div>
+  <div class=cut style="height:380px"><img src="img/c_cover.png" style="height:360px"><img src="img/c_spread.png" style="height:380px"></div>
   <div class=t style="font-size:40px">Тираж — <span class=o>всего 2&nbsp;000 экземпляров</span></div>
   <div class=t style="font-size:35px;margin-top:22px">Пусть эта книга станет ещё одним шагом на вашем пути к глубокому познанию Корана и совершенствованию его чтения</div>
  """),
