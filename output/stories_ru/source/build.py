@@ -5,10 +5,10 @@ OUT = pathlib.Path("/home/user/Madina/output/stories_ru")
 OUT.mkdir(parents=True, exist_ok=True)
 
 CSS = """
-@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=block');
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Amiri:wght@700&family=Noto+Color+Emoji&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,800;1,900&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{font-family:Montserrat,sans-serif;position:relative;background:var(--bg);color:var(--ink)}
+body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;background:var(--bg);color:var(--ink)}
 .cream{--bg:#F7F3EC;--ink:#1F2B28;--line:#ACADA7;--badge:#4F6F67;--brand:#555D59}
 .green{--bg:#4F6F67;--ink:#FFFFFF;--line:#8CA19C;--badge:#67837C;--brand:#D3DBD9}
 .top{position:absolute;top:240px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px}
@@ -31,6 +31,8 @@ body{font-family:Montserrat,sans-serif;position:relative;background:var(--bg);co
 .t{font-weight:600;font-size:40px;line-height:1.35;margin-top:34px}
 .t b{font-weight:800}
 .arrow{margin-top:34px;font-weight:700;font-size:40px;letter-spacing:6px;opacity:.95}
+.ar{font-family:Amiri,serif;font-weight:700;font-size:88px;line-height:1.25;padding-top:40px;direction:rtl;margin-bottom:6px}
+.card + .card{margin-top:18px}
 .hint{position:absolute;bottom:250px;left:0;right:0;text-align:center;font-weight:600;font-size:34px;color:var(--brand)}
 """
 
@@ -45,50 +47,46 @@ def img(name, h, pos="center"):
     return f'<div class=photo style="height:{h}px"><img src="img/{name}.jpg" style="object-position:{pos}"></div>'
 
 slides = [
- # 1 — тизер
  page("green", f"""
-  <div class=kicker>Ассаляму алейкум! Как вы?</div>
-  <div class=h style="font-size:100px">У нас для вас<br><span class=o>3 хорошие<br>новости</span></div>
-  {img("teacher", 470, "center 30%")}
+  <div class=ar>السَّلَامُ عَلَيْكُمْ</div>
+  <div class=kicker>Как у вас дела? 🤍</div>
+  <div class=h style="font-size:84px">У нас для вас сразу<br><span class=o>три прекрасные новости!</span></div>
+  {img("teacher", 380, "center 30%")}
   <div class=arrow>- - - - - - - - - - - - &gt;</div>
-  <div class=t style="margin-top:26px">Самую сильную расскажу <span class=o>в конце</span></div>
+  <div class=t style="margin-top:22px;font-size:38px">А самую неожиданную и долгожданную мы оставили <span class=o>напоследок</span> 🤫</div>
  """, moon=True),
- # 2 — новость 1
  page("cream", f"""
-  <div class=h style="font-size:96px">Новость №1<br><span class=o>−30% на все книги</span></div>
-  {img("stack", 450, "center 55%")}
-  <div class=card>В честь <b>Дня Независимости 16 декабря</b> — скидка <span class=o style="color:#F7B183">30%</span> на все наши книги</div>
-  <div class=t style="font-size:36px">Сколько книг взять — ограничений нет.<br>Себе и в подарок <span class=o>по выгодной цене</span></div>
+  <div class=h style="font-size:96px">Первая новость<br><span class=o>−30% на все книги</span></div>
+  {img("stack", 470, "center 55%")}
+  <div class=card>В честь <b>Дня независимости Казахстана</b> дарим вам скидку <span class=o style="color:#F7B183">30%</span> на ВСЕ наши книги 😍</div>
+  <div class=t style="font-size:38px">Акция действует <span class=o>до 16&nbsp;декабря включительно</span></div>
  """),
- # 3 — новость 2
  page("cream", f"""
-  <div class=h style="font-size:96px">Новость №2<br><span class=o>Бестселлер снова<br>в наличии</span></div>
-  {img("cover", 430, "center 45%")}
-  <div class=card>«Иллюстрированный таджвид | Көрнекі тәжуид» закончился — <b>мы его переиздали</b></div>
-  <div class=t style="font-size:35px">Ждали русскую версию? Тираж ограничен —<br>успейте <span class=o>со скидкой −30% до 16 декабря</span></div>
+  <div class=h style="font-size:92px">Вторая новость<br><span class=o>Бестселлер снова<br>в наличии!</span></div>
+  {img("cover", 380, "center 45%")}
+  <div class=card style="font-size:35px"><b>«Иллюстрированный таджвид»</b> — книга шейха доктора Аймана Рушди Сувейда, которую многие из вас так долго ждали</div>
+  <div class=t style="font-size:35px">Количество ограничено — <b>всего 2&nbsp;000 экземпляров.</b><br>До 16&nbsp;декабря — <span class=o>со скидкой 30%!</span></div>
  """),
- # 4 — тизер главной новости
  page("green", f"""
-  <div class=kicker>А теперь — самое важное</div>
-  <div class=h style="font-size:112px">Главная <span class=o>новость</span></div>
-  <div class=t style="margin-top:14px;font-size:38px">которую мы долго готовили</div>
-  {img("teaser", 460, "center 40%")}
-  <div class=t style="font-size:38px">Очень ответственный и по-настоящему исторический момент для нас</div>
-  <div class=t style="font-size:36px;margin-top:22px">Угадаете, что это? <span class=o>Подсказка уже на фото</span></div>
+  <div class=kicker>А теперь —</div>
+  <div class=h style="font-size:108px">наша <span class=o>главная</span><br>новость</div>
+  <div class=t style="margin-top:12px;font-size:38px">к которой мы так долго готовились…</div>
+  {img("teaser", 400, "center 40%")}
+  <div class=t style="font-size:37px">Для нашей команды это по-настоящему исторический и волнительный момент!</div>
+  <div class=t style="font-size:36px;margin-top:22px">Как думаете, что мы для вас подготовили?<br><span class=o>Небольшая подсказка уже на фото</span> 👀</div>
  """, moon=True),
- # 5 — новость 3
  page("cream", f"""
-  <div class=h style="font-size:96px">Новость №3<br><span class=o>У нас вышла<br>новая книга</span></div>
-  {img("newbook", 560, "center 62%")}
-  <div class=card>«Украшение чтения Корана» — <b>главная новость</b> нашей компании</div>
+  <div class=kicker style="color:#4F6F67;font-weight:800">Альхамдулиллях!</div>
+  <div class=h style="font-size:84px">Третья новость<br><span class=o>Вышла новая книга</span></div>
+  {img("newbook", 350, "center 66%")}
+  <div class=card style="font-size:32px;padding:30px 42px"><b>«Хильят ат-тилява»</b> («Украшение чтения Корана») — ценный труд, который позволит глубже познать тонкости искусства прекрасного чтения Корана</div>
+  <div class=card style="font-size:32px;padding:30px 42px">Не просто книга по таджвиду: она <b>глубоко и всесторонне</b> охватывает таджвид и науки Корана. Внутри — ответы <span class=o style="color:#F7B183">более чем на 80&nbsp;вопросов</span> о Коране</div>
  """),
- # 6 — скидка на новую книгу
  page("green", f"""
-  <div class=kicker>И на эту книгу тоже</div>
-  <div class=h style="font-size:130px"><span class=o>скидка −30%</span></div>
-  {img("pages", 600, "center 55%")}
-  <div class=t style="font-size:38px">Книга для тех, кто хочет, чтобы чтение Корана было <span class=o>красивым</span></div>
-  <div class=t style="font-size:36px;margin-top:22px">Предзаказ — пишите менеджеру</div>
+  <div class=h style="font-size:96px">Станьте одним<br>из первых<br><span class=o>обладателей книги</span></div>
+  {img("pages", 430, "center 55%")}
+  <div class=t style="font-size:40px">Тираж — <span class=o>всего 2&nbsp;000 экземпляров</span></div>
+  <div class=t style="font-size:35px;margin-top:22px">Пусть эта книга станет ещё одним шагом на вашем пути к глубокому познанию Корана и совершенствованию его чтения</div>
  """),
 ]
 
