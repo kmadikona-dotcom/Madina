@@ -50,18 +50,12 @@ def page(i,theme,body,moon=False,extra=""):
 
 slides=[
  page(1,"cream",f"""
-  <div style="margin-top:-40px"></div>
-  <div class=kick>Слова праведников</div>
-  <div class=quote>
+  <div class=quote style="margin-top:-700px">
    <div class=m>Раджаб</div><div class=d>—</div><div class=w>месяц посева</div>
    <div class=m>Шаабан</div><div class=d>—</div><div class=w>месяц полива</div>
    <div class=m>Рамадан</div><div class=d>—</div><div class=w>месяц урожая</div>
   </div>
-  <div class=rule></div>
-  <div class=t style="font-size:28px;font-weight:500;color:#555D59">Так говорил Абу Бакр аль-Балхи.<br>Это мудрость учёного, а не хадис.</div>
-  <div class=pill>ИБН РАДЖАБ · «ЛАТАИФ АЛЬ-МААРИФ»</div>
-  <div style="height:430px"></div>
- """, extra=f'<div style="position:absolute;left:0;right:0;bottom:0;height:620px;overflow:hidden;background:linear-gradient(to bottom,transparent 515px,#E9E1D2 515px)">{svg}</div>'),
+ """, extra='<img src="girl2.jpg" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:840px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 80%,transparent 98%);-webkit-mask-composite:source-in">'),
  page(2,"green",f"""
   <div class=kick style="color:#F28A4A">Дорогая сестра</div>
   <div class=h style="font-size:92px">Правильное окружение<br>влияет на наш иман<br><span class=o>гораздо сильнее,<br>чем мы думаем…</span></div>
