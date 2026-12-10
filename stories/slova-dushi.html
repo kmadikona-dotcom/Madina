@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Слова для души — сторис</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#175852; --dark:#042724; --mint:#A5E0D5; --mint2:#CFF1EA;
+    --white:#fff; --beige:#F4E9D4; --ink:#0B302C; --gold:#E9C46A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:Montserrat,sans-serif}
+  .story{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--white);background:var(--green)}
+  .story.dark{background:var(--dark)}
+  /* фоновый орнамент: восьмиконечные звёзды + точки */
+  .story::before{content:"";position:absolute;inset:0;opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g><circle cx='0' cy='0' r='4' fill='white'/><circle cx='180' cy='0' r='4' fill='white'/><circle cx='0' cy='180' r='4' fill='white'/><circle cx='180' cy='180' r='4' fill='white'/></svg>");
+    background-size:180px 180px}
+  .story::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.16),transparent 60%)}
+  .story > *{position:absolute;z-index:1}
+
+  /* общие элементы */
+  .brand{top:150px;left:0;right:0;text-align:center;font:600 30px Montserrat;letter-spacing:.32em;color:var(--mint);opacity:.85}
+  .pill{left:50%;transform:translateX(-50%);border:3px solid var(--mint);border-radius:60px;padding:14px 40px;
+    font:700 36px Montserrat;color:var(--mint);white-space:nowrap}
+  .counter{top:220px;left:80px;font:500 40px Oswald;letter-spacing:.1em;color:var(--mint)}
+  .rubric{top:220px;right:80px;font:700 40px Amiri;color:var(--mint)}
+  .ar{font-family:Amiri,serif;direction:rtl}
+  .title{left:0;right:0;text-align:center;font:700 150px/1 Oswald;text-transform:uppercase}
+  .plaque{display:inline-block;background:var(--white);color:var(--ink);padding:6px 34px 14px}
+  .plaque.mint{background:var(--mint)}
+  .ital{font:800 italic 62px/1.15 Montserrat;left:0;right:0;text-align:center}
+  .small{font:500 40px/1.35 Montserrat;left:0;right:0;text-align:center;color:var(--mint2)}
+  .star{color:var(--mint);font-size:70px}
+  .tap{bottom:220px;left:0;right:0;text-align:center;font:600 34px Montserrat;color:var(--mint)}
+
+  /* карточка с картинкой */
+  .card{left:140px;right:140px;top:470px;height:700px;background:var(--beige);border-radius:48px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .card svg{width:440px;height:440px}
+
+  /* зона под стикер Instagram */
+  .zone{left:140px;right:140px;border:4px dashed rgba(165,224,213,.55);border-radius:40px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font:600 32px/1.3 Montserrat;color:rgba(165,224,213,.8)}
+  .zone .mock{display:none}
+  /* превью: показываем макет стикера */
+  body.preview .zone{border:none}
+  body.preview .zone .hint{display:none}
+  body.preview .zone .mock{display:block;width:100%}
+  .sticker{background:#fff;border-radius:36px;color:#111;padding:36px 40px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left}
+  .sticker .q{font:700 40px Montserrat;margin-bottom:26px;text-align:center}
+  .opt{display:flex;align-items:center;gap:22px;background:#f1f1f1;border-radius:24px;padding:16px 26px;margin-top:16px;font:600 34px Montserrat}
+  .opt .l{width:54px;height:54px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font:700 28px Montserrat}
+  .opt .w{font:700 52px Amiri;direction:rtl}
+  .opt.ok{background:#3ec46d;color:#fff}.opt.ok .l{background:#fff;color:#3ec46d}
+  .poll{display:flex;gap:0;border-radius:24px;overflow:hidden;border:2px solid #e5e5e5}
+  .poll div{flex:1;text-align:center;padding:26px 10px;font:700 54px Amiri}
+  .poll div+div{border-left:2px solid #e5e5e5}
+  .slider .bar{height:16px;border-radius:8px;background:linear-gradient(90deg,#A5E0D5,#175852);position:relative;margin:40px 10px 20px}
+  .slider .bar span{position:absolute;left:35%;top:50%;transform:translate(-50%,-50%);font-size:84px}
+  .qbox{background:linear-gradient(135deg,#175852,#2c8a7f);color:#fff;text-align:center}
+  .qbox .in{background:#fff;color:#999;border-radius:22px;padding:28px;font:500 34px Montserrat;margin-top:10px}
+  .link{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#175852;border-radius:24px;padding:24px 40px;font:700 38px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+
+  /* разбор слова */
+  .big-ar{left:0;right:0;text-align:center;font:700 230px/1.2 Amiri;direction:rtl}
+  .translit{left:0;right:0;text-align:center;font:600 italic 52px Montserrat;color:var(--mint)}
+  .table{left:110px;right:110px;background:rgba(255,255,255,.08);border:2px solid rgba(165,224,213,.35);border-radius:40px;padding:20px 50px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:2px solid rgba(165,224,213,.2)}
+  .row:last-child{border-bottom:none}
+  .row .ru{font:600 40px/1.3 Montserrat;color:var(--white);max-width:520px}
+  .row .ru b{color:var(--mint)}
+  .row .a{font:700 84px Amiri;direction:rtl;color:var(--white)}
+  .note{left:110px;right:110px;background:var(--mint);color:var(--ink);border-radius:30px;padding:30px 40px;font:600 36px/1.35 Montserrat}
+  .note .ar{font-size:50px;font-weight:700}
+
+  /* ПОТОКОВАЯ ВЁРСТКА: блоки идут друг под другом и не перекрываются */
+  .story{display:flex;flex-direction:column;justify-content:center;gap:34px;padding:320px 0 260px}
+  .story > *{position:relative}
+  .story > .brand,.story > .counter,.story > .rubric,.story > .star,.story > .tap{position:absolute}
+  .story > .pill{align-self:center;transform:none;left:auto}
+  .story > .title,.story > .ital,.story > .small,.story > .big-ar,.story > .translit{left:auto;right:auto}
+  .story > .card{left:auto;right:auto;top:auto;margin:0 140px;flex:none}
+  .story > .zone{left:auto;right:auto;margin:0 140px;flex:none}
+  .story > .table,.story > .note{left:auto;right:auto;margin:0 110px}
+  .story > .ar{left:auto;right:auto}
+  .story > .big-ar{font:700 150px/1.65 Amiri}
+  .story > .translit{font-size:44px;margin:0 60px}
+  .story .row{padding:10px 0}
+  .story.dark{gap:20px;padding-top:290px}
+  .story > .note{font-size:32px;padding:24px 36px}
+  .story .row .a{font-size:72px}
+  .story > .ar{margin:40px 0 24px}
+  .story > .pill{margin-bottom:30px}
+  .story > .note{line-height:1.75}
+  .story > .note .ar{font-size:42px}
+  .story > .card{height:540px}
+  .story > .card svg{width:380px;height:380px}
+  /* режим «пусто»: место под стикер остаётся пустым */
+  body.blank .zone{border:none}
+  body.blank .zone .hint,body.blank .zone .mock{display:none}
+</style><style>.story > .card{height:560px;margin:0 160px;border-radius:50%;width:560px;align-self:center}
+.story.dark > .card{height:400px;width:400px}
+.story > .ar{text-align:center;align-self:stretch}
+.story.dark{gap:16px}
+.story > .card svg{width:400px;height:400px}
+.story.dark > .card svg{width:300px;height:300px}</style></head><body>
+<section class="story dark" id="s1"><div class="counter">01 / 11</div><div class="pill">СЛОВА ДЛЯ ДУШИ</div>
+<div class="ar" style="font:700 150px/1.6 Amiri;color:#fff">كَلِمَاتٌ لِلْقَلْبِ</div>
+<div class="title" style="font-size:110px;line-height:1.1">КАКОЕ СЛОВО<br><span class="plaque mint">НУЖНО ТЕБЕ</span><br>СЕГОДНЯ?</div>
+<div class="small" style="margin-top:20px">Угадай значение — и найди своё 🤍</div>
+<div class="tap">Жми на экран, чтобы начать 👆</div></section>
+<section class="story" id="s2"><div class="counter">02 / 11</div><div class="rubric">مَا مَعْنَى؟</div>
+<div class="title" style="font-size:90px">ЧТО ЗНАЧИТ СЛОВО?</div>
+<div class="ar" style="font:700 170px/1.6 Amiri;color:#fff">صَبْر</div>
+<div class="zone" style="height:560px"><div class="hint">Стикер «ВИКТОРИНА»<br>Свет · Терпение · Надежда<br>(верный: Терпение)</div><div class="mock"><div class="sticker"><div class="q">Что значит «Сабр»?</div><div class="opt"><span class="l">A</span><span style="font:600 36px Montserrat">Свет</span></div><div class="opt ok"><span class="l">B</span><span style="font:600 36px Montserrat">Терпение</span></div><div class="opt"><span class="l">C</span><span style="font:600 36px Montserrat">Надежда</span></div></div></div></div></section>
+<section class="story dark" id="s3"><div class="counter">03 / 11</div><div class="pill">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+<div class="card"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4F5EC"/><stop offset="1" stop-color="#8FD9C8"/></linearGradient>
+<linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D0"/><stop offset="1" stop-color="#FFC199"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0E7"/><stop offset="1" stop-color="#FFA9BC"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFD36E"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#B5DBFF"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E9FF"/><stop offset="1" stop-color="#C9B6F5"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CFA4"/><stop offset="1" stop-color="#D9A36F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF6C9" stop-opacity="1"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="100" cy="190" rx="58" ry="8.120000000000001" fill="#2F4B47" opacity=".10"/><rect x="46" y="18" width="108" height="16" rx="8" fill="url(#wood)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><rect x="46" y="166" width="108" height="16" rx="8" fill="url(#wood)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M60 34C60 80 92 88 92 100C92 112 60 120 60 166H140C140 120 108 112 108 100C108 88 140 80 140 34Z" fill="#fff" fill-opacity=".85" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 46H130Q126 74 100 88Q74 74 70 46Z" fill="url(#butter)"/><path d="M66 162Q100 120 134 162Z" fill="url(#butter)"/><path d="M85.75 58 q3.75 3.75 7.5 0" fill="none" stroke="#2F4B47" stroke-width="2.625" stroke-linecap="round"/><path d="M106.75 58 q3.75 3.75 7.5 0" fill="none" stroke="#2F4B47" stroke-width="2.625" stroke-linecap="round"/><path d="M95.5 64.0 q4.5 4.5 9.0 0" fill="none" stroke="#2F4B47" stroke-width="2.4000000000000004" stroke-linecap="round"/><ellipse cx="82.0" cy="64.75" rx="4.5" ry="2.7" fill="#FF9FB2" opacity=".7"/><ellipse cx="118.0" cy="64.75" rx="4.5" ry="2.7" fill="#FF9FB2" opacity=".7"/><ellipse cx="76" cy="120" rx="5" ry="14" fill="#fff" opacity=".65" transform="rotate(0 76 120)"/><path d="M170 31Q171.62 38.38 179 40Q171.62 41.62 170 49Q168.38 41.62 161 40Q168.38 38.38 170 31Z" fill="#FFD36E"/><path d="M28 82Q29.44 88.56 36 90Q29.44 91.44 28 98Q26.56 91.44 20 90Q26.56 88.56 28 82Z" fill="#FFA9BC"/></svg></div>
+<div class="big-ar" style="font-size:120px;line-height:1.5">صَبْر</div>
+<div class="translit">(Сабр)</div>
+<div class="title" style="font-size:76px"><span class="plaque">ТЕРПЕНИЕ</span></div>
+<div class="note">Терпение — это не ждать, а сохранять сердце спокойным, пока ждёшь.</div>
+<div class="zone" style="height:270px"><div class="hint">Стикер: см. текст в чате</div><div class="mock"><div class="sticker"><div class="q">Тебе сейчас нужно терпение?</div><div class="poll"><div style="font:700 36px Montserrat">Да 🤲</div><div style="font:700 36px Montserrat">Очень 🥹</div></div></div></div></div></section>
+<section class="story" id="s4"><div class="counter">04 / 11</div><div class="rubric">مَا مَعْنَى؟</div>
+<div class="title" style="font-size:90px">ЧТО ЗНАЧИТ СЛОВО?</div>
+<div class="ar" style="font:700 170px/1.6 Amiri;color:#fff">نُور</div>
+<div class="zone" style="height:560px"><div class="hint">Стикер «ВИКТОРИНА»<br>Свет · Мудрость · Милость<br>(верный: Свет)</div><div class="mock"><div class="sticker"><div class="q">Что значит «Нур»?</div><div class="opt ok"><span class="l">A</span><span style="font:600 36px Montserrat">Свет</span></div><div class="opt"><span class="l">B</span><span style="font:600 36px Montserrat">Мудрость</span></div><div class="opt"><span class="l">C</span><span style="font:600 36px Montserrat">Милость</span></div></div></div></div></section>
+<section class="story dark" id="s5"><div class="counter">05 / 11</div><div class="pill">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+<div class="card"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4F5EC"/><stop offset="1" stop-color="#8FD9C8"/></linearGradient>
+<linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D0"/><stop offset="1" stop-color="#FFC199"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0E7"/><stop offset="1" stop-color="#FFA9BC"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFD36E"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#B5DBFF"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E9FF"/><stop offset="1" stop-color="#C9B6F5"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CFA4"/><stop offset="1" stop-color="#D9A36F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF6C9" stop-opacity="1"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+</defs><circle cx="100" cy="112" r="80" fill="url(#glow)"/><ellipse cx="100" cy="190" rx="50" ry="7.000000000000001" fill="#2F4B47" opacity=".10"/><circle cx="100" cy="20" r="9" fill="none" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M70 50Q100 24 130 50Z" fill="url(#mint)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M66 50H134L124 156H76Z" fill="#FFF8E1" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M76 50L80 156M124 50L120 156" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" opacity=".4"/><path d="M100 70q-22 30 0 52q22-22 0-52z" fill="url(#butter)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="91.6" cy="104" rx="2.76" ry="3.5999999999999996" fill="#2F4B47"/><circle cx="92.55999999999999" cy="102.68" r="1.08" fill="#fff"/><ellipse cx="108.4" cy="104" rx="2.76" ry="3.5999999999999996" fill="#2F4B47"/><circle cx="109.36" cy="102.68" r="1.08" fill="#fff"/><path d="M96.4 108.8 q3.5999999999999996 3.5999999999999996 7.199999999999999 0" fill="none" stroke="#2F4B47" stroke-width="1.92" stroke-linecap="round"/><ellipse cx="85.6" cy="109.4" rx="3.5999999999999996" ry="2.16" fill="#FF9FB2" opacity=".7"/><ellipse cx="114.4" cy="109.4" rx="3.5999999999999996" ry="2.16" fill="#FF9FB2" opacity=".7"/><rect x="70" y="156" width="60" height="18" rx="6" fill="url(#mint)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 50Q37.8 58.2 46 60Q37.8 61.8 36 70Q34.2 61.8 26 60Q34.2 58.2 36 50Z" fill="#FFD36E"/><path d="M166 60Q168.16 69.84 178 72Q168.16 74.16 166 84Q163.84 74.16 154 72Q163.84 69.84 166 60Z" fill="#FFD36E"/><path d="M160 143Q161.26 148.74 167 150Q161.26 151.26 160 157Q158.74 151.26 153 150Q158.74 148.74 160 143Z" fill="#FFA9BC"/></svg></div>
+<div class="big-ar" style="font-size:120px;line-height:1.5">نُور</div>
+<div class="translit">(Нур)</div>
+<div class="title" style="font-size:76px"><span class="plaque">СВЕТ</span></div>
+<div class="note">Одно из прекрасных имён Аллаха — <span class="ar">النُّور</span> (ан-Нур), «Свет».</div>
+<div class="zone" style="height:230px"><div class="hint">Стикер: см. текст в чате</div><div class="mock"><div class="sticker slider" style="padding:24px 40px"><div class="q" style="margin:0">Сколько света в твоём дне?</div><div class="bar"><span>✨</span></div></div></div></div></section>
+<section class="story" id="s6"><div class="counter">06 / 11</div><div class="rubric">مَا مَعْنَى؟</div>
+<div class="title" style="font-size:90px">ЧТО ЗНАЧИТ СЛОВО?</div>
+<div class="ar" style="font:700 170px/1.6 Amiri;color:#fff">سَكِينَة</div>
+<div class="zone" style="height:560px"><div class="hint">Стикер «ВИКТОРИНА»<br>Благодарность · Прощение · Умиротворение<br>(верный: Умиротворение)</div><div class="mock"><div class="sticker"><div class="q">Что значит «Сакина»?</div><div class="opt"><span class="l">A</span><span style="font:600 36px Montserrat">Благодарность</span></div><div class="opt"><span class="l">B</span><span style="font:600 36px Montserrat">Прощение</span></div><div class="opt ok"><span class="l">C</span><span style="font:600 36px Montserrat">Умиротворение</span></div></div></div></div></section>
+<section class="story dark" id="s7"><div class="counter">07 / 11</div><div class="pill">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+<div class="card"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4F5EC"/><stop offset="1" stop-color="#8FD9C8"/></linearGradient>
+<linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D0"/><stop offset="1" stop-color="#FFC199"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0E7"/><stop offset="1" stop-color="#FFA9BC"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFD36E"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#B5DBFF"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E9FF"/><stop offset="1" stop-color="#C9B6F5"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CFA4"/><stop offset="1" stop-color="#D9A36F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF6C9" stop-opacity="1"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="100" cy="186" rx="70" ry="9.8" fill="#2F4B47" opacity=".10"/><path d="M37.5 175.0a27.5 27.5 0 0 1 7.5 -50.0a37.5 37.5 0 0 1 65.0 -15.0a30.0 30.0 0 0 1 50.0 20.0a25.0 25.0 0 0 1 2.5 45.0Z" fill="#fff" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M116 22a58 58 0 1 0 50 92a48 48 0 1 1 -50 -92z" fill="url(#butter)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="74" cy="60" rx="8" ry="16" fill="#fff" opacity=".65" transform="rotate(30 74 60)"/><path d="M66.9 92 q4.5 4.5 9.0 0" fill="none" stroke="#2F4B47" stroke-width="3.15" stroke-linecap="round"/><path d="M92.1 92 q4.5 4.5 9.0 0" fill="none" stroke="#2F4B47" stroke-width="3.15" stroke-linecap="round"/><path d="M78.6 99.2 q5.4 5.4 10.8 0" fill="none" stroke="#2F4B47" stroke-width="2.8800000000000003" stroke-linecap="round"/><ellipse cx="62.4" cy="100.1" rx="5.4" ry="3.24" fill="#FF9FB2" opacity=".7"/><ellipse cx="105.6" cy="100.1" rx="5.4" ry="3.24" fill="#FF9FB2" opacity=".7"/><path d="M160 28Q162.16 37.84 172 40Q162.16 42.16 160 52Q157.84 42.16 148 40Q157.84 37.84 160 28Z" fill="#FFD36E"/><path d="M30 44Q31.44 50.56 38 52Q31.44 53.44 30 60Q28.56 53.44 22 52Q28.56 50.56 30 44Z" fill="#C9B6F5"/><path d="M170 85Q171.26 90.74 177 92Q171.26 93.26 170 99Q168.74 93.26 163 92Q168.74 90.74 170 85Z" fill="#FFD36E"/><text x="140" y="72" font-family="Montserrat" font-weight="800" font-size="22" fill="#9C86E0">z</text><text x="152" y="58" font-family="Montserrat" font-weight="800" font-size="16" fill="#9C86E0">z</text></svg></div>
+<div class="big-ar" style="font-size:120px;line-height:1.5">سَكِينَة</div>
+<div class="translit">(Сакина)</div>
+<div class="title" style="font-size:76px"><span class="plaque">УМИРОТВОРЕНИЕ</span></div>
+<div class="note">Сакина — тихий покой, который Аллах ниспосылает в сердца верующих.</div>
+<div class="zone" style="height:270px"><div class="hint">Стикер: см. текст в чате</div><div class="mock"><div class="sticker"><div class="q">Тебе знакомо это чувство?</div><div class="poll"><div style="font:700 36px Montserrat">Да 🤍</div><div style="font:700 36px Montserrat">Ищу его 🌙</div></div></div></div></div></section>
+<section class="story" id="s8"><div class="counter">08 / 11</div><div class="rubric">مَا مَعْنَى؟</div>
+<div class="title" style="font-size:90px">ЧТО ЗНАЧИТ СЛОВО?</div>
+<div class="ar" style="font:700 170px/1.6 Amiri;color:#fff">أَمَل</div>
+<div class="zone" style="height:560px"><div class="hint">Стикер «ВИКТОРИНА»<br>Надежда · Скромность · Нежность<br>(верный: Надежда)</div><div class="mock"><div class="sticker"><div class="q">Что значит «Амаль»?</div><div class="opt ok"><span class="l">A</span><span style="font:600 36px Montserrat">Надежда</span></div><div class="opt"><span class="l">B</span><span style="font:600 36px Montserrat">Скромность</span></div><div class="opt"><span class="l">C</span><span style="font:600 36px Montserrat">Нежность</span></div></div></div></div></section>
+<section class="story dark" id="s9"><div class="counter">09 / 11</div><div class="pill">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+<div class="card"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4F5EC"/><stop offset="1" stop-color="#8FD9C8"/></linearGradient>
+<linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D0"/><stop offset="1" stop-color="#FFC199"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0E7"/><stop offset="1" stop-color="#FFA9BC"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFD36E"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#B5DBFF"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E9FF"/><stop offset="1" stop-color="#C9B6F5"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CFA4"/><stop offset="1" stop-color="#D9A36F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF6C9" stop-opacity="1"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="100" cy="190" rx="80" ry="11.200000000000001" fill="#2F4B47" opacity=".10"/><path d="M30 160a70 70 0 0 1 140 0" fill="none" stroke="#FFA9BC" stroke-width="12" stroke-linecap="round"/><path d="M42 160a58 58 0 0 1 116 0" fill="none" stroke="#FFD36E" stroke-width="12" stroke-linecap="round"/><path d="M54 160a46 46 0 0 1 92 0" fill="none" stroke="#8FD9C8" stroke-width="12" stroke-linecap="round"/><path d="M66 160a34 34 0 0 1 68 0" fill="none" stroke="#B5DBFF" stroke-width="12" stroke-linecap="round"/><path d="M22.0 162.0a13.2 13.2 0 0 1 3.5999999999999996 -24.0a18.0 18.0 0 0 1 31.2 -7.199999999999999a14.399999999999999 14.399999999999999 0 0 1 24.0 9.6a12.0 12.0 0 0 1 1.2 21.599999999999998Z" fill="#fff" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M122.0 162.0a13.2 13.2 0 0 1 3.5999999999999996 -24.0a18.0 18.0 0 0 1 31.2 -7.199999999999999a14.399999999999999 14.399999999999999 0 0 1 24.0 9.6a12.0 12.0 0 0 1 1.2 21.599999999999998Z" fill="#fff" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="44.3" cy="154" rx="2.53" ry="3.3000000000000003" fill="#2F4B47"/><circle cx="45.18" cy="152.79" r="0.9900000000000001" fill="#fff"/><ellipse cx="59.7" cy="154" rx="2.53" ry="3.3000000000000003" fill="#2F4B47"/><circle cx="60.580000000000005" cy="152.79" r="0.9900000000000001" fill="#fff"/><path d="M48.7 158.4 q3.3000000000000003 3.3000000000000003 6.6000000000000005 0" fill="none" stroke="#2F4B47" stroke-width="1.7600000000000002" stroke-linecap="round"/><ellipse cx="38.8" cy="158.95" rx="3.3000000000000003" ry="1.9800000000000002" fill="#FF9FB2" opacity=".7"/><ellipse cx="65.2" cy="158.95" rx="3.3000000000000003" ry="1.9800000000000002" fill="#FF9FB2" opacity=".7"/><ellipse cx="144.3" cy="154" rx="2.53" ry="3.3000000000000003" fill="#2F4B47"/><circle cx="145.18" cy="152.79" r="0.9900000000000001" fill="#fff"/><ellipse cx="159.7" cy="154" rx="2.53" ry="3.3000000000000003" fill="#2F4B47"/><circle cx="160.57999999999998" cy="152.79" r="0.9900000000000001" fill="#fff"/><path d="M148.7 158.4 q3.3000000000000003 3.3000000000000003 6.6000000000000005 0" fill="none" stroke="#2F4B47" stroke-width="1.7600000000000002" stroke-linecap="round"/><ellipse cx="138.8" cy="158.95" rx="3.3000000000000003" ry="1.9800000000000002" fill="#FF9FB2" opacity=".7"/><ellipse cx="165.2" cy="158.95" rx="3.3000000000000003" ry="1.9800000000000002" fill="#FF9FB2" opacity=".7"/><path d="M100 28Q102.16 37.84 112 40Q102.16 42.16 100 52Q97.84 42.16 88 40Q97.84 37.84 100 28Z" fill="#FFD36E"/><path d="M30 52Q31.44 58.56 38 60Q31.44 61.44 30 68Q28.56 61.44 22 60Q28.56 58.56 30 52Z" fill="#C9B6F5"/></svg></div>
+<div class="big-ar" style="font-size:120px;line-height:1.5">أَمَل</div>
+<div class="translit">(Амаль)</div>
+<div class="title" style="font-size:76px"><span class="plaque">НАДЕЖДА</span></div>
+<div class="note">Даже после самой долгой ночи приходит рассвет.</div>
+<div class="zone" style="height:230px"><div class="hint">Стикер: см. текст в чате</div><div class="mock"><div class="sticker slider" style="padding:24px 40px"><div class="q" style="margin:0">Сколько надежды у тебя сейчас?</div><div class="bar"><span>🌈</span></div></div></div></div></section>
+<section class="story" id="s10"><div class="counter">10 / 11</div><div class="title" style="font-size:96px;line-height:1.1">А КАКОЕ<br><span class="plaque">ТВОЁ СЛОВО</span><br>НА СЕГОДНЯ?</div>
+<div class="card"><svg viewBox="0 0 200 200"><defs>
+<linearGradient id="mint" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D4F5EC"/><stop offset="1" stop-color="#8FD9C8"/></linearGradient>
+<linearGradient id="peach" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE6D0"/><stop offset="1" stop-color="#FFC199"/></linearGradient>
+<linearGradient id="pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE0E7"/><stop offset="1" stop-color="#FFA9BC"/></linearGradient>
+<linearGradient id="butter" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C4"/><stop offset="1" stop-color="#FFD36E"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF5FF"/><stop offset="1" stop-color="#B5DBFF"/></linearGradient>
+<linearGradient id="lav" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0E9FF"/><stop offset="1" stop-color="#C9B6F5"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2CFA4"/><stop offset="1" stop-color="#D9A36F"/></linearGradient>
+<radialGradient id="glow"><stop offset="0" stop-color="#FFF6C9" stop-opacity="1"/><stop offset="1" stop-color="#FFF6C9" stop-opacity="0"/></radialGradient>
+</defs><ellipse cx="100" cy="186" rx="62" ry="8.680000000000001" fill="#2F4B47" opacity=".10"/><path d="M32.5 167.0a29.700000000000003 29.700000000000003 0 0 1 8.100000000000001 -54.0a40.5 40.5 0 0 1 70.2 -16.200000000000003a32.400000000000006 32.400000000000006 0 0 1 54.0 21.6a27.0 27.0 0 0 1 2.7 48.6Z" fill="#fff" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 139.5C40.0 102.0 45.0 52.0 75.0 49.5C90.0 48.25 100 59.5 100 69.5C100 59.5 110.0 48.25 125.0 49.5C155.0 52.0 160.0 102.0 100 139.5Z" fill="url(#pink)" stroke="#2F4B47" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="76" cy="72" rx="8" ry="13" fill="#fff" opacity=".65" transform="rotate(-30 76 72)"/><path d="M81 96 q5 5 10 0" fill="none" stroke="#2F4B47" stroke-width="3.5" stroke-linecap="round"/><path d="M109 96 q5 5 10 0" fill="none" stroke="#2F4B47" stroke-width="3.5" stroke-linecap="round"/><path d="M94 104 q6 6 12 0" fill="none" stroke="#2F4B47" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="76" cy="105" rx="6" ry="3.6" fill="#FF9FB2" opacity=".7"/><ellipse cx="124" cy="105" rx="6" ry="3.6" fill="#FF9FB2" opacity=".7"/><path d="M36 30Q37.8 38.2 46 40Q37.8 41.8 36 50Q34.2 41.8 26 40Q34.2 38.2 36 30Z" fill="#8FD9C8"/><path d="M166 34Q168.16 43.84 178 46Q168.16 48.16 166 58Q163.84 48.16 154 46Q163.84 43.84 166 34Z" fill="#FFD36E"/></svg></div>
+<div class="zone" style="height:300px"><div class="hint">Стикер «ОПРОС»: سَكِينَة / بَرَكَة</div><div class="mock"><div class="sticker"><div class="q">Выбери слово дня</div><div class="poll"><div style="font:700 52px Amiri">سَكِينَة</div><div style="font:700 52px Amiri">بَرَكَة</div></div></div></div></div></section>
+<section class="story dark" id="s11"><div class="counter">11 / 11</div><div class="title" style="font-size:100px;line-height:1.1">ВСЕ 22 СЛОВА<br><span class="plaque mint">В НОВОМ ПОСТЕ</span></div>
+<div class="ital">с милыми картинками 🤍</div>
+<div class="zone" style="height:420px"><div class="hint">Сюда — репост новой публикации<br>(кнопка «Поделиться» → «Добавить в историю»)</div><div class="mock"><div class="sticker" style="text-align:center;font:700 40px Montserrat;padding:120px 40px">📮 ваш пост</div></div></div>
+<div class="small" style="color:#fff;font-weight:600">Открыта предзапись на курс арабского</div>
+<div class="zone" style="height:150px"><div class="hint">Стикер «ССЫЛКА» → wa.me</div><div class="mock"><div style="text-align:center"><span class="link">🔗 ЗАПИСАТЬСЯ</span></div></div></div></section>
+</body></html>
