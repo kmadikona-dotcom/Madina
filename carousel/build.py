@@ -39,8 +39,8 @@ body{{background:#333;display:flex;flex-wrap:wrap;gap:30px;padding:30px}}
 .sw{{position:absolute!important;bottom:56px;right:64px;font:500 30px Montserrat;color:#6f8a85}}
 .ar{{font:700 180px/1.75 Amiri;direction:rtl;color:#2F5D56;margin-top:-40px}}
 .tr{{font:500 54px Montserrat;color:#2F5D56;margin-top:-30px}}
-.ic{{width:420px;height:420px;border-radius:50%;background:{B};display:flex;align-items:center;justify-content:center;flex:none}}
-.ic svg{{width:290px;height:290px}}
+.ic{{width:460px;height:460px;border-radius:50%;background:{B};display:flex;align-items:center;justify-content:center;flex:none}}
+.ic svg{{width:380px;height:380px}}
 .ru{{font:600 58px/1.25 Montserrat;text-align:center;max-width:900px}}
 .ru.long{{font-size:46px}}
 .d{{background:#175852;color:#fff}}
@@ -51,36 +51,35 @@ body{{background:#333;display:flex;flex-wrap:wrap;gap:30px;padding:30px}}
 .it{{font:800 italic 56px/1.2 Montserrat;text-align:center;color:{M}}}
 .pill{{border:3px solid {M};border-radius:60px;padding:14px 40px;font:700 34px Montserrat;color:{M}}}
 .sm{{font:500 40px/1.4 Montserrat;text-align:center;color:#CFF1EA}}
+
+.list{{width:100%;background:rgba(255,255,255,.07);border:2px solid rgba(165,224,213,.35);border-radius:30px;padding:10px 34px}}
+.lr{{display:flex;align-items:center;gap:26px;padding:4px 0;border-bottom:1px solid rgba(165,224,213,.2)}}
+.lr:last-child{{border-bottom:none}}
+.la{{font:700 50px/1.45 Amiri;direction:rtl;color:#fff;min-width:190px;text-align:right}}
+.lt{{font:500 31px/1.2 Montserrat;color:#E6FAF5}}
+.lt b{{color:#A5E0D5}}
 .cta{{background:#fff;color:#175852;border-radius:30px;padding:26px 44px;font:700 40px Montserrat}}
 .chips{{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px}}
 .chips span{{font:700 54px Amiri;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(165,224,213,.4);border-radius:20px;padding:0 22px}}
 '''
 def page(part,words,start):
-    n=len(words)+2; out=[]
-    out.append(f'''<section class="s d" id="p1"><div class="h">@global_arabic</div><div class="n">01 / {n:02d}</div>
-<div class="pill">ЧАСТЬ {part} · {len(words)} СЛОВ</div>
-<div class="ar" style="color:#fff;font-size:150px;margin:0">كَلِمَاتٌ لِلْقَلْبِ</div>
-<div class="big"><span class="pl">СЛОВА</span><br>ДЛЯ ДУШИ</div>
-<div class="it">Жанға арналған сөздер</div>
-<div class="sm">Красивые арабские слова,<br>которые наполняют сердце</div>
-<div class="sw">Листайте 👉</div></section>''')
+    n=len(words)+1; out=[]
     for i,(a,t,r,k) in enumerate(words):
         cls='ru long' if len(r)>24 else 'ru'
-        out.append(f'''<section class="s" id="p{i+2}"><div class="h">@global_arabic</div><div class="n">{i+2:02d} / {n:02d}</div>
+        out.append(f'''<section class="s" id="p{i+1}"><div class="h">@global_arabic</div><div class="n">{i+1:02d} / {n:02d}</div>
 <div class="ar">{a}</div><div class="tr">({t})</div>
-<div class="ic"><svg viewBox="0 0 200 200">{I[k]}</svg></div>
+<div class="ic"><svg viewBox="0 0 200 200">{DEFS}{CI[k]}</svg></div>
 <div class="{cls}">{r}</div><div class="sw">Листайте 👉</div></section>''')
-    chips=''.join(f'<span>{a}</span>' for a,*_ in words)
-    out.append(f'''<section class="s d" id="p{n}"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
-<div class="big" style="font-size:110px">КАКОЕ СЛОВО<br><span class="pl">ТВОЁ?</span></div>
-<div class="chips">{chips}</div>
-<div class="it" style="font-size:46px">Напиши в комментариях 👇</div>
-<div class="sm" style="font-size:36px">Сохрани 📌 и отправь тому, кто дорог</div>
-<div class="cta">Предзапись на курс — ссылка в шапке</div></section>''')
+    rows=''.join(f'<div class="lr"><span class="la">{a}</span><span class="lt"><b>{t}</b> — {r}</span></div>' for a,t,r,k in words)
+    out.append(f'''<section class="s d" id="p{n}" style="gap:22px;padding:130px 60px 60px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
+<div class="big" style="font-size:74px;line-height:1.1">КАКОЕ СЛОВО<br><span class="pl">ТВОЁ ЛЮБИМОЕ?</span></div>
+<div class="it" style="font-size:42px">Оставь в комментариях 👇</div>
+<div class="list">{rows}</div></section>''')
     return f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Слова для души — часть {part}</title>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>{''.join(out)}</body></html>'''
 import os
+from cute_icons import I as CI, DEFS
 d=os.path.dirname(os.path.abspath(__file__))
 open(f'{d}/slova-dlya-dushi-1.html','w').write(page(1,W[:11],0))
 open(f'{d}/slova-dlya-dushi-2.html','w').write(page(2,W[11:],11))
