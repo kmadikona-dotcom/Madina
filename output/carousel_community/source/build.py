@@ -74,7 +74,7 @@ slides=[
   </ul>
  """),
  page(4,"cream",f"""
-  <div class=h style="font-size:76px">Именно поэтому<br>мы создали<br><span class=o>женское пространство</span></div>
+  <div class=h style="font-size:76px">Именно поэтому<br>мы открыли<br><span class=o>женское пространство</span></div>
   <div class=card style="margin-top:40px">где каждая сестра может <b>духовно расти</b>, <b>получать знания</b> и <b>чувствовать поддержку</b></div>
  """),
  page(5,"green",f"""
