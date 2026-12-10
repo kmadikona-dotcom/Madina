@@ -56,7 +56,7 @@ slides = [
  page("green", f"""
   <div class=ar>السَّلَامُ عَلَيْكُمْ</div>
   <div class=kicker>Как у вас дела?</div>
-  <div class=h style="font-size:84px">У нас для вас сразу<br><span class=o>три прекрасные новости!</span></div>
+  <div class=h style="font-size:84px">У нас для вас сразу<br><span class=o>три отличные новости!</span></div>
   {img("p_man2", 520, "center 20%")}
   <div class=t style="margin-top:30px;font-size:38px">А самую неожиданную и долгожданную мы оставили <span class=o>напоследок</span></div>
  """, moon=True),
