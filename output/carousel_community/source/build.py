@@ -49,13 +49,13 @@ def page(i,theme,body,moon=False,extra=""):
 <div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
 
 slides=[
- page(1,"cream",f"""
-  <div class=quote style="margin-top:-700px">
-   <div class=m>Раджаб</div><div class=d>—</div><div class=w>месяц посева</div>
-   <div class=m>Шаабан</div><div class=d>—</div><div class=w>месяц полива</div>
-   <div class=m>Рамадан</div><div class=d>—</div><div class=w>месяц урожая</div>
-  </div>
- """, extra='<img src="girl2.jpg" style="position:absolute;left:50%;transform:translateX(-50%);bottom:0;height:840px;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 80%,transparent 98%);-webkit-mask-composite:source-in">'),
+ page(1,"cream","", extra='''<img src="girl3.jpg" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;object-position:center;mix-blend-mode:multiply">
+  <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(to bottom,rgba(247,243,236,0),rgba(247,243,236,.92) 60%)"></div>
+  <div class=quote style="position:absolute;right:50px;top:146px;column-gap:14px;row-gap:2px">
+   <div class=m style="font-size:56px">Раджаб</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц посева</div>
+   <div class=m style="font-size:56px">Шаабан</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц полива</div>
+   <div class=m style="font-size:56px">Рамадан</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц урожая</div>
+  </div>'''),
  page(2,"green",f"""
   <div class=kick style="color:#F28A4A">Дорогая сестра</div>
   <div class=h style="font-size:92px">Правильное окружение<br>влияет на наш иман<br><span class=o>гораздо сильнее,<br>чем мы думаем…</span></div>
