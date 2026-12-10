@@ -49,12 +49,16 @@ def page(i,theme,body,moon=False,extra=""):
 <div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
 
 slides=[
- page(1,"cream","", extra='''<img src="girl3.jpg" style="position:absolute;inset:0;width:1080px;height:1350px;object-fit:cover;object-position:center;mix-blend-mode:multiply">
+ page(1,"cream","", extra='''<img src="girl3.jpg" style="position:absolute;left:0;top:0;width:1080px;height:1350px;object-fit:cover;transform:translateY(130px);mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%)">
   <div style="position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(to bottom,rgba(247,243,236,0),rgba(247,243,236,.92) 60%)"></div>
-  <div class=quote style="position:absolute;right:50px;top:146px;column-gap:14px;row-gap:2px">
-   <div class=m style="font-size:56px">Раджаб</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц посева</div>
-   <div class=m style="font-size:56px">Шаабан</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц полива</div>
-   <div class=m style="font-size:56px">Рамадан</div><div class=d style="font-size:26px">—</div><div class=w style="font-size:30px">месяц урожая</div>
+  <div style="position:absolute;left:0;right:0;top:138px;display:flex;justify-content:center">
+   <div style="background:rgba(247,243,236,.9);border-radius:32px;padding:26px 46px 24px;box-shadow:0 16px 40px rgba(31,43,40,.10);border-top:6px solid #E8742F">
+    <div class=quote style="column-gap:20px;row-gap:4px">
+     <div class=m style="font-size:80px">Раджаб</div><div class=d style="font-size:40px">—</div><div class=w style="font-size:42px">месяц посева</div>
+     <div class=m style="font-size:80px">Шаабан</div><div class=d style="font-size:40px">—</div><div class=w style="font-size:42px">месяц полива</div>
+     <div class=m style="font-size:80px">Рамадан</div><div class=d style="font-size:40px">—</div><div class=w style="font-size:42px">месяц урожая</div>
+    </div>
+   </div>
   </div>'''),
  page(2,"green",f"""
   <div class=kick style="color:#F28A4A">Дорогая сестра</div>
