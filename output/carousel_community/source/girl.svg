@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560">
+  <!-- sun -->
+  <circle cx="930" cy="470" r="110" fill="#E8742F" opacity=".16"/>
+  <circle cx="930" cy="470" r="70" fill="#E8742F" opacity=".22"/>
+  <!-- crescent -->
+  <circle cx="190" cy="150" r="46" fill="#65817A" opacity=".35"/>
+  <circle cx="210" cy="138" r="44" fill="#F7F3EC"/>
+  <!-- ground -->
+  <path d="M0 472 C 300 438 720 440 1080 468 L1080 560 L0 560 Z" fill="#E9E1D2"/>
+  <!-- grass sprigs -->
+  <g stroke="#7FA17A" stroke-width="5" stroke-linecap="round" fill="none">
+    <path d="M110 470 q-6 -26 -20 -38"/><path d="M118 470 q4 -30 18 -44"/>
+    <path d="M980 470 q-4 -22 -16 -32"/><path d="M988 470 q6 -24 20 -34"/>
+    <path d="M300 462 q-3 -16 -12 -24"/>
+  </g>
+  <!-- dress / body kneeling -->
+  <path d="M352 474 C 340 380 372 292 448 272 C 520 256 566 300 582 364 L 606 474 Z" fill="#65817A"/>
+  <ellipse cx="520" cy="470" rx="112" ry="22" fill="#65817A"/>
+  <!-- hijab -->
+  <path d="M470 100 C 534 100 566 150 564 204 C 562 256 548 292 570 336 C 520 352 432 352 380 324 C 398 282 394 240 400 198 C 406 136 430 100 470 100 Z" fill="#4F6F67"/>
+  <!-- face -->
+  <ellipse cx="506" cy="202" rx="40" ry="50" fill="#F2CBA8"/>
+  <path d="M470 162 C 492 150 528 152 546 172 C 540 150 510 136 482 146 Z" fill="#4F6F67"/>
+  <path d="M506 196 q10 9 20 0" stroke="#3B2F2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <circle cx="527" cy="220" r="9" fill="#EE9E83" opacity=".7"/>
+  <path d="M514 232 q8 6 16 0" stroke="#B5655A" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <!-- arm -->
+  <path d="M500 300 C 560 318 600 326 640 322" stroke="#65817A" stroke-width="36" stroke-linecap="round" fill="none"/>
+  <!-- watering can -->
+  <g transform="translate(650 296) rotate(32)">
+    <path d="M6 -6 C 10 -52 62 -52 68 -6" stroke="#C95F22" stroke-width="11" fill="none" stroke-linecap="round"/>
+    <rect x="-8" y="-12" width="92" height="64" rx="14" fill="#E8742F"/>
+    <rect x="-8" y="6" width="92" height="9" fill="#F28A4A" opacity=".8"/>
+    <path d="M80 14 L 140 -14" stroke="#E8742F" stroke-width="13" stroke-linecap="round"/>
+    <ellipse cx="146" cy="-17" rx="9" ry="15" transform="rotate(-25 146 -17)" fill="#C95F22"/>
+  </g>
+  <circle cx="648" cy="318" r="16" fill="#F2CBA8"/>
+  <g transform="translate(-28 0)"><!-- sprout -->
+  <path d="M848 404 C 848 384 846 372 846 356" stroke="#5F8D5A" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M846 370 C 820 352 806 360 800 368 C 818 380 836 378 846 370 Z" fill="#7FA17A"/>
+  <path d="M847 360 C 868 336 886 342 892 350 C 878 366 860 368 847 360 Z" fill="#6E9B6A"/>
+  <!-- pot -->
+  <path d="M782 418 L 914 418 L 900 486 L 796 486 Z" fill="#C9774A"/>
+  <rect x="772" y="400" width="152" height="26" rx="8" fill="#D98A5C"/></g>
+  <!-- water drops -->
+  <g fill="#8FB8B0">
+    <path d="M792 372 q6 10 0 16 q-6 -6 0 -16z"/>
+    <path d="M806 388 q5 9 0 14 q-5 -5 0 -14z"/>
+    <path d="M784 392 q5 9 0 14 q-5 -5 0 -14z"/>
+    <path d="M800 360 q4 8 0 12 q-4 -4 0 -12z"/>
+  </g>
+</svg>
