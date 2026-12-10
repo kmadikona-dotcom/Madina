@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Рубрика «Ма хаза?» — сторис</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#175852; --dark:#042724; --mint:#A5E0D5; --mint2:#CFF1EA;
+    --white:#fff; --beige:#F4E9D4; --ink:#0B302C; --gold:#E9C46A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px;font-family:Montserrat,sans-serif}
+  .story{position:relative;width:1080px;height:1920px;overflow:hidden;color:var(--white);background:var(--green)}
+  .story.dark{background:var(--dark)}
+  /* фоновый орнамент: восьмиконечные звёзды + точки */
+  .story::before{content:"";position:absolute;inset:0;opacity:.07;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g><circle cx='0' cy='0' r='4' fill='white'/><circle cx='180' cy='0' r='4' fill='white'/><circle cx='0' cy='180' r='4' fill='white'/><circle cx='180' cy='180' r='4' fill='white'/></svg>");
+    background-size:180px 180px}
+  .story::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.16),transparent 60%)}
+  .story > *{position:absolute;z-index:1}
+
+  /* общие элементы */
+  .brand{top:150px;left:0;right:0;text-align:center;font:600 30px Montserrat;letter-spacing:.32em;color:var(--mint);opacity:.85}
+  .pill{left:50%;transform:translateX(-50%);border:3px solid var(--mint);border-radius:60px;padding:14px 40px;
+    font:700 36px Montserrat;color:var(--mint);white-space:nowrap}
+  .counter{top:220px;left:80px;font:500 40px Oswald;letter-spacing:.1em;color:var(--mint)}
+  .rubric{top:220px;right:80px;font:700 40px Amiri;color:var(--mint)}
+  .ar{font-family:Amiri,serif;direction:rtl}
+  .title{left:0;right:0;text-align:center;font:700 150px/1 Oswald;text-transform:uppercase}
+  .plaque{display:inline-block;background:var(--white);color:var(--ink);padding:6px 34px 14px}
+  .plaque.mint{background:var(--mint)}
+  .ital{font:800 italic 62px/1.15 Montserrat;left:0;right:0;text-align:center}
+  .small{font:500 40px/1.35 Montserrat;left:0;right:0;text-align:center;color:var(--mint2)}
+  .star{color:var(--mint);font-size:70px}
+  .tap{bottom:220px;left:0;right:0;text-align:center;font:600 34px Montserrat;color:var(--mint)}
+
+  /* карточка с картинкой */
+  .card{left:140px;right:140px;top:470px;height:700px;background:var(--beige);border-radius:48px;
+    display:flex;align-items:center;justify-content:center;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+  .card svg{width:440px;height:440px}
+
+  /* зона под стикер Instagram */
+  .zone{left:140px;right:140px;border:4px dashed rgba(165,224,213,.55);border-radius:40px;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    font:600 32px/1.3 Montserrat;color:rgba(165,224,213,.8)}
+  .zone .mock{display:none}
+  /* превью: показываем макет стикера */
+  body.preview .zone{border:none}
+  body.preview .zone .hint{display:none}
+  body.preview .zone .mock{display:block;width:100%}
+  .sticker{background:#fff;border-radius:36px;color:#111;padding:36px 40px;box-shadow:0 20px 50px rgba(0,0,0,.3);text-align:left}
+  .sticker .q{font:700 40px Montserrat;margin-bottom:26px;text-align:center}
+  .opt{display:flex;align-items:center;gap:22px;background:#f1f1f1;border-radius:24px;padding:16px 26px;margin-top:16px;font:600 34px Montserrat}
+  .opt .l{width:54px;height:54px;border-radius:50%;background:#ddd;display:flex;align-items:center;justify-content:center;font:700 28px Montserrat}
+  .opt .w{font:700 52px Amiri;direction:rtl}
+  .opt.ok{background:#3ec46d;color:#fff}.opt.ok .l{background:#fff;color:#3ec46d}
+  .poll{display:flex;gap:0;border-radius:24px;overflow:hidden;border:2px solid #e5e5e5}
+  .poll div{flex:1;text-align:center;padding:26px 10px;font:700 54px Amiri}
+  .poll div+div{border-left:2px solid #e5e5e5}
+  .slider .bar{height:16px;border-radius:8px;background:linear-gradient(90deg,#A5E0D5,#175852);position:relative;margin:40px 10px 20px}
+  .slider .bar span{position:absolute;left:35%;top:50%;transform:translate(-50%,-50%);font-size:84px}
+  .qbox{background:linear-gradient(135deg,#175852,#2c8a7f);color:#fff;text-align:center}
+  .qbox .in{background:#fff;color:#999;border-radius:22px;padding:28px;font:500 34px Montserrat;margin-top:10px}
+  .link{display:inline-flex;align-items:center;gap:16px;background:#fff;color:#175852;border-radius:24px;padding:24px 40px;font:700 38px Montserrat;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+
+  /* разбор слова */
+  .big-ar{left:0;right:0;text-align:center;font:700 230px/1.2 Amiri;direction:rtl}
+  .translit{left:0;right:0;text-align:center;font:600 italic 52px Montserrat;color:var(--mint)}
+  .table{left:110px;right:110px;background:rgba(255,255,255,.08);border:2px solid rgba(165,224,213,.35);border-radius:40px;padding:20px 50px}
+  .row{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:2px solid rgba(165,224,213,.2)}
+  .row:last-child{border-bottom:none}
+  .row .ru{font:600 40px/1.3 Montserrat;color:var(--white);max-width:520px}
+  .row .ru b{color:var(--mint)}
+  .row .a{font:700 84px Amiri;direction:rtl;color:var(--white)}
+  .note{left:110px;right:110px;background:var(--mint);color:var(--ink);border-radius:30px;padding:30px 40px;font:600 36px/1.35 Montserrat}
+  .note .ar{font-size:50px;font-weight:700}
+</style>
+</head>
+<body>
+
+<!-- 1. ОБЛОЖКА -->
+<section class="story dark" id="s1">
+  <div class="brand">ARABIYA FUSKHA</div>
+  <div class="pill" style="top:300px">НОВАЯ РУБРИКА · ЖАҢА АЙДАР</div>
+  <div class="ar" style="top:520px;left:0;right:0;text-align:center;font:700 300px/1.15 Amiri">مَا هَٰذَا؟</div>
+  <div class="title" style="top:1000px"><span class="plaque mint">МА ХАЗА?</span></div>
+  <div class="ital" style="top:1210px">Что это? · <span style="color:var(--mint)">Бұл не?</span></div>
+  <div class="small" style="top:1340px">Показываем картинку —<br>ты угадываешь слово по-арабски</div>
+  <div class="star" style="top:420px;left:110px">✦</div>
+  <div class="star" style="top:1080px;right:110px;font-size:50px">✦</div>
+  <div class="pill" style="top:1520px;border-color:rgba(165,224,213,.5);font-size:32px">Угадай за 3 секунды</div>
+  <div class="tap">Жми на экран, чтобы начать 👆</div>
+</section>
+
+<!-- 2. РАУНД 1: КВИЗ -->
+<section class="story" id="s2">
+  <div class="counter">01 / 02</div>
+  <div class="rubric">مَا هَٰذَا؟</div>
+  <div class="title" style="top:300px;font-size:110px">ЧТО ЭТО?</div>
+  <div class="card">
+    <!-- открытая книга -->
+    <svg viewBox="0 0 200 200"><g stroke="#0B302C" stroke-width="4" stroke-linejoin="round">
+      <path d="M100 60 C75 45 45 45 20 52 V150 C45 143 75 143 100 158 Z" fill="#175852"/>
+      <path d="M100 60 C125 45 155 45 180 52 V150 C155 143 125 143 100 158 Z" fill="#2c8a7f"/>
+      <path d="M100 66 C78 54 52 54 32 59 V142 C52 137 78 137 100 150 Z" fill="#fff"/>
+      <path d="M100 66 C122 54 148 54 168 59 V142 C148 137 122 137 100 150 Z" fill="#fff"/>
+      <g stroke="#A5E0D5" stroke-width="5" stroke-linecap="round"><path d="M45 80h40M45 96h40M45 112h30M115 80h40M115 96h40M115 112h30"/></g>
+    </g></svg>
+  </div>
+  <div class="zone" style="top:1230px;height:440px">
+    <div class="hint">Зона для стикера «ВИКТОРИНА»<br>A — كِتَابٌ · B — قَلَمٌ · C — بَيْتٌ<br>(верный: A)</div>
+    <div class="mock"><div class="sticker">
+      <div class="q">Выбери ответ</div>
+      <div class="opt ok"><span class="l">A</span><span class="w">كِتَابٌ</span></div>
+      <div class="opt"><span class="l">B</span><span class="w">قَلَمٌ</span></div>
+      <div class="opt"><span class="l">C</span><span class="w">بَيْتٌ</span></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 3. ОТВЕТ 1 -->
+<section class="story dark" id="s3">
+  <div class="counter">01 / 02</div>
+  <div class="pill" style="top:250px">ПРАВИЛЬНЫЙ ОТВЕТ</div>
+  <div class="big-ar" style="top:420px;font-size:200px">هَٰذَا كِتَابٌ</div>
+  <div class="translit" style="top:700px">[ха́за кита́бун]</div>
+  <div class="title" style="top:790px;font-size:96px"><span class="plaque">ЭТО КНИГА</span></div>
+  <div class="table" style="top:980px">
+    <div class="row"><span class="ru"><b>это</b> — для мужского рода</span><span class="a">هَٰذَا</span></div>
+    <div class="row"><span class="ru"><b>книга</b> (м. р.)</span><span class="a">كِتَابٌ</span></div>
+  </div>
+  <div class="note" style="top:1440px">В арабском нет слова «есть»: <span class="ar">هَٰذَا كِتَابٌ</span> — это уже целое предложение.</div>
+  <div class="zone" style="top:1650px;height:160px;left:240px;right:240px">
+    <div class="hint">Стикер «ОПРОС»: Знал(а)? / Нет</div>
+    <div class="mock"><div class="sticker" style="padding:20px"><div class="poll"><div style="font:700 36px Montserrat">Знал(а) 😎</div><div style="font:700 36px Montserrat">Нет 🙈</div></div></div></div>
+  </div>
+</section>
+
+<!-- 4. РАУНД 2: ОПРОС -->
+<section class="story" id="s4">
+  <div class="counter">02 / 02</div>
+  <div class="rubric">مَا هَٰذَا؟</div>
+  <div class="title" style="top:300px;font-size:110px">А ЭТО?</div>
+  <div class="card">
+    <!-- ручка -->
+    <svg viewBox="0 0 200 200"><g stroke="#0B302C" stroke-width="4" stroke-linejoin="round">
+      <g transform="rotate(-40 100 100)">
+        <rect x="88" y="20" width="24" height="120" rx="6" fill="#175852"/>
+        <rect x="88" y="20" width="24" height="26" rx="6" fill="#A5E0D5"/>
+        <path d="M88 140 L100 178 L112 140 Z" fill="#F4E9D4"/>
+        <path d="M96 165 L100 178 L104 165 Z" fill="#0B302C"/>
+        <path d="M112 30 h8 v50" fill="none"/>
+      </g>
+    </g></svg>
+  </div>
+  <div class="zone" style="top:1260px;height:300px">
+    <div class="hint">Зона для стикера «ОПРОС»<br>قَلَمٌ или بَابٌ ?<br>(верный: قَلَمٌ)</div>
+    <div class="mock"><div class="sticker">
+      <div class="q">Как сказать «ручка»?</div>
+      <div class="poll"><div>قَلَمٌ</div><div>بَابٌ</div></div>
+    </div></div>
+  </div>
+  <div class="tap">Ответ — в следующей сторис →</div>
+</section>
+
+<!-- 5. ОТВЕТ 2 + ЖЕНСКИЙ РОД -->
+<section class="story dark" id="s5">
+  <div class="counter">02 / 02</div>
+  <div class="big-ar" style="top:300px;font-size:200px">هَٰذَا قَلَمٌ</div>
+  <div class="translit" style="top:580px">[ха́за ка́ламун] — это ручка</div>
+  <div class="title" style="top:720px;font-size:84px;line-height:1.25">А ЕСЛИ СЛОВО<br><span class="plaque mint">ЖЕНСКОГО РОДА?</span></div>
+  <div class="table" style="top:1010px">
+    <div class="row"><span class="ru"><b>Что это?</b> (ж. р.)<br><span style="color:var(--mint2);font-weight:500">[ма хазихи]</span></span><span class="a">مَا هَٰذِهِ؟</span></div>
+    <div class="row"><span class="ru"><b>Это машина</b><br><span style="color:var(--mint2);font-weight:500">[хазихи сайя́ратун]</span></span><span class="a" style="font-size:70px">هَٰذِهِ سَيَّارَةٌ</span></div>
+  </div>
+  <div class="note" style="top:1450px">Подсказка: <span class="ar">ة</span> (та марбута) на конце — признак женского рода.</div>
+  <div class="zone" style="top:1630px;height:190px">
+    <div class="hint">Стикер «ШКАЛА» 🤯: насколько сложно?</div>
+    <div class="mock"><div class="sticker slider" style="padding:24px 40px"><div class="q" style="margin:0">Насколько сложно?</div><div class="bar"><span>🤯</span></div></div></div>
+  </div>
+</section>
+
+<!-- 6. ФИНАЛ: ВОПРОС + ЗАПИСЬ -->
+<section class="story" id="s6">
+  <div class="brand">ARABIYA FUSKHA</div>
+  <div class="title" style="top:280px;font-size:120px;line-height:1.1">ХОЧЕШЬ<br><span class="plaque">ГОВОРИТЬ,</span></div>
+  <div class="ital" style="top:580px">а не только угадывать?</div>
+  <div class="zone" style="top:740px;height:380px">
+    <div class="hint">Стикер «ВОПРОС»:<br>«Какое слово разобрать<br>в следующем выпуске?»</div>
+    <div class="mock"><div class="sticker qbox">
+      <div class="q">Какое слово разобрать в следующем «Ма хаза?» 👇</div>
+      <div class="in">Напиши слово…</div>
+    </div></div>
+  </div>
+  <div class="small" style="top:1200px;color:var(--white);font-weight:600">Открыта предзапись на новый поток<br>онлайн-курса арабского языка</div>
+  <div class="small" style="top:1330px;font-size:32px;left:120px;right:120px">Араб тілі курсының келесі легіне алдын ала жазылу ашық</div>
+  <div class="zone" style="top:1470px;height:180px;left:270px;right:270px">
+    <div class="hint">Стикер «ССЫЛКА» →<br>wa.me (WhatsApp)</div>
+    <div class="mock" style="text-align:center"><span class="link">🔗 ЗАПИСАТЬСЯ</span></div>
+  </div>
+</section>
+
+</body>
+</html>
