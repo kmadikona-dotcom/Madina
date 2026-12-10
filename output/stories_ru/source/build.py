@@ -33,6 +33,10 @@ body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;back
 .arrow{margin-top:34px;font-weight:700;font-size:40px;letter-spacing:6px;opacity:.95}
 .ar{font-family:Amiri,serif;font-weight:700;font-size:88px;line-height:1.25;padding-top:40px;direction:rtl;margin-bottom:6px}
 .card + .card{margin-top:18px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:900px;margin-top:36px}
+.tile{background:#fff;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:0 12px 30px rgba(31,43,40,.12)}
+.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.tile.wide{grid-column:1/3}
 .hint{position:absolute;bottom:250px;left:0;right:0;text-align:center;font-weight:600;font-size:34px;color:var(--brand)}
 """
 
@@ -49,42 +53,48 @@ def img(name, h, pos="center"):
 slides = [
  page("green", f"""
   <div class=ar>السَّلَامُ عَلَيْكُمْ</div>
-  <div class=kicker>Как у вас дела? 🤍</div>
+  <div class=kicker>Как у вас дела?</div>
   <div class=h style="font-size:84px">У нас для вас сразу<br><span class=o>три прекрасные новости!</span></div>
-  {img("teacher", 380, "center 30%")}
-  <div class=arrow>- - - - - - - - - - - - &gt;</div>
-  <div class=t style="margin-top:22px;font-size:38px">А самую неожиданную и долгожданную мы оставили <span class=o>напоследок</span> 🤫</div>
+  {img("p_man2", 520, "center 20%")}
+  <div class=t style="margin-top:30px;font-size:38px">А самую неожиданную и долгожданную мы оставили <span class=o>напоследок</span></div>
  """, moon=True),
  page("cream", f"""
   <div class=h style="font-size:96px">Первая новость<br><span class=o>−30% на все книги</span></div>
-  {img("stack", 470, "center 55%")}
+  <div class=tiles>
+   <div class="tile wide" style="height:350px;padding:0"><img src="img/p_arabic.jpg" style="object-fit:cover;object-position:center 48%"></div>
+   <div class=tile style="height:220px;padding:0"><img src="img/p_kids.jpg" style="transform:scale(1.1)"></div>
+   <div class=tile style="height:220px;padding:4px"><img src="img/p_juz.jpg"></div>
+  </div>
   <div class=card>В честь <b>Дня независимости Казахстана</b> дарим вам скидку <span class=o style="color:#F7B183">30%</span> на ВСЕ наши книги 😍</div>
-  <div class=t style="font-size:38px">Акция действует <span class=o>до 16&nbsp;декабря включительно</span></div>
+  <div class=t style="font-size:38px">Акция действует <span class=o>до&nbsp;16&nbsp;декабря включительно</span></div>
  """),
  page("cream", f"""
   <div class=h style="font-size:92px">Вторая новость<br><span class=o>Бестселлер снова<br>в наличии!</span></div>
-  {img("cover", 380, "center 45%")}
+  <div class=tiles><div class="tile wide" style="height:440px;padding:6px"><img src="img/p_illus.jpg"></div></div>
   <div class=card style="font-size:35px"><b>«Иллюстрированный таджвид»</b> — книга шейха доктора Аймана Рушди Сувейда, которую многие из вас так долго ждали</div>
-  <div class=t style="font-size:35px">Количество ограничено — <b>всего 2&nbsp;000 экземпляров.</b><br>До 16&nbsp;декабря — <span class=o>со скидкой 30%!</span></div>
+  <div class=t style="font-size:35px">Количество ограничено — <b>всего 2&nbsp;000 экземпляров.</b><br>До&nbsp;16&nbsp;декабря — <span class=o>со скидкой 30%!</span></div>
  """),
  page("green", f"""
   <div class=kicker>А теперь —</div>
   <div class=h style="font-size:108px">наша <span class=o>главная</span><br>новость</div>
   <div class=t style="margin-top:12px;font-size:38px">к которой мы так долго готовились…</div>
-  {img("teaser", 400, "center 40%")}
+  {img("p_blur", 420, "center 55%")}
   <div class=t style="font-size:37px">Для нашей команды это по-настоящему исторический и волнительный момент!</div>
-  <div class=t style="font-size:36px;margin-top:22px">Как думаете, что мы для вас подготовили?<br><span class=o>Небольшая подсказка уже на фото</span> 👀</div>
+  <div class=t style="font-size:36px;margin-top:22px">Как думаете, что мы для вас подготовили?<br><span class=o>Подсказка: это связано с книгой</span> 👀</div>
  """, moon=True),
  page("cream", f"""
   <div class=kicker style="color:#4F6F67;font-weight:800">Альхамдулиллях!</div>
   <div class=h style="font-size:84px">Третья новость<br><span class=o>Вышла новая книга</span></div>
-  {img("newbook", 350, "center 66%")}
+  {img("p_book", 380, "center 50%")}
   <div class=card style="font-size:32px;padding:30px 42px"><b>«Хильят ат-тилява»</b> («Украшение чтения Корана») — ценный труд, который позволит глубже познать тонкости искусства прекрасного чтения Корана</div>
   <div class=card style="font-size:32px;padding:30px 42px">Не просто книга по таджвиду: она <b>глубоко и всесторонне</b> охватывает таджвид и науки Корана. Внутри — ответы <span class=o style="color:#F7B183">более чем на 80&nbsp;вопросов</span> о Коране</div>
  """),
  page("green", f"""
   <div class=h style="font-size:96px">Станьте одним<br>из первых<br><span class=o>обладателей книги</span></div>
-  {img("pages", 430, "center 55%")}
+  <div class=tiles style="grid-template-columns:0.78fr 1.22fr">
+   <div class=tile style="height:330px"><img src="img/p_cover.jpg"></div>
+   <div class=tile style="height:330px"><img src="img/p_spread.jpg"></div>
+  </div>
   <div class=t style="font-size:40px">Тираж — <span class=o>всего 2&nbsp;000 экземпляров</span></div>
   <div class=t style="font-size:35px;margin-top:22px">Пусть эта книга станет ещё одним шагом на вашем пути к глубокому познанию Корана и совершенствованию его чтения</div>
  """),
