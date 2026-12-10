@@ -86,9 +86,9 @@ slides=[
  """, moon=True),
  page(6,"cream",f"""
   <div class=t style="font-size:34px;line-height:1.45">Если ты ищешь окружение единомышленниц, сестёр, с которыми можно вместе <b>укреплять иман</b>, стремиться к знаниям и становиться ближе к Аллаху, —</div>
-  <div class=h style="font-size:72px;margin-top:34px">мы будем рады<br>видеть тебя в нашем<br><span class=o>женском комьюнити</span></div>
+  <div class=h style="font-size:72px;margin-top:34px">мы будем рады<br>видеть тебя в нашем<br><span class=o>женском коммьюнити</span></div>
   <div class=t style="font-size:34px;margin-top:40px">Напиши в комментариях, чтобы присоединиться 💛</div>
-  <div class=cta>«КОМЬЮНИТИ»</div>
+  <div class=cta>«КОММЬЮНИТИ»</div>
  """),
 ]
 for i,h in enumerate(slides,1): (D/f"c{i}.html").write_text(h,encoding="utf-8")
