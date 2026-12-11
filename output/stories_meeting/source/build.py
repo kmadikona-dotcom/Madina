@@ -71,19 +71,55 @@ def img(name, h, pos="center"):
 
 slides = [
  page("green", f"""
-  <div class=kicker>А вы когда-нибудь задумывались,</div>
-  <div class=h style="font-size:92px">кто стоит<br>за созданием<br><span class=o>книг и курсов<br>Global Tajweed?</span></div>
+<style>
+.an{{opacity:0;animation:up .7s cubic-bezier(.2,1.2,.4,1) forwards}}
+@keyframes up{{from{{opacity:0;transform:translateY(60px)}}to{{opacity:1;transform:none}}}}
+.hl{{display:block;opacity:0;animation:hl .7s cubic-bezier(.2,1.3,.4,1) forwards}}
+@keyframes hl{{from{{opacity:0;transform:translateY(70px) scale(.9)}}to{{opacity:1;transform:none}}}}
+.qrow div{{opacity:0;animation:sl .65s cubic-bezier(.2,1.4,.4,1) forwards}}
+@keyframes sl{{from{{opacity:0;transform:translateX(-140px)}}to{{opacity:1;transform:none}}}}
+.qrow div:before{{animation:qb 1.6s ease-in-out infinite}}
+@keyframes qb{{0%,100%{{transform:translateY(-50%) scale(1)}}50%{{transform:translateY(-50%) scale(1.18)}}}}
+.person2{{width:520px;margin-top:40px;overflow:visible}}
+.person2 .ln{{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr .8s cubic-bezier(.6,0,.3,1) forwards}}
+@keyframes dr{{to{{stroke-dashoffset:0}}}}
+.person2 .spin{{transform-origin:260px 220px;animation:spin 9s linear infinite,fi .6s ease 2.4s backwards}}
+@keyframes spin{{to{{transform:rotate(360deg)}}}}
+@keyframes fi{{from{{opacity:0}}}}
+.person2 .body{{transform-origin:260px 220px;animation:br 2.2s ease-in-out 3.2s infinite}}
+@keyframes sf{{to{{opacity:.16}}}}
+@keyframes br{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.05)}}}}
+.person2 .q{{opacity:0;animation:pop .55s cubic-bezier(.3,1.8,.5,1) forwards,fl 2s ease-in-out infinite}}
+@keyframes pop{{from{{opacity:0;transform:scale(.2) rotate(-30deg)}}to{{opacity:1;transform:none}}}}
+@keyframes fl{{0%,100%{{translate:0 0}}50%{{translate:0 -16px}}}}
+.person2 .sp{{opacity:0;transform-box:fill-box;transform-origin:center;animation:tw 1.4s ease-in-out infinite}}
+@keyframes tw{{0%,100%{{opacity:0;transform:scale(.3)}}50%{{opacity:1;transform:scale(1)}}}}
+.moon{{animation:mo 6s ease-in-out infinite alternate}}
+@keyframes mo{{to{{transform:translate(-30px,20px)}}}}
+</style>
+  <div class="kicker an" style="animation-delay:.1s">А вы когда-нибудь задумывались,</div>
+  <div class=h style="font-size:92px"><span class=hl style="animation-delay:.3s">кто стоит</span><span class=hl style="animation-delay:.45s">за созданием</span><span class="hl o" style="animation-delay:.65s">книг и курсов</span><span class="hl o" style="animation-delay:.8s">Global Tajweed?</span></div>
   <div class=qrow>
-   <div>С чего всё начиналось?</div>
-   <div>Какая идея легла в основу компании?</div>
-   <div>Кто стоит за её развитием?</div>
+   <div style="animation-delay:1.2s">С чего всё начиналось?</div>
+   <div style="animation-delay:1.45s">Какая идея легла в основу компании?</div>
+   <div style="animation-delay:1.7s">Кто стоит за её развитием?</div>
   </div>
-  <svg class=person viewBox="0 0 430 380">
-   <circle class="ln ring" pathLength="1000" cx="200" cy="200" r="170" transform="rotate(-90 200 200)"/>
-   <circle class=ln pathLength="1000" cx="200" cy="140" r="58" transform="rotate(-90 200 140)" style="animation-delay:.4s"/>
-   <path class=ln pathLength="1000" d="M85 330 C 85 250 140 222 200 222 C 260 222 315 250 315 330" style="animation-delay:.9s"/>
-   <path class=ln pathLength="1000" d="M168 226 L 200 266 L 232 226" style="animation-delay:1.5s;stroke-width:6"/>
-   <g class=q><path d="M316 52 c0 -20 16 -34 36 -34 c20 0 36 14 36 32 c0 26 -34 28 -34 52" fill="none" stroke="#E8742F" stroke-width="12" stroke-linecap="round"/><circle cx="354" cy="128" r="8" fill="#E8742F"/></g>
+  <svg class=person2 viewBox="0 0 520 420">
+   <circle class=spin cx="260" cy="220" r="185" fill="none" stroke="#8CA19C" stroke-width="4" stroke-dasharray="6 18" stroke-linecap="round"/>
+   <defs><clipPath id=cc><circle cx="260" cy="220" r="160"/></clipPath></defs>
+   <circle class=ln pathLength="1000" cx="260" cy="220" r="160" transform="rotate(-90 260 220)" style="stroke:#F7F3EC;stroke-width:5;animation-delay:1.9s"/>
+   <g class=body clip-path="url(#cc)">
+    <g transform="translate(84 78) scale(.5)">
+     <path d="M696 593 Q679 544 665.0 519.5 Q651 495 629.5 468.5 Q608 442 599.5 433.5 Q591 425 579.0 417.5 Q567 410 510.0 382.0 Q453 354 446.0 346.5 Q439 339 435.5 331.5 Q432 324 428.0 319.5 Q424 315 425.5 282.0 Q427 249 432.0 228.5 Q437 208 436.5 201.0 Q436 194 432.0 185.0 Q428 176 420.5 172.0 Q413 168 412.5 140.0 Q412 112 409.0 100.5 Q406 89 398.5 74.0 Q391 59 381.5 47.0 Q372 35 366.5 30.0 Q361 25 346.0 17.5 Q331 10 315.0 6.5 Q299 3 285.0 4.0 Q271 5 263.5 2.5 Q256 0 242.5 1.5 Q229 3 201.0 19.0 Q173 35 162.5 50.5 Q152 66 145.5 80.5 Q139 95 135.5 107.0 Q132 119 131.5 135.0 Q131 151 134.5 164.0 Q138 177 144.0 187.0 Q150 197 152.0 205.0 Q154 213 151.0 219.0 Q148 225 148.0 233.0 Q148 241 150.0 247.5 Q152 254 157.5 263.0 Q163 272 164.0 284.0 Q165 296 169.0 311.5 Q173 327 180.5 340.5 Q188 354 199.0 365.0 Q210 376 201.5 381.0 Q193 386 162.0 396.0 Q131 406 106.5 424.5 Q82 443 65.0 477.0 Q48 511 34.5 551.0 L21 591 L21 760 L696 760 Z" fill="#fff" style="opacity:0;animation:sf .8s ease 3.4s forwards"/>
+     <path class=ln pathLength="1000" d="M696 593 Q679 544 665.0 519.5 Q651 495 629.5 468.5 Q608 442 599.5 433.5 Q591 425 579.0 417.5 Q567 410 510.0 382.0 Q453 354 446.0 346.5 Q439 339 435.5 331.5 Q432 324 428.0 319.5 Q424 315 425.5 282.0 Q427 249 432.0 228.5 Q437 208 436.5 201.0 Q436 194 432.0 185.0 Q428 176 420.5 172.0 Q413 168 412.5 140.0 Q412 112 409.0 100.5 Q406 89 398.5 74.0 Q391 59 381.5 47.0 Q372 35 366.5 30.0 Q361 25 346.0 17.5 Q331 10 315.0 6.5 Q299 3 285.0 4.0 Q271 5 263.5 2.5 Q256 0 242.5 1.5 Q229 3 201.0 19.0 Q173 35 162.5 50.5 Q152 66 145.5 80.5 Q139 95 135.5 107.0 Q132 119 131.5 135.0 Q131 151 134.5 164.0 Q138 177 144.0 187.0 Q150 197 152.0 205.0 Q154 213 151.0 219.0 Q148 225 148.0 233.0 Q148 241 150.0 247.5 Q152 254 157.5 263.0 Q163 272 164.0 284.0 Q165 296 169.0 311.5 Q173 327 180.5 340.5 Q188 354 199.0 365.0 Q210 376 201.5 381.0 Q193 386 162.0 396.0 Q131 406 106.5 424.5 Q82 443 65.0 477.0 Q48 511 34.5 551.0 L21 591" style="stroke-width:13;animation-duration:1.4s;animation-delay:2.2s"/>
+    </g>
+   </g>
+   <g class=q style="animation-delay:3.0s,3.6s"><g transform="translate(372 40)"><path d="M0 34 c0 -20 16 -34 36 -34 c20 0 36 14 36 32 c0 26 -34 28 -34 52" fill="none" stroke="#E8742F" stroke-width="13" stroke-linecap="round"/><circle cx="38" cy="110" r="9" fill="#E8742F"/></g></g>
+   <g class=q style="animation-delay:3.25s,3.9s"><g transform="translate(52 90) scale(.6)"><path d="M0 34 c0 -20 16 -34 36 -34 c20 0 36 14 36 32 c0 26 -34 28 -34 52" fill="none" stroke="#F7F3EC" stroke-width="14" stroke-linecap="round"/><circle cx="38" cy="110" r="10" fill="#F7F3EC"/></g></g>
+   <g class=q style="animation-delay:3.5s,4.2s"><g transform="translate(410 270) scale(.45)"><path d="M0 34 c0 -20 16 -34 36 -34 c20 0 36 14 36 32 c0 26 -34 28 -34 52" fill="none" stroke="#F28A4A" stroke-width="16" stroke-linecap="round"/><circle cx="38" cy="110" r="12" fill="#F28A4A"/></g></g>
+   <path class=sp d="M110 60 l6 16 l16 6 l-16 6 l-6 16 l-6 -16 l-16 -6 l16 -6z" fill="#fff" style="animation-delay:3.3s"/>
+   <path class=sp d="M470 190 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#F7F3EC" style="animation-delay:3.8s"/>
+   <path class=sp d="M80 330 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5z" fill="#E8742F" style="animation-delay:4.2s"/>
   </svg>
  """, moon=True),
  page("cream", f"""
@@ -96,7 +132,6 @@ slides = [
  page("green", f"""
   <div class=kicker>И это ещё не всё!</div>
   <div class=h style="font-size:100px">VR-очки<br><span class=o>и новые технологии</span></div>
-  <div class=t style="margin-top:14px;font-size:38px">в изучении таджвида</div>
   <div class=cut style="margin-top:46px"><img src="img/c_vr.png" style="width:960px"></div>
   <div class=card style="margin-top:50px">А также узнаем, <b>какие проекты готовит Global Tajweed</b></div>
  """, moon=True),
