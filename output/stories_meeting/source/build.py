@@ -127,7 +127,7 @@ slides = [
   <div class=h style="font-size:92px">История<br><span class=o>из первых уст</span></div>
   {img("p_founder", 640, "center 47%")}
   <div class=card>Наш гость — основатель Global Tajweed <b>Жолдас Дуйсенбин</b></div>
-  <div class=t style="font-size:36px">Поговорим о его пути и <span class=o>истории создания компании</span></div>
+  <div class=t style="font-size:36px">Поговорим о его пути и <span class=o>истории появления компании</span></div>
  """),
  page("green", f"""
   <div class=kicker>И это ещё не всё!</div>
