@@ -49,6 +49,13 @@ body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;back
 .info i{display:block;font-style:normal;font-weight:700;font-size:26px;margin-top:6px}
 .cta{background:#E8742F;color:#fff;border-radius:28px;padding:30px 60px;font-family:Oswald;font-weight:700;font-size:80px;letter-spacing:3px;margin-top:26px}
 .cut img{display:block;filter:drop-shadow(0 20px 24px rgba(20,30,28,.28))}
+.person{margin-top:60px;width:430px}
+.person .ln{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr 1.6s cubic-bezier(.6,0,.3,1) forwards}
+.person .ring{stroke:#8CA19C;stroke-width:3;animation-duration:2s}
+.person .q{opacity:0;transform-origin:340px 70px;animation:pop .6s cubic-bezier(.3,1.6,.5,1) 2.3s forwards, fl 2.4s ease-in-out 2.9s infinite}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:scale(1)}}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
 .hint{position:absolute;bottom:250px;left:0;right:0;text-align:center;font-weight:600;font-size:34px;color:var(--brand)}
 """
 
@@ -71,11 +78,18 @@ slides = [
    <div>Какая идея легла в основу компании?</div>
    <div>Кто стоит за её развитием?</div>
   </div>
+  <svg class=person viewBox="0 0 430 380">
+   <circle class="ln ring" pathLength="1000" cx="200" cy="200" r="170" transform="rotate(-90 200 200)"/>
+   <circle class=ln pathLength="1000" cx="200" cy="140" r="58" transform="rotate(-90 200 140)" style="animation-delay:.4s"/>
+   <path class=ln pathLength="1000" d="M85 330 C 85 250 140 222 200 222 C 260 222 315 250 315 330" style="animation-delay:.9s"/>
+   <path class=ln pathLength="1000" d="M168 226 L 200 266 L 232 226" style="animation-delay:1.5s;stroke-width:6"/>
+   <g class=q><path d="M316 52 c0 -20 16 -34 36 -34 c20 0 36 14 36 32 c0 26 -34 28 -34 52" fill="none" stroke="#E8742F" stroke-width="12" stroke-linecap="round"/><circle cx="354" cy="128" r="8" fill="#E8742F"/></g>
+  </svg>
  """, moon=True),
  page("cream", f"""
   <div class=kicker style="color:#E8742F;font-weight:800">Уже завтра</div>
   <div class=h style="font-size:92px">История<br><span class=o>из первых уст</span></div>
-  {img("p_man2", 560, "center 20%")}
+  {img("p_founder", 640, "center 47%")}
   <div class=card>Наш гость — основатель Global Tajweed <b>Жолдас Дуйсенбин</b></div>
   <div class=t style="font-size:36px">Поговорим о его пути и <span class=o>истории создания компании</span></div>
  """),
@@ -83,15 +97,7 @@ slides = [
   <div class=kicker>И это ещё не всё!</div>
   <div class=h style="font-size:100px">VR-очки<br><span class=o>и новые технологии</span></div>
   <div class=t style="margin-top:14px;font-size:38px">в изучении таджвида</div>
-  <svg viewBox="0 0 600 330" width="620" style="margin-top:44px;filter:drop-shadow(0 22px 26px rgba(10,20,18,.32))">
- <path d="M70 170 C 60 30 540 30 530 170" stroke="#8CA19C" stroke-width="26" fill="none" stroke-linecap="round"/>
- <rect x="40" y="95" width="520" height="200" rx="70" fill="#F7F3EC"/>
- <rect x="72" y="120" width="456" height="150" rx="52" fill="#1F2B28"/>
- <path d="M100 150 C 140 128 220 126 260 132" stroke="#65817A" stroke-width="10" fill="none" stroke-linecap="round" opacity=".9"/>
- <circle cx="460" cy="160" r="10" fill="#E8742F"/>
- <circle cx="490" cy="160" r="10" fill="#E8742F" opacity=".5"/>
- <path d="M250 295 C 265 262 335 262 350 295 Z" fill="#4F6F67"/>
-</svg>
+  <div class=cut style="margin-top:46px"><img src="img/c_vr.png" style="width:960px"></div>
   <div class=card style="margin-top:50px">А также узнаем, <b>какие проекты готовит Global Tajweed</b></div>
  """, moon=True),
  page("cream", f"""
