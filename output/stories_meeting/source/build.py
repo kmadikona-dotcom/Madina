@@ -140,14 +140,41 @@ slides = [
   <div class=h style="font-size:84px">Онлайн-презентация книги<br><span class=o>«Украшение<br>чтения Корана»</span></div>
   <div class=cut style="margin-top:40px"><img src="img/c_cover.png" style="height:680px"></div>
  """),
- page("green", f"""
-  <div class=h style="font-size:84px">Будем рады<br>провести этот вечер<br><span class=o>вместе с вами!</span></div>
+ page("green", f"""<style>
+.hl{{display:block;opacity:0;animation:hl .7s cubic-bezier(.2,1.3,.4,1) forwards}}
+@keyframes hl{{from{{opacity:0;transform:translateY(70px) scale(.9)}}to{{opacity:1;transform:none}}}}
+.info div{{opacity:0;animation:pp .6s cubic-bezier(.3,1.6,.5,1) forwards}}
+@keyframes pp{{from{{opacity:0;transform:scale(.5)}}to{{opacity:1;transform:none}}}}
+.fu{{opacity:0;animation:fu .6s ease forwards}}
+@keyframes fu{{from{{opacity:0;transform:translateY(30px)}}to{{opacity:1;transform:none}}}}
+.cta2{{position:relative;background:#E8742F;color:#fff;border-radius:28px;padding:30px 60px;font-family:Oswald;font-weight:700;font-size:84px;letter-spacing:3px;margin-top:26px;opacity:0;animation:pp .5s cubic-bezier(.3,1.6,.5,1) 2.0s forwards,pu 1.6s ease-in-out 4.6s infinite}}
+@keyframes pu{{0%,100%{{box-shadow:0 0 0 0 rgba(232,116,47,.55)}}50%{{box-shadow:0 0 0 26px rgba(232,116,47,0)}}}}
+.lt{{position:relative;opacity:0;animation:sh 0s linear forwards}}
+@keyframes sh{{to{{opacity:1}}}}
+.car{{position:absolute;right:-6px;top:12%;height:76%;width:5px;background:#fff;opacity:0;border-radius:3px}}
+@keyframes cv{{0%{{opacity:1}}100%{{opacity:1}}}}
+@keyframes blk{{0%{{opacity:1}}50%{{opacity:0}}}}
+.c0{{position:absolute;left:58px;top:24%;height:52%;width:5px;background:#fff;border-radius:3px;opacity:0;animation:blk .5s steps(1) 2.0s 1}}
+.arr{{display:block;margin-top:30px;width:400px;overflow:visible}}
+.arr .ln{{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr 1s cubic-bezier(.6,0,.3,1) 3.8s forwards}}
+.arr .hd{{stroke-dasharray:1000;stroke-dashoffset:1000;animation:dr .4s ease 4.7s forwards}}
+@keyframes dr{{to{{stroke-dashoffset:0}}}}
+.arr .bob{{animation:bob 1.2s ease-in-out 5.1s infinite}}
+@keyframes bob{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(18px)}}}}
+.moon{{animation:mo 6s ease-in-out infinite alternate}}
+@keyframes mo{{to{{transform:translate(-30px,20px)}}}}
+</style>
+  <div class=h style="font-size:84px"><span class=hl style="animation-delay:.2s">Будем рады</span><span class=hl style="animation-delay:.35s">провести этот вечер</span><span class="hl o" style="animation-delay:.55s">вместе с вами!</span></div>
   <div class=info>
-   <div><small>Дата</small><b>12 декабря</b></div>
-   <div><small>Время</small><b>19:00</b><i>по времени Астаны</i></div>
+   <div style="animation-delay:1.0s"><small>Дата</small><b>12 декабря</b></div>
+   <div style="animation-delay:1.2s"><small>Время</small><b>19:00</b><i>по времени Астаны</i></div>
   </div>
-  <div class=t style="font-size:36px;margin-top:50px">Чтобы присоединиться к онлайн-встрече,<br>напишите в Direct слово</div>
-  <div class=cta>«ВСТРЕЧА»</div>
+  <div class="t fu" style="font-size:36px;margin-top:50px;animation-delay:1.5s">Чтобы присоединиться к онлайн-встрече,<br>напишите в Direct слово</div>
+  <div class=cta2><i class=c0></i><span class=lt style="animation-delay:2.35s">«<i class=car style="animation:cv 0.15s steps(1) 2.35s"></i></span><span class=lt style="animation-delay:2.50s">В<i class=car style="animation:cv 0.15s steps(1) 2.50s"></i></span><span class=lt style="animation-delay:2.65s">С<i class=car style="animation:cv 0.15s steps(1) 2.65s"></i></span><span class=lt style="animation-delay:2.80s">Т<i class=car style="animation:cv 0.15s steps(1) 2.80s"></i></span><span class=lt style="animation-delay:2.95s">Р<i class=car style="animation:cv 0.15s steps(1) 2.95s"></i></span><span class=lt style="animation-delay:3.10s">Е<i class=car style="animation:cv 0.15s steps(1) 3.10s"></i></span><span class=lt style="animation-delay:3.25s">Ч<i class=car style="animation:cv 0.15s steps(1) 3.25s"></i></span><span class=lt style="animation-delay:3.40s">А<i class=car style="animation:cv 0.15s steps(1) 3.40s"></i></span><span class=lt style="animation-delay:3.55s">»<i class=car style="animation:blk 1s steps(1) 3.55s infinite"></i></span></div>
+  <svg class=arr viewBox="0 0 300 280"><g class=bob>
+   <path class=ln pathLength="1000" d="M210 10 C 300 60 250 140 170 120 C 100 102 110 40 160 60 C 210 82 190 190 150 255"/>
+   <path class="ln hd" pathLength="1000" d="M112 222 L 150 258 L 178 214"/>
+  </g></svg>
  """, moon=True),
 ]
 for i,h in enumerate(slides,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
