@@ -98,7 +98,7 @@ slides = [
 @keyframes mo{{to{{transform:translate(-30px,20px)}}}}
 </style>
   <div class="kicker an" style="animation-delay:.1s">А вы когда-нибудь задумывались,</div>
-  <div class=h style="font-size:92px"><span class=hl style="animation-delay:.3s">кто стоит</span><span class=hl style="animation-delay:.45s">за созданием</span><span class="hl o" style="animation-delay:.65s">книг и курсов</span><span class="hl o" style="animation-delay:.8s">Global Tajweed?</span></div>
+  <div class=h style="font-size:92px"><span class=hl style="animation-delay:.3s">кто стоит</span><span class=hl style="animation-delay:.45s">за разработкой</span><span class="hl o" style="animation-delay:.65s">книг и курсов</span><span class="hl o" style="animation-delay:.8s">Global Tajweed?</span></div>
   <div class=qrow>
    <div style="animation-delay:1.2s">С чего всё начиналось?</div>
    <div style="animation-delay:1.45s">Какая идея легла в основу компании?</div>
