@@ -138,8 +138,7 @@ slides = [
  page("cream", f"""
   <div class=kicker style="color:#4F6F67;font-weight:800">Особенная часть встречи</div>
   <div class=h style="font-size:84px">Онлайн-презентация книги<br><span class=o>«Украшение<br>чтения Корана»</span></div>
-  <div class=cut style="margin-top:40px"><img src="img/c_cover.png" style="height:560px"></div>
-  <div class=t style="font-size:38px">Расскажем о её <b>создании</b> и <b>предназначении</b></div>
+  <div class=cut style="margin-top:40px"><img src="img/c_cover.png" style="height:680px"></div>
  """),
  page("green", f"""
   <div class=h style="font-size:84px">Будем рады<br>провести этот вечер<br><span class=o>вместе с вами!</span></div>
