@@ -198,10 +198,34 @@ slides = [
 @keyframes bb{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(16px)}}}}
 .moon{{animation:mo 6s ease-in-out infinite alternate}}
 @keyframes mo{{to{{transform:translate(-30px,20px)}}}}
+
+.clk .rg{{stroke-dasharray:1000;stroke-dashoffset:0;animation:rg 6s linear 1.2s forwards}}
+@keyframes rg{{to{{stroke-dashoffset:930}}}}
+.clk .hh{{transform-origin:100px 100px;transform:rotate(210deg);animation:hr 2.2s cubic-bezier(.3,0,.2,1) 1.0s backwards}}
+@keyframes hr{{from{{transform:rotate(-30deg)}}to{{transform:rotate(210deg)}}}}
+.clk .mh{{transform-origin:100px 100px;animation:mn 2.2s cubic-bezier(.3,0,.2,1) 1.0s backwards}}
+@keyframes mn{{from{{transform:rotate(-2880deg)}}to{{transform:rotate(0deg)}}}}
+.clk .sh{{transform-origin:100px 100px;animation:sc 60s steps(60) 1.0s infinite}}
+@keyframes sc{{to{{transform:rotate(360deg)}}}}
+.tm b{{font-size:140px}}
 </style>
   <div class="kicker an" style="animation-delay:.1s">Напоминаем!</div>
   <div class=h style="font-size:104px"><span class=hl style="animation-delay:.25s">Уже сегодня</span><span class="hl o" style="animation-delay:.45s">онлайн-встреча</span></div>
-  <div class=tm><small>Начало</small><b>19:00</b><i>по времени Астаны</i></div>
+  <div class=tm style="display:flex;align-items:center;justify-content:center;gap:40px;text-align:left">
+   <svg class=clk viewBox="0 0 200 200" width="210" height="210">
+    <circle cx="100" cy="100" r="88" fill="none" stroke="#E6DED0" stroke-width="12"/>
+    <circle class=rg cx="100" cy="100" r="88" fill="none" stroke="#E8742F" stroke-width="12" stroke-linecap="round" pathLength="1000" transform="rotate(-90 100 100)"/>
+    <circle cx="100" cy="100" r="70" fill="#4F6F67"/>
+    <g stroke="#F7F3EC" stroke-width="4" stroke-linecap="round">
+     <path d="M100 38 v10"/><path d="M162 100 h-10"/><path d="M100 162 v-10"/><path d="M38 100 h10"/>
+    </g>
+    <path class=hh d="M100 100 L100 62" stroke="#F7F3EC" stroke-width="8" stroke-linecap="round"/>
+    <path class=mh d="M100 100 L100 46" stroke="#F7F3EC" stroke-width="6" stroke-linecap="round"/>
+    <path class=sh d="M100 112 L100 44" stroke="#E8742F" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="100" cy="100" r="7" fill="#E8742F"/>
+   </svg>
+   <div><small>Начало</small><b>19:00</b><i>по времени Астаны</i></div>
+  </div>
   <div class=lst>
    <div style="animation-delay:1.5s">История Global Tajweed от основателя <b>Жолдаса Дуйсенбина</b></div>
    <div style="animation-delay:1.7s"><b>VR-очки</b> и новые технологии</div>
