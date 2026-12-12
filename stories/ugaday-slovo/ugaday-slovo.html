@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Угадай слово</title><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet"><style>*{margin:0;padding:0;box-sizing:border-box} body{background:#222;display:flex;flex-wrap:wrap;gap:30px;padding:30px}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#175852;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:300px 70px 290px;font-family:Montserrat}
+.s.d{background:#0E3F3A}
+.s::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
+.s::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.18),transparent 60%)}
+.s>*{position:relative;z-index:1}
+.n{position:absolute!important;top:250px;left:80px;font:500 36px Oswald;letter-spacing:.1em;color:#A5E0D5}
+.pill{border:3px solid #A5E0D5;border-radius:60px;padding:12px 36px;font:700 32px Montserrat;color:#A5E0D5;white-space:nowrap}
+.ic{width:330px;height:330px;border-radius:50%;background:#F4E9D4;display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.ic svg{width:270px;height:270px}
+.ph{font:700 84px/1.7 Amiri;direction:rtl;text-align:center}
+.ph b,.row .a b,.bub .a b{color:#A5E0D5;font-weight:700}
+.hero{font:700 200px/1.75 Amiri;direction:rtl;margin:0 0 -50px}
+.tr{font:600 italic 40px/1.3 Montserrat;color:#A5E0D5;text-align:center}
+.ru{font:700 76px/1.15 Oswald;text-transform:uppercase;text-align:center}
+.ru span{background:#fff;color:#0B302C;padding:2px 28px 8px;display:inline-block}
+.big{font:700 104px/1.15 Oswald;text-transform:uppercase;text-align:center}
+.pl{background:#A5E0D5;color:#0B302C;padding:0 24px 8px;display:inline-block}
+.it{font:800 italic 46px/1.3 Montserrat;color:#A5E0D5;text-align:center}
+.sm{font:500 40px/1.45 Montserrat;color:#E4F6F2;text-align:center;max-width:930px}
+.sm b{color:#fff;font-weight:800}
+.cubes{display:flex;flex-direction:row-reverse;gap:18px;justify-content:center}
+.cube{background:#F4E9D4;color:#0B302C;border-radius:24px;padding:10px 22px 18px;text-align:center;box-shadow:0 10px 0 #A5E0D5}
+.cube .a{font:700 56px/1.6 Amiri;direction:rtl} .cube .r{font:700 28px Montserrat;color:#175852}
+.rows{display:flex;flex-direction:column;gap:20px;width:940px}
+.row{background:rgba(255,255,255,.08);border:2px solid rgba(165,224,213,.4);border-radius:28px;padding:14px 34px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.row .a{font:700 60px/1.6 Amiri;direction:rtl;white-space:nowrap}
+.row .r{font:600 36px/1.3 Montserrat;color:#E4F6F2}
+.gap{flex:none;width:900px}
+.steps{display:flex;flex-direction:column;align-items:center;gap:6px}
+.steps div{font:700 80px/1.1 Oswald;text-transform:uppercase} .steps i{font:700 56px Montserrat;color:#A5E0D5;font-style:normal}
+.bub{max-width:900px;border-radius:36px;padding:20px 36px 26px}
+.bub .a{font:700 60px/1.6 Amiri;direction:rtl} .bub .r{font:600 34px/1.35 Montserrat}
+.b1{align-self:flex-start;background:#fff;color:#0B302C;border-bottom-left-radius:6px} .b1 .a b{color:#175852}
+.b2{align-self:flex-end;background:#A5E0D5;color:#0B302C;border-bottom-right-radius:6px;text-align:right} .b2 .a b{color:#0E3F3A;text-decoration:underline}
+.tip{background:#F4E9D4;color:#0B302C;border-radius:24px;padding:14px 30px;font:600 34px/1.5 Montserrat;text-align:center}
+.tip .a{font:700 44px Amiri}
+.ic{width:310px;height:310px}.emo{font-size:170px;line-height:1}
+.word{font:700 150px/1.7 Amiri;direction:rtl;text-align:center;margin:-20px 0 -30px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 16px;max-width:960px;direction:rtl}
+.chips span{font:700 54px/1.6 Amiri;background:rgba(255,255,255,.1);border:2px solid rgba(165,224,213,.45);border-radius:22px;padding:0 22px}
+.gap{flex:none;width:900px}</style></head><body><section class="s d" id="p1"><div class="n">01 / 10</div><div class="pill">ИЗ НАШЕГО НОВОГО ВИДЕО 🎬</div>
+<div class="big">УГАДАЙ<br><span class="pl">СЛОВО</span> 🤔</div>
+<div class="sm"><b>8 слов</b> из нашего нового видео.<br>Посмотрим, сколько угадаешь 😉</div>
+<div class="it">Жми 👉</div></section><section class="s " id="p2"><div class="n">02 / 10</div><div class="pill">СЛОВО 1 ИЗ 8</div>
+<div class="ic"><span class="emo">☕</span></div>
+<div class="word">مَقْهًى</div><div class="tr">[ма́кхан]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p3"><div class="n">03 / 10</div><div class="pill">СЛОВО 2 ИЗ 8</div>
+<div class="ic"><span class="emo">👭</span></div>
+<div class="word">صَدِيقَتِي</div><div class="tr">[сади́кати]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p4"><div class="n">04 / 10</div><div class="pill">СЛОВО 3 ИЗ 8</div>
+<div class="ic"><span class="emo">🧾</span></div>
+<div class="word">طَلَبْنَا</div><div class="tr">[таля́бна]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p5"><div class="n">05 / 10</div><div class="pill">СЛОВО 4 ИЗ 8</div>
+<div class="ic"><span class="emo">🚶‍♀️</span></div>
+<div class="word" style="font-size:120px">تَمَشَّيْنَا</div><div class="tr">[тамашша́йна]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p6"><div class="n">06 / 10</div><div class="pill">СЛОВО 5 ИЗ 8</div>
+<div class="ic"><span class="emo">🤍</span></div>
+<div class="word" style="font-size:120px">الْمُفَضَّلُ</div><div class="tr">[аль-муфа́ддаль]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p7"><div class="n">07 / 10</div><div class="pill">СЛОВО 6 ИЗ 8</div>
+<div class="ic"><span class="emo">🍽️</span></div>
+<div class="word">الْعَشَاءُ</div><div class="tr">[аль-‘аша́’]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p8"><div class="n">08 / 10</div><div class="pill">СЛОВО 7 ИЗ 8</div>
+<div class="ic"><span class="emo">🍰</span></div>
+<div class="word" style="font-size:120px">لَذِيذَةٌ جِدًّا</div><div class="tr">[лязи́за джи́ддан]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s " id="p9"><div class="n">09 / 10</div><div class="pill">СЛОВО 8 ИЗ 8</div>
+<div class="ic"><span class="emo">👋</span></div>
+<div class="word" style="font-size:120px">إِلَى اللِّقَاءِ</div><div class="tr">[иля ль-лика́’]</div>
+<div class="sm">Что значит это слово? 👇</div><div class="gap" style="height:420px"></div></section><section class="s d" id="p10"><div class="n">10 / 10</div><div class="big" style="font-size:84px">ВСЕ ЭТИ СЛОВА —<br><span class="pl">В НАШЕМ НОВОМ</span><br>ВИДЕО 🎬</div>
+<div class="chips"><span>مَقْهًى</span><span>صَدِيقَتِي</span><span>طَلَبْنَا</span><span>تَمَشَّيْنَا</span><span>الْمُفَضَّلُ</span><span>الْعَشَاءُ</span><span>لَذِيذَةٌ جِدًّا</span><span>إِلَى اللِّقَاءِ</span></div>
+<div class="it">Смотри и найди каждое 👀</div>
+<div class="sm">Хочешь учить арабский<br><b>через разговорную практику?</b><br>Переходи по ссылке 👇</div><div class="gap" style="height:150px"></div></section></body></html>
