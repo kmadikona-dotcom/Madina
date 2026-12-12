@@ -35,7 +35,7 @@ body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;back
 .card + .card{margin-top:18px}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:900px;margin-top:36px}
 .tile{background:#fff;border-radius:24px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px;box-shadow:0 12px 30px rgba(31,43,40,.12)}
-.tile img{width:100%;height:100%;object-fit:contain;display:block}
+.tm img{width:100%;height:100%;object-fit:contain;display:block}
 .tile.wide{grid-column:1/3}
 .cut{display:flex;align-items:flex-end;justify-content:center;gap:24px;width:960px;margin-top:34px}
 .cut img{display:block;object-fit:contain;filter:drop-shadow(0 18px 22px rgba(20,30,28,.28))}
@@ -176,5 +176,37 @@ slides = [
    <path class="ln hd" pathLength="1000" d="M112 222 L 150 258 L 178 214"/>
   </g></svg>
  """, moon=True),
+ page("green", f"""<style>
+.an{{opacity:0;animation:up .7s cubic-bezier(.2,1.2,.4,1) forwards}}
+@keyframes up{{from{{opacity:0;transform:translateY(50px)}}to{{opacity:1;transform:none}}}}
+.hl{{display:block;opacity:0;animation:hl .7s cubic-bezier(.2,1.3,.4,1) forwards}}
+@keyframes hl{{from{{opacity:0;transform:translateY(70px) scale(.9)}}to{{opacity:1;transform:none}}}}
+.tm{{width:900px;background:#F7F3EC;color:#1F2B28;border-radius:30px;padding:26px 30px 24px;margin-top:40px;opacity:0;animation:pp .6s cubic-bezier(.3,1.6,.5,1) 1.0s forwards}}
+@keyframes pp{{from{{opacity:0;transform:scale(.5)}}to{{opacity:1;transform:none}}}}
+.tm small{{display:block;font-weight:800;font-size:24px;letter-spacing:6px;color:#4F6F67;text-transform:uppercase}}
+.tm b{{display:block;font-family:Oswald;font-weight:700;font-size:150px;line-height:1;color:#E8742F;animation:tk 1.6s ease-in-out 2.4s infinite}}
+@keyframes tk{{0%,100%{{transform:scale(1)}}50%{{transform:scale(1.06)}}}}
+.tm i{{display:block;font-style:normal;font-weight:700;font-size:32px}}
+.lst{{width:900px;display:flex;flex-direction:column;gap:14px;margin-top:30px}}
+.lst div{{background:#65817A;border-radius:22px;padding:20px 30px 20px 86px;text-align:left;font-weight:600;font-size:32px;line-height:1.3;position:relative;opacity:0;animation:sl .6s cubic-bezier(.2,1.4,.4,1) forwards}}
+.lst div b{{font-weight:800}}
+.lst div:before{{content:"";position:absolute;left:28px;top:50%;width:36px;height:36px;margin-top:-18px;border-radius:50%;background:#E8742F}}
+.lst div:after{{content:"";position:absolute;left:39px;top:50%;width:9px;height:17px;margin-top:-12px;border:solid #fff;border-width:0 5px 5px 0;transform:rotate(45deg)}}
+@keyframes sl{{from{{opacity:0;transform:translateX(-140px)}}to{{opacity:1;transform:none}}}}
+.lk{{position:absolute;left:0;right:0;top:1395px;text-align:center;font-weight:800;font-size:30px;letter-spacing:5px;text-transform:uppercase;color:#F7F3EC;opacity:0;animation:up .6s ease 2.6s forwards}}
+.lk svg{{display:block;margin:10px auto 0;width:60px;animation:bb 1.1s ease-in-out 3.2s infinite}}
+@keyframes bb{{0%,100%{{transform:translateY(0)}}50%{{transform:translateY(16px)}}}}
+.moon{{animation:mo 6s ease-in-out infinite alternate}}
+@keyframes mo{{to{{transform:translate(-30px,20px)}}}}
+</style>
+  <div class="kicker an" style="animation-delay:.1s">Напоминаем!</div>
+  <div class=h style="font-size:104px"><span class=hl style="animation-delay:.25s">Уже сегодня</span><span class="hl o" style="animation-delay:.45s">онлайн-встреча</span></div>
+  <div class=tm><small>Начало</small><b>19:00</b><i>по времени Астаны</i></div>
+  <div class=lst>
+   <div style="animation-delay:1.5s">История Global Tajweed от основателя <b>Жолдаса Дуйсенбина</b></div>
+   <div style="animation-delay:1.7s"><b>VR-очки</b> и новые технологии</div>
+   <div style="animation-delay:1.9s">Презентация книги <b>«Украшение чтения Корана»</b></div>
+  </div>
+ """, moon=True, ) .replace('<div class=brand>','<div class=lk>Ссылка на встречу<svg viewBox="0 0 60 60"><path d="M30 6 V50 M12 34 L30 52 L48 34" fill="none" stroke="#E8742F" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class=brand>'),
 ]
 for i,h in enumerate(slides,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
