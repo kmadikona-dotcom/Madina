@@ -29,7 +29,7 @@ css+="""
 .grid div{display:flex;gap:44px;align-items:flex-end;justify-content:center}
 .grid img{display:block;filter:drop-shadow(0 16px 22px rgba(31,43,40,.25))}
 .chips{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;margin-top:36px}
-.chips span{background:#fff;border:2.5px solid #4F6F67;border-radius:40px;padding:12px 26px;font-weight:700;font-size:28px}
+.chips span{background:#fff;color:#1F2B28;border:2.5px solid #4F6F67;border-radius:40px;padding:12px 26px;font-weight:700;font-size:28px}
 """
 N=7
 def page(i,theme,body,moon=False):
@@ -51,7 +51,7 @@ page(1,"cream",f"""
   <div><img src={I}c_arabic.png style="width:420px"><img src={I}c_kids.png style="width:360px"></div>
  </div>
 """),
-page(2,"green",f"""
+page(2,"cream",f"""
  <div class=h style="font-size:74px">Иллюстрированный таджвид</div>
  <div class=meta><b>Автор:</b> шейх Айман Сувейд</div>
  <div class=row>
@@ -63,8 +63,8 @@ page(2,"green",f"""
  </div>
  <div class=note>Помогает не просто запоминать правила, а глубже понимать их и правильно применять при чтении Корана</div>
  {price("20 000","14 000")}
-""",moon=True),
-page(3,"cream",f"""
+"""),
+page(3,"green",f"""
  <div class=h style="font-size:80px">Хильят ат-тилява</div>
  <div class=sub>«Украшение чтения Корана»</div>
  <div class=meta><b>Автор:</b> доктор Рехаб Мухаммад Муфид Шакаки,<br>под руководством шейха Аймана Сувейда</div>
@@ -77,12 +77,12 @@ page(3,"cream",f"""
  </div>
  <div class=note>Помогает углубить теоретические знания и совершенствовать искусство правильного и прекрасного чтения Корана</div>
  {price("15 000","10 500")}
-"""),
-page(4,"green",f"""
+""",moon=True),
+page(4,"cream",f"""
  <div class=h style="font-size:80px">Джуз Амма</div>
  <div class=meta><b>Комплектация:</b> 1 учебник и 3 рабочие тетради</div>
  <div class=row>
-  <div class=pic style="background:#F7F3EC;border-radius:30px;padding:30px 24px;box-shadow:0 14px 30px rgba(0,0,0,.18)"><img src={I}c_juz.png style="width:380px;filter:drop-shadow(0 10px 14px rgba(31,43,40,.25))"></div>
+  <div class=pic><img src={I}c_juz.png style="width:420px"></div>
   <div class=col>
    <div><div class=lab>Для кого</div><div class=p>Для тех, кто хочет выучить 30‑й&nbsp;джуз Корана и совершенствовать своё чтение</div></div>
    <div><div class=lab>Описание</div><div class=p>Комплект для последовательного заучивания сур с цветовым выделением правил таджвида, аудио правильного чтения по QR-кодам и прописями для написания аятов</div></div>
@@ -90,8 +90,8 @@ page(4,"green",f"""
  </div>
  <div class=note>Объединяет слуховую, зрительную и моторную память — аяты запоминаются легче, а изученное закрепляется</div>
  {price("16 000","11 200")}
-""",moon=True),
-page(5,"cream",f"""
+"""),
+page(5,"green",f"""
  <div class=h style="font-size:80px">Детский таджвид</div>
  <div class=meta><b>Для кого:</b> для детей от 4 до 11 лет</div>
  <div class=row style="margin-top:26px;align-items:flex-start">
@@ -105,8 +105,8 @@ page(5,"cream",f"""
  </div>
  <div class=note style="margin-top:26px">Письмо, лепка, аудирование и игровые задания развивают внимание, память и интерес к изучению Корана</div>
  {price("15 000","10 500")}
-"""),
-page(6,"green",f"""
+""",moon=True),
+page(6,"cream",f"""
  <div class=h style="font-size:70px">Набор по арабскому языку</div>
  <div class=meta>Для начинающих с нуля и тех, кто хочет углубить знания<br>и понимать Коран без перевода</div>
  <div class=row style="margin-top:28px">
@@ -118,8 +118,8 @@ page(6,"green",f"""
  <div class=p style="margin-top:28px;text-align:center">Комплексная программа от начального до продвинутого уровня: чтение, понимание арабских текстов и разговорная речь</div>
  <div class=note style="margin-top:22px">Словарный запас — до <b>2500–3000 слов</b> и понимание текста Корана на <b>75–80%</b></div>
  {price("55 000","38 500")}
-""",moon=True),
-page(7,"cream",f"""
+"""),
+page(7,"green",f"""
  <div style="margin:auto 0;text-align:center">
   <div class=kick>До 16 декабря · −30%</div>
   <div class=h style="font-size:84px">Хотите приобрести<br>книгу <span class=o>со скидкой?</span></div>
@@ -127,7 +127,7 @@ page(7,"cream",f"""
   <div class=chips><span>Иллюстрированный таджвид</span><span>Хильят ат-тилява</span><span>Джуз Амма</span><span>Детский таджвид</span><span>Арабский язык</span></div>
   <div class=cta style="display:inline-block;font-size:52px;margin-top:40px">Пишите в комментариях ↓</div>
  </div>
-"""),
+""",moon=True),
 ]
 for f in D.glob("c*.html"): f.unlink()
 for i,h in enumerate(S,1): (D/f"c{i}.html").write_text(h,encoding="utf-8")
