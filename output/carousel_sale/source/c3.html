@@ -1,0 +1,64 @@
+<!DOCTYPE html><html><head><meta charset=utf-8><style>
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700&family=Noto+Color+Emoji&display=block');
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{font-family:Montserrat,'Noto Color Emoji',sans-serif;position:relative;background:var(--bg);color:var(--ink)}
+.cream{--bg:#F7F3EC;--ink:#1F2B28;--line:#ACADA7;--badge:#4F6F67;--brand:#555D59;--dot:#D6D1C6;--dotOn:#4F6F67}
+.green{--bg:#4F6F67;--ink:#FFFFFF;--line:#8CA19C;--badge:#67837C;--brand:#D3DBD9;--dot:#7E9690;--dotOn:#FFFFFF}
+.top{position:absolute;top:70px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px}
+.top i{display:block;width:140px;height:3px;background:var(--line)}
+.badge{background:var(--badge);color:#fff;font-weight:700;font-size:28px;padding:9px 24px;border-radius:10px}
+.num{position:absolute;top:80px;right:60px;font-weight:700;font-size:24px;letter-spacing:3px;color:var(--brand)}
+.foot{position:absolute;bottom:56px;left:0;right:0;text-align:center}
+.dots{display:flex;gap:12px;justify-content:center;margin-bottom:22px}
+.dots b{width:12px;height:12px;border-radius:50%;background:var(--dot)}.dots b.on{background:var(--dotOn);width:34px;border-radius:6px}
+.brand{font-weight:800;font-size:24px;letter-spacing:9px;color:var(--brand)}
+.wrap{position:absolute;top:190px;left:90px;right:90px;bottom:170px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.kick{font-weight:800;font-size:24px;letter-spacing:8px;color:#E8742F;text-transform:uppercase;margin-bottom:26px}
+.h{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;line-height:1.05;letter-spacing:1px}
+.o{color:#E8742F}.green .o{color:#F28A4A}
+.t{font-weight:600;font-size:38px;line-height:1.4}
+.t b{font-weight:800}
+.card{width:900px;background:#4F6F67;color:#fff;border-radius:28px;padding:38px 48px;text-align:left;font-weight:600;font-size:36px;line-height:1.4}
+.green .card{background:#65817A}
+.list{list-style:none;width:900px;text-align:left;display:flex;flex-direction:column;gap:18px;margin-top:30px}
+.list li{background:var(--li);border-radius:22px;padding:24px 30px 24px 92px;position:relative;font-weight:700;font-size:34px;line-height:1.3}
+.cream .list li{--li:#fff;box-shadow:0 8px 22px rgba(31,43,40,.06)}
+.green .list li{--li:#65817A}
+.list li:before{content:attr(data-n);position:absolute;left:28px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#E8742F;color:#fff;font-family:Oswald;font-size:24px;display:flex;align-items:center;justify-content:center}
+.moon{position:absolute;width:460px;height:460px;border-radius:50%;background:#65817A;top:140px;right:-250px}
+.moon:after{content:"";position:absolute;width:460px;height:460px;border-radius:50%;background:#4F6F67;top:-36px;left:110px}
+.quote{display:grid;grid-template-columns:auto auto 1fr;column-gap:22px;row-gap:6px;align-items:baseline;text-align:left}
+.quote .m{font-family:Oswald;font-weight:700;font-size:84px;text-transform:uppercase;color:#E8742F;text-align:right;line-height:1.1}
+.quote .d{font-weight:600;font-size:40px;color:#ACADA7}
+.quote .w{font-weight:700;font-size:44px}
+.rule{width:80px;height:4px;background:#E8742F;border-radius:2px;margin:30px auto}
+.pill{display:inline-block;border:2.5px solid #E8742F;color:#E8742F;border-radius:40px;padding:10px 26px;font-weight:800;font-size:21px;letter-spacing:4px;margin-top:22px}
+.cta{background:#E8742F;color:#fff;border-radius:26px;padding:30px 40px;font-family:Oswald;font-weight:700;font-size:64px;letter-spacing:2px;margin-top:34px}
+
+.wrap{top:160px;bottom:150px;justify-content:flex-start}
+.sub{font-family:Montserrat;font-weight:700;font-size:40px;color:#E8742F;margin-top:12px;line-height:1.25}
+.green .sub{color:#F28A4A}
+.box{background:#fff;color:#1F2B28;border-radius:24px;padding:20px 34px;font-weight:600;font-size:30px;line-height:1.35;margin-top:24px}
+.green .box{background:#65817A;color:#fff}
+.stage{position:relative;width:1000px;flex:1;margin-top:10px}
+.stage img{position:absolute;filter:drop-shadow(0 18px 24px rgba(0,0,0,.22))}
+.lbl{position:absolute;font-weight:600;font-size:25px;line-height:1.3;text-align:left;color:var(--ink);opacity:.92}
+.lbl:before{content:"";display:block;width:34px;height:4px;background:#E8742F;border-radius:2px;margin-bottom:10px}
+.price{position:absolute;left:0;right:0;bottom:150px;display:flex;justify-content:center;align-items:center;gap:26px}
+.old{font-family:Oswald;font-weight:600;font-size:46px;color:var(--brand);text-decoration:line-through;text-decoration-color:#E8742F;text-decoration-thickness:4px}
+.new{font-family:Oswald;font-weight:700;font-size:64px;background:#E8742F;color:#fff;border-radius:22px;padding:6px 34px}
+.tag{position:absolute;top:150px;left:60px;background:#E8742F;color:#fff;font-family:Oswald;font-weight:700;font-size:34px;border-radius:50%;width:120px;height:120px;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);z-index:3}
+</style></head><body class=green><div class=moon></div>
+<div class=top><i></i><span class=badge>@global_tajweed ✓</span><i></i></div>
+<div class=num>03 / 06</div>
+<div class=wrap>
+ <div class=h style="font-size:84px">Украшение<br>чтения Корана</div>
+ <div class=box style="font-size:28px">Для учеников и учителей, которые хотят сделать чтение Корана красивым и глубже познать его тонкости</div>
+ <div class=stage>
+  <img src=img/c_cover.png style="left:70px;top:20px;width:350px">
+  <div class=lbl style="left:520px;top:90px;width:440px;font-size:28px">Подготовила д. Рихаб Мухаммад Муфид Шакаки под руководством шейха Аймана Рушди Сувейда</div>
+  <div class=lbl style="left:520px;top:330px;width:440px;font-size:28px">Ответы более чем на 80 вопросов о Коране</div>
+ </div>
+</div><div class=price><span class=old>15 000 ₸</span><span class=new>10 500 ₸</span></div>
+<div class=foot><div class=dots><b class=></b><b class=></b><b class=on></b><b class=></b><b class=></b><b class=></b></div><div class=brand>GLOBAL TAJWEED</div></div></body></html>
