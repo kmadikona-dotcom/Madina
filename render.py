@@ -74,6 +74,10 @@ for _p, _l, _y in zip(P, LEND, YES):
 VIDEOS = [(0.00, 28.60, P[0:3], "ru"), (28.75, 53.80, P[3:6], "ru"), (54.15, 75.57, P[6:9], "kk"),
           (75.75, 99.75, P[9:12], "kk")]
 END_HOLD = 0.2
+# spoken intro "خَمِّنِ النَّبِيَّ مِنَ الرُّمُوزِ" (source 0.35-2.08 s), prepended to videos that don't start with it
+INTRO = (0.20, 2.22)
+INTRO_FOR = {2, 3}
+INTRO_XFADE = 0.25
 LANG = "ru"
 UI = {
     "ru": dict(title="Угадай пророка по эмодзи!", answer="Ответ"),
@@ -448,7 +452,8 @@ def render(vi):
     cta_len = (min(cta["end"], media_duration(cta_src)) - cta["trim"]) if cta_src else 0.0
     lead = cta["lead"] if cta_src else 0.0
     total = quiz_total + (lead + cta_len + CTA_TAIL if cta_src else 0.0)
-    nfr = int(round(total * FPS))
+    intro_len = (INTRO[1] - INTRO[0]) if vi in INTRO_FOR else 0.0
+    nfr = int(round((total + intro_len) * FPS))
 
     # ---------------- build per-prophet events in output time
     title = build_title()
@@ -516,6 +521,10 @@ def render(vi):
     audio += (sfx_bus * gain)[:, None]
     peak = np.abs(audio).max()
     if peak > 0.89: audio *= 0.89 / peak
+    if intro_len:
+        ia = load_audio(*INTRO)[:int(round(intro_len * SR))]
+        nf = int(0.03 * SR); ia[:nf] *= np.linspace(0, 1, nf)[:, None]; ia[-nf:] *= np.linspace(1, 0, nf)[:, None]
+        audio = np.concatenate([ia, audio])
     os.makedirs(OUT_DIR, exist_ok=True)
     wav_path = os.path.join(OUT_DIR, f".audio{vi}.wav")
     with wave.open(wav_path, "wb") as wf:
@@ -545,8 +554,25 @@ def render(vi):
         c_head, c_line, c_pill = build_cta_head(cta["head"]), build_cta_line(cta["line"]), build_cta_pill(cta["word"])
         c_idx, c_frame, last_quiz = -1, None, None
 
+    if intro_len:
+        idec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{INTRO[0]}", "-to", f"{INTRO[1] + 0.5}", "-i", SRC,
+                                 "-an", "-vf", f"fps={FPS},scale={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                                stdout=subprocess.PIPE)
+        i_idx, i_frame = -1, None
     for f in range(nfr):
         t = f / FPS
+        if t < intro_len:
+            # ---------------- spoken intro with the title popping in
+            want = int(t * FPS)
+            while i_idx < want:
+                buf = idec.stdout.read(fsz)
+                if len(buf) < fsz: break
+                i_frame, i_idx = buf, i_idx + 1
+            base = Image.frombuffer("RGB", (W, H), i_frame).convert("RGBA")
+            put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+            enc.stdin.write(base.convert("RGB").tobytes())
+            continue
+        t -= intro_len
         if cta_src and t >= quiz_total:
             # ---------------- call-to-action clip (cross-fades in from the last quiz frame)
             ct = t - quiz_total
@@ -578,9 +604,15 @@ def render(vi):
             if len(buf) < fsz: break
             frame, src_idx = buf, src_idx + 1
         base = Image.frombuffer("RGB", (W, H), frame).convert("RGBA")
+        if intro_len and t < INTRO_XFADE:   # soften the cut from the intro
+            x = clamp(t / INTRO_XFADE)
+            base = Image.blend(Image.frombuffer("RGB", (W, H), i_frame).convert("RGBA"), base, x * x * (3 - 2 * x))
 
-        # title (pops in place at start)
-        put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+        # title (pops in place at start; already on screen after an intro)
+        if intro_len:
+            put(base, title, W / 2, TITLE_CY)
+        else:
+            put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
 
         for it in items:
             if t < it["t_on"][0] - 0.3 or t > it["out"] + 0.35:
@@ -626,8 +658,9 @@ def render(vi):
             print(f"video {vi + 1}: frame {f}/{nfr}", flush=True)
     enc.stdin.close(); enc.wait(); dec.kill()
     if cta_src: cdec.kill()
+    if intro_len: idec.kill()
     os.remove(wav_path)
-    print("done", out_path, f"{total:.2f}s")
+    print("done", out_path, f"{total + intro_len:.2f}s")
 
 for vi in (ONLY or range(len(VIDEOS))):
     render(vi)
