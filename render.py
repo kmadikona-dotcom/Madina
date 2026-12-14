@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
 """Render 4 "guess the prophet by emoji" quiz videos from the source talking-head clip.
 
-Usage: python3 render.py SOURCE.MOV OUT_DIR FONT_DIR [video_index ...]
+Usage: python3 render.py SOURCE.MOV OUT_DIR FONT_DIR [--cta-ru RU.MOV] [--cta-kk KK.MOV] [video_index ...]
 FONT_DIR must hold Montserrat.ttf (variable) and the Arabic fonts (see ARABIC_FONT*).
 """
 import math, os, subprocess, sys, wave
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-SRC, OUT_DIR, FONT_DIR = sys.argv[1], sys.argv[2], sys.argv[3]
-ONLY = [int(a) for a in sys.argv[4:]]
+_args = sys.argv[1:]
+CTA_SRC = {}
+for _k in ("ru", "kk"):
+    if f"--cta-{_k}" in _args:
+        _i = _args.index(f"--cta-{_k}"); CTA_SRC[_k] = _args[_i + 1]; del _args[_i:_i + 2]
+SRC, OUT_DIR, FONT_DIR = _args[0], _args[1], _args[2]
+ONLY = [int(a) for a in _args[3:]]
 W, H, FPS, SR = 1080, 1920, 30, 48000
 
 # Traditional Arabic is used if present in FONT_DIR, otherwise Amiri (closest free naskh face).
@@ -64,8 +69,33 @@ LEND = [7.10, 17.00, 24.68, 32.95, 41.50, 50.33, 58.05, 64.45, 71.90, 79.60, 88.
 YES = [8.90, 18.90, 25.35, 34.20, 43.10, 51.25, 59.00, 65.53, 73.30, 81.12, 89.68, 96.96]
 for _p, _l, _y in zip(P, LEND, YES):
     _p["lend"], _p["yes"] = _l, _y
-VIDEOS = [(0.00, 28.90, P[0:3]), (28.75, 54.15, P[3:6]), (54.15, 75.75, P[6:9]), (75.75, 100.18, P[9:12])]
-END_HOLD = 1.6
+# (start, end, prophets, caption language)
+VIDEOS = [(0.00, 28.90, P[0:3], "ru"), (28.75, 54.15, P[3:6], "ru"), (54.15, 75.75, P[6:9], "kk"),
+          (75.75, 100.18, P[9:12], "kk")]
+END_HOLD = 1.2
+LANG = "ru"
+UI = {
+    "ru": dict(title="Угадай пророка по эмодзи!", answer="Ответ"),
+    "kk": dict(title="Пайғамбарды эмодзи арқылы тап!", answer="Жауап"),
+}
+KK = {  # Russian caption -> Kazakh caption
+    "верблюдица": "інген", "скала": "жартас", "вода": "су", "болезнь": "ауру", "дуа": "дұға",
+    "ребёнок": "сәби", "пальма": "құрма ағашы", "речь": "сөз", "птицы": "құстар", "гора": "тау",
+    "камень": "тас", "весы": "таразы", "торговля": "сауда", "деньги": "ақша", "Кааба": "Қағба",
+    "намаз": "намаз", "луна": "ай",
+    "Пророк Салих": "Салих пайғамбар", "Пророк Айюб": "Әйюб пайғамбар", "Пророк Иса": "Иса пайғамбар",
+    "Пророк Дауд": "Дәуіт пайғамбар", "Пророк Шуайб": "Шұғайып пайғамбар", "Пророк Мухаммад": "Мұхаммед пайғамбар",
+}
+def tr(text): return KK[text] if LANG == "kk" else text
+
+# Call-to-action clips appended at the end: trim (s), keyword moment (s, in the original clip), captions
+CTA = {
+    "ru": dict(trim=0.85, write_at=6.94, head="Хотите свободно говорить на арабском?",
+               line="Напишите в комментариях", word="арабский"),
+    "kk": dict(trim=1.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
+               line="Комментарийге жазыңыз", word="араб тілі"),
+}
+CTA_TAIL = 0.6
 TIMER = 3.0
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
@@ -167,7 +197,7 @@ def build_title():
     panel = rounded((pw, ph), 38, NAVY + (225,), outline=GOLD + (255,), width=4)
     t1 = text_sprite("خَمِّنِ النَّبِيَّ مِنَ الرُّمُوزِ!", ar(60), GOLD + (255,), pad=4, direction="rtl")
     panel.alpha_composite(t1, ((pw - t1.width) // 2, 12 + (88 - t1.height) // 2))
-    t2 = text_sprite("Угадай пророка по эмодзи!", mont(32, "Bold"), (255, 255, 255, 255), pad=4)
+    t2 = text_sprite(UI[LANG]["title"], mont(32, "Bold"), (255, 255, 255, 255), pad=4)
     panel.alpha_composite(t2, ((pw - t2.width) // 2, 100))
     return shadowed(panel, radius=12, offset=(0, 6), pad=14)
 
@@ -180,7 +210,7 @@ def build_badge(i, n):
 def build_answer_panel():
     p = rounded((PANEL_W, PANEL_H), 44, NAVY + (232,), outline=GOLD + (255,), width=5)
     t = text_sprite("الإِجَابَةُ", ar(66), GOLD + (255,), pad=4, direction="rtl")
-    r = text_sprite("Ответ", mont(28, "SemiBold"), (255, 255, 255, 210), pad=4)
+    r = text_sprite(UI[LANG]["answer"], mont(28, "SemiBold"), (255, 255, 255, 210), pad=4)
     gap = 22
     x0 = (PANEL_W - (t.width + gap + r.width)) // 2
     p.alpha_composite(r, (x0, 22 + (88 - r.height) // 2 + 6))
@@ -195,11 +225,47 @@ def build_answer(pr):
     a = text_sprite(pr["ans"], ar(84), (255, 255, 255, 255), pad=22, glow=GOLD + (12,), direction="rtl")
     if a.width > maxw:
         a = a.resize((maxw, round(a.height * maxw / a.width)), Image.LANCZOS)
-    r = text_sprite(pr["ru"], mont(38, "Bold"), GOLD + (255,), pad=6)
+    r = text_sprite(tr(pr["ru"]), mont(38, "Bold"), GOLD + (255,), pad=6)
     im = Image.new("RGBA", (max(a.width, r.width), a.height + r.height - 18), (0, 0, 0, 0))
     im.alpha_composite(a, ((im.width - a.width) // 2, 0))
     im.alpha_composite(r, ((im.width - r.width) // 2, a.height - 18))
     return im
+
+def build_cta_head(text):
+    pw = 960
+    f = mont(46, "ExtraBold")
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    words = text.split()
+    if d.textlength(text, font=f) <= pw - 80:
+        lines = [text]
+    else:  # two balanced lines
+        k = min(range(1, len(words)), key=lambda k: max(d.textlength(" ".join(words[:k]), font=f),
+                                                         d.textlength(" ".join(words[k:]), font=f)))
+        lines = [" ".join(words[:k]), " ".join(words[k:])]
+    ph = 50 + 60 * len(lines)
+    panel = rounded((pw, ph), 38, NAVY + (228,), outline=GOLD + (255,), width=4)
+    y = 25
+    for ln in lines:
+        t = text_sprite(ln, f, GOLD + (255,) if ln is lines[-1] else (255, 255, 255, 255), pad=4)
+        panel.alpha_composite(t, ((pw - t.width) // 2, y + (60 - t.height) // 2)); y += 60
+    return shadowed(panel, radius=12, offset=(0, 6), pad=14)
+
+def build_cta_line(text):
+    p = rounded((PANEL_W, 120), 40, NAVY + (232,), outline=GOLD + (255,), width=5)
+    t = text_sprite(text, mont(40, "Bold"), (255, 255, 255, 255), pad=4)
+    if t.width > PANEL_W - 60:
+        t = t.resize((PANEL_W - 60, round(t.height * (PANEL_W - 60) / t.width)), Image.LANCZOS)
+    p.alpha_composite(t, ((PANEL_W - t.width) // 2, (120 - t.height) // 2))
+    return shadowed(p, radius=14, offset=(0, 8), pad=12)
+
+def build_cta_pill(word):
+    e = emoji_sprite("💬", 78)
+    t = text_sprite(f"«{word}»", mont(62, "ExtraBold"), NAVY + (255,), pad=4)
+    pw, ph = e.width + t.width + 110, 140
+    p = rounded((pw, ph), 70, (255, 255, 255, 250), outline=GOLD + (255,), width=6)
+    p.alpha_composite(e, (40, (ph - e.height) // 2))
+    p.alpha_composite(t, (40 + e.width + 30, (ph - t.height) // 2))
+    return shadowed(p, radius=14, offset=(0, 8), pad=16)
 
 DIGIT_FONT = None
 def timer_sprite(frac, digit, pop):
@@ -308,7 +374,7 @@ def sfx_ding():
 
 def sfx_swoosh_out(): return sfx_whoosh(0.35)[::-1] * 0.6
 
-SFX_LEVEL = 0.45   # SFX bus level relative to the synthesised peaks (voice is normalised to -14 LUFS)
+SFX_LEVEL = 0.20   # SFX bus level relative to the synthesised peaks (voice is normalised to -14 LUFS)
 SFX = dict(pop=sfx_pop(), tick=sfx_tick(), tick_hi=sfx_tick(True), whoosh=sfx_whoosh(), ding=sfx_ding(),
            out=sfx_swoosh_out())
 
@@ -316,32 +382,38 @@ SFX = dict(pop=sfx_pop(), tick=sfx_tick(), tick_hi=sfx_tick(True), whoosh=sfx_wh
 VOICE_CHAIN = ("highpass=f=75,afftdn=nf=-30:tn=1,equalizer=f=250:t=q:w=1.2:g=-2.5,"
                "equalizer=f=3200:t=q:w=1.4:g=4,equalizer=f=8000:t=q:w=1:g=1.5,"
                "acompressor=threshold=-26dB:ratio=3.5:attack=6:release=150:makeup=8dB")
-_VOICE = None
-def voice_wav():
-    global _VOICE
-    if _VOICE: return _VOICE
+_VOICE = {}
+def voice_wav(src=None):
+    src = src or SRC
+    if src in _VOICE: return _VOICE[src]
     import json, re
-    _VOICE = os.path.join(OUT_DIR, ".voice.wav")
+    out = _VOICE[src] = os.path.join(OUT_DIR, f".voice{len(_VOICE)}.wav")
     os.makedirs(OUT_DIR, exist_ok=True)
-    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", SRC, "-vn", "-af",
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", src, "-vn", "-af",
                            VOICE_CHAIN + ",loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
                           capture_output=True, text=True).stderr
     m = json.loads(re.findall(r"\{[^{}]*\}", meas)[-1])
     ln = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
           f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-vn", "-af", VOICE_CHAIN + "," + ln,
-                    "-ac", "2", "-ar", str(SR), _VOICE], check=True)
-    return _VOICE
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", src, "-vn", "-af", VOICE_CHAIN + "," + ln,
+                    "-ac", "2", "-ar", str(SR), out], check=True)
+    return out
 
-def load_audio(start, end):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end}", "-i", voice_wav(), "-vn", "-ac", "2",
+def media_duration(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                capture_output=True, text=True, check=True).stdout)
+
+def load_audio(start, end, src=None):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end}", "-i", voice_wav(src), "-vn", "-ac", "2",
                           "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).reshape(-1, 2).astype(np.float32) / 32768
 
 def render(vi):
-    global DIGIT_FONT
+    global DIGIT_FONT, LANG
     DIGIT_FONT = mont(100, "ExtraBold")
-    start, end, prs = VIDEOS[vi]
+    start, end, prs, LANG = VIDEOS[vi]
+    cta_src = CTA_SRC.get(LANG)
+    cta = CTA[LANG]
     # freezes (source time, duration) so every timer gets its full 3 s before the name is spoken
     freezes = []
     for pr in prs:
@@ -368,7 +440,9 @@ def render(vi):
             acc += d
         return start + t - acc
 
-    total = (end - start) + sum(d for _, d in freezes)
+    quiz_total = (end - start) + sum(d for _, d in freezes)
+    cta_len = (media_duration(cta_src) - cta["trim"]) if cta_src else 0.0
+    total = quiz_total + (cta_len + CTA_TAIL if cta_src else 0.0)
     nfr = int(round(total * FPS))
 
     # ---------------- build per-prophet events in output time
@@ -379,7 +453,7 @@ def render(vi):
         n = len(pr["words"])
         cw = 300 if n == 3 else 228
         gap = 26 if n == 3 else 14
-        cards = [card_sprite(e, a, r, cw) for e, a, r, _ in pr["words"]]
+        cards = [card_sprite(e, a, tr(r), cw) for e, a, r, _ in pr["words"]]
         row_w = n * cw + (n - 1) * gap
         xs = [(W - row_w) / 2 + cw / 2 + i * (cw + gap) for i in range(n)]
         t_on = [s2o(t) for *_, t in pr["words"]]
@@ -394,7 +468,10 @@ def render(vi):
         a, b = int(round((cur - start) * SR)), int(round((min(ft, end) - start) * SR))
         pieces.append(seg[a:b]); pieces.append(np.zeros((int(round(d * SR)), 2), np.float32))
         cur = ft
-    audio = np.concatenate(pieces)
+    audio = np.concatenate(pieces)[:int(round(quiz_total * SR))]
+    audio = np.concatenate([audio, np.zeros((max(0, int(round(quiz_total * SR)) - len(audio)), 2), np.float32)])
+    if cta_src:
+        audio = np.concatenate([audio, load_audio(cta["trim"], cta["trim"] + cta_len, cta_src)])
     audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
 
     sfx_bus = np.zeros(len(audio), np.float32)
@@ -411,7 +488,11 @@ def render(vi):
         for j in range(3):
             add("tick_hi" if j == 2 else "tick", it["ts"] + j)
         add("ding", it["reveal"])
-        if it["out"] < total: add("out", it["out"], 0.8)
+        if it["out"] < quiz_total: add("out", it["out"], 0.8)
+    if cta_src:
+        add("whoosh", quiz_total - 0.25, 0.7)
+        cta_write = quiz_total + cta["write_at"] - cta["trim"]
+        add("pop", cta_write - 0.06, 0.8)
     # side-chain ducking: SFX drop ~12 dB while the voice is active (fast attack, slow release)
     hop = SR // 100
     mono = np.abs(audio.mean(1))
@@ -444,9 +525,44 @@ def render(vi):
                             "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
     fsz = W * H * 3
     src_idx, frame = -1, None
+    if cta_src:
+        # colour-match the CTA clip to the quiz footage with a generated 3D LUT
+        lut = os.path.join(OUT_DIR, f".cta_{LANG}.cube")
+        if not os.path.exists(lut):
+            subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "make_lut.py"),
+                            SRC, cta_src, lut], check=True, capture_output=True)
+        cdec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{cta['trim']}", "-i", cta_src, "-an",
+                                 "-vf", f"fps={FPS},scale={W}:{H},lut3d={lut}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                                stdout=subprocess.PIPE)
+        c_head, c_line, c_pill = build_cta_head(cta["head"]), build_cta_line(cta["line"]), build_cta_pill(cta["word"])
+        c_idx, c_frame, last_quiz = -1, None, None
 
     for f in range(nfr):
         t = f / FPS
+        if cta_src and t >= quiz_total:
+            # ---------------- call-to-action clip (cross-fades in from the last quiz frame)
+            ct = t - quiz_total
+            want = min(int(ct * FPS), int(cta_len * FPS) - 1)
+            while c_idx < want:
+                buf = cdec.stdout.read(fsz)
+                if len(buf) < fsz: break
+                c_frame, c_idx = buf, c_idx + 1
+            base = Image.frombuffer("RGB", (W, H), c_frame).convert("RGBA")
+            if ct < 0.4 and last_quiz is not None:
+                base = Image.blend(last_quiz, base, ease_out_cubic(ct / 0.4))
+            hp = ct - 0.3
+            if hp > 0:
+                put(base, c_head, W / 2, TITLE_CY + 20, scale=0.85 + 0.15 * ease_out_back(hp / 0.45, 1.4),
+                    alpha=clamp(hp / 0.25))
+            wt = t - cta_write
+            lt = wt + 0.6
+            if lt > 0:
+                put(base, c_line, PANEL_CX, 1380, scale=0.85 + 0.15 * ease_out_cubic(lt / 0.35), alpha=clamp(lt / 0.2))
+            if wt > 0:
+                pulse = 1 + 0.045 * math.sin(max(0, wt - 0.5) * 6) if wt > 0.5 else 1
+                put(base, c_pill, PANEL_CX, 1555, scale=ease_out_back(wt / 0.5, 2.0) * pulse, alpha=clamp(wt / 0.12))
+            enc.stdin.write(base.convert("RGB").tobytes())
+            continue
         want = int(round((o2s(t) - start) * FPS))
         while src_idx < want:
             buf = dec.stdout.read(fsz)
@@ -494,12 +610,17 @@ def render(vi):
                     sc = ease_out_back(rt / 0.5, 1.5)
                     pulse = 1 + 0.02 * math.sin(rt * 5) if rt > 0.5 else 1
                     put(base, it["ans"], PANEL_CX, cy, scale=sc * pulse * fo_sc, alpha=clamp(rt / 0.12) * fo)
+        if cta_src and t + 1.5 / FPS >= quiz_total:
+            last_quiz = base.copy()
         enc.stdin.write(base.convert("RGB").tobytes())
         if f % 150 == 0:
             print(f"video {vi + 1}: frame {f}/{nfr}", flush=True)
     enc.stdin.close(); enc.wait(); dec.kill()
+    if cta_src: cdec.kill()
     os.remove(wav_path)
     print("done", out_path, f"{total:.2f}s")
 
 for vi in (ONLY or range(len(VIDEOS))):
     render(vi)
+for _p in list(_VOICE.values()) + [os.path.join(OUT_DIR, f".cta_{k}.cube") for k in CTA]:
+    if os.path.exists(_p): os.remove(_p)
