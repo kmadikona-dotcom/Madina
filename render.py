@@ -94,7 +94,8 @@ CTA = {
     # ru: starts at "свободному владению..." (the false start before it is cut), lead = still frame while fading in
     "ru": dict(trim=4.92, end=9.83, lead=0.0, write_at=6.94, head="Хотите свободно говорить на арабском?",
                line="Напишите в комментариях", word="арабский"),
-    "kk": dict(trim=1.65, end=12.18, lead=0.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
+    # kk: the first take (1.8-6.5 s) is a false start; the clean take starts at 7.4 s
+    "kk": dict(trim=7.30, end=12.18, lead=0.0, write_at=9.44, head="Араб тілінде еркін сөйлегің келе ме?",
                line="Комментарийге жазыңыз", word="араб тілі"),
 }
 CTA_TAIL = 0.0
