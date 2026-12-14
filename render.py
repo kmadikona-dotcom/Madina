@@ -59,6 +59,11 @@ P = [
     dict(ans="مُحَمَّدٌ ﷺ", ru="Пророк Мухаммад", L=95.68, name=97.78, xend=97.43,
          words=[("🕋", "كَعْبَةٌ", "Кааба", 92.08), ("📖", "الصَّلَاةُ", "намаз", 93.03), ("🌙", "قَمَرٌ", "луна", 94.38)]),
 ]
+# end of the spoken "الإجابة" cue, and onset of "نعم صحيح" (yes, correct) -- the timer ends there
+LEND = [7.10, 17.00, 24.68, 32.95, 41.50, 50.33, 58.05, 64.45, 71.90, 79.60, 88.40, 96.00]
+YES = [8.90, 18.90, 25.35, 34.20, 43.10, 51.25, 59.00, 65.53, 73.30, 81.12, 89.68, 96.96]
+for _p, _l, _y in zip(P, LEND, YES):
+    _p["lend"], _p["yes"] = _l, _y
 VIDEOS = [(0.00, 28.90, P[0:3]), (28.75, 54.15, P[3:6]), (54.15, 75.75, P[6:9]), (75.75, 100.18, P[9:12])]
 END_HOLD = 1.6
 TIMER = 3.0
@@ -303,12 +308,33 @@ def sfx_ding():
 
 def sfx_swoosh_out(): return sfx_whoosh(0.35)[::-1] * 0.6
 
+SFX_LEVEL = 0.45   # SFX bus level relative to the synthesised peaks (voice is normalised to -14 LUFS)
 SFX = dict(pop=sfx_pop(), tick=sfx_tick(), tick_hi=sfx_tick(True), whoosh=sfx_whoosh(), ding=sfx_ding(),
            out=sfx_swoosh_out())
 
 # ---------------------------------------------------------------- per video
+VOICE_CHAIN = ("highpass=f=75,afftdn=nf=-30:tn=1,equalizer=f=250:t=q:w=1.2:g=-2.5,"
+               "equalizer=f=3200:t=q:w=1.4:g=4,equalizer=f=8000:t=q:w=1:g=1.5,"
+               "acompressor=threshold=-26dB:ratio=3.5:attack=6:release=150:makeup=8dB")
+_VOICE = None
+def voice_wav():
+    global _VOICE
+    if _VOICE: return _VOICE
+    import json, re
+    _VOICE = os.path.join(OUT_DIR, ".voice.wav")
+    os.makedirs(OUT_DIR, exist_ok=True)
+    meas = subprocess.run(["ffmpeg", "-hide_banner", "-i", SRC, "-vn", "-af",
+                           VOICE_CHAIN + ",loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
+                          capture_output=True, text=True).stderr
+    m = json.loads(re.findall(r"\{[^{}]*\}", meas)[-1])
+    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=9:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
+          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", SRC, "-vn", "-af", VOICE_CHAIN + "," + ln,
+                    "-ac", "2", "-ar", str(SR), _VOICE], check=True)
+    return _VOICE
+
 def load_audio(start, end):
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end}", "-i", SRC, "-vn", "-ac", "2",
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end}", "-i", voice_wav(), "-vn", "-ac", "2",
                           "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
     return np.frombuffer(raw, np.int16).reshape(-1, 2).astype(np.float32) / 32768
 
@@ -319,10 +345,12 @@ def render(vi):
     # freezes (source time, duration) so every timer gets its full 3 s before the name is spoken
     freezes = []
     for pr in prs:
-        ts = max(pr["name"] - TIMER, pr["L"])
-        deficit = ts + TIMER - pr["name"]
-        if deficit > 0.02:
-            freezes.append(((pr["xend"] + pr["name"]) / 2, deficit))
+        ts = pr["lend"] + 0.05
+        deficit = ts + TIMER - pr["yes"]
+        if deficit > 0.02:  # freeze the picture inside the silent gap so the timer gets a full 3 s
+            freezes.append(((pr["lend"] + pr["yes"]) / 2, deficit))
+        else:
+            ts = pr["yes"] - TIMER
         pr["ts"] = ts
     freezes.append((end, END_HOLD))
 
@@ -357,7 +385,7 @@ def render(vi):
         t_on = [s2o(t) for *_, t in pr["words"]]
         nxt = s2o(prs[k + 1]["words"][0][3]) - 0.40 if k + 1 < len(prs) else total + 10
         items.append(dict(cards=cards, xs=xs, t_on=t_on, L=s2o(pr["L"]), ts=s2o(pr["ts"]),
-                          reveal=s2o(pr["name"]), out=nxt, ans=build_answer(pr), badge=build_badge(k + 1, len(prs))))
+                          reveal=s2o(pr["yes"]), out=nxt, ans=build_answer(pr), badge=build_badge(k + 1, len(prs))))
 
     # ---------------- audio
     seg = load_audio(start, end)
@@ -369,22 +397,36 @@ def render(vi):
     audio = np.concatenate(pieces)
     audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
 
+    sfx_bus = np.zeros(len(audio), np.float32)
     def add(name, t, gain=1.0):
-        s = SFX[name] * gain; i = int(t * SR)
-        if i >= len(audio): return
-        m = min(len(s), len(audio) - i)
-        audio[i:i + m] += s[:m, None]
+        s = SFX[name] * gain * SFX_LEVEL; i = int(max(0, t) * SR)
+        if i >= len(sfx_bus): return
+        m = min(len(s), len(sfx_bus) - i)
+        sfx_bus[i:i + m] += s[:m]
 
     add("whoosh", 0.0, 0.9)
     for it in items:
-        for t in it["t_on"]: add("pop", t)
+        for t in it["t_on"]: add("pop", t - 0.06)  # transient lands just before the word
         add("whoosh", it["L"] - 0.15, 0.8)
         for j in range(3):
             add("tick_hi" if j == 2 else "tick", it["ts"] + j)
         add("ding", it["reveal"])
         if it["out"] < total: add("out", it["out"], 0.8)
+    # side-chain ducking: SFX drop ~12 dB while the voice is active (fast attack, slow release)
+    hop = SR // 100
+    mono = np.abs(audio.mean(1))
+    nh = len(mono) // hop
+    rms = np.sqrt((mono[:nh * hop].reshape(nh, hop) ** 2).mean(1))
+    act = (rms > 0.03).astype(np.float32)
+    g = np.empty(nh, np.float32); cur = 0.0
+    for i, a in enumerate(act):
+        cur = cur + (a - cur) * (0.6 if a > cur else 0.06)
+        g[i] = 1 - 0.75 * cur
+    gain = np.repeat(g, hop)
+    gain = np.concatenate([gain, np.full(len(sfx_bus) - len(gain), gain[-1] if len(gain) else 1, np.float32)])
+    audio += (sfx_bus * gain)[:, None]
     peak = np.abs(audio).max()
-    if peak > 0.98: audio *= 0.98 / peak
+    if peak > 0.89: audio *= 0.89 / peak
     os.makedirs(OUT_DIR, exist_ok=True)
     wav_path = os.path.join(OUT_DIR, f".audio{vi}.wav")
     with wave.open(wav_path, "wb") as wf:
