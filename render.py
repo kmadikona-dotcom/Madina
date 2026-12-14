@@ -1,0 +1,463 @@
+#!/usr/bin/env python3
+"""Render 4 "guess the prophet by emoji" quiz videos from the source talking-head clip.
+
+Usage: python3 render.py SOURCE.MOV OUT_DIR FONT_DIR [video_index ...]
+FONT_DIR must hold Montserrat.ttf (variable) and the Arabic fonts (see ARABIC_FONT*).
+"""
+import math, os, subprocess, sys, wave
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont, ImageFilter
+
+SRC, OUT_DIR, FONT_DIR = sys.argv[1], sys.argv[2], sys.argv[3]
+ONLY = [int(a) for a in sys.argv[4:]]
+W, H, FPS, SR = 1080, 1920, 30, 48000
+
+# Traditional Arabic is used if present in FONT_DIR, otherwise Amiri (closest free naskh face).
+def arabic_font_path(bold):
+    for n in (["tradbdo.ttf", "TraditionalArabic-Bold.ttf"] if bold else ["trado.ttf", "TraditionalArabic.ttf"]):
+        p = os.path.join(FONT_DIR, n)
+        if os.path.exists(p):
+            return p
+    return os.path.join(FONT_DIR, "Amiri-Bold.ttf" if bold else "Amiri-Regular.ttf")
+
+EMOJI_FONT = "/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf"
+
+def ar(size, bold=True):
+    return ImageFont.truetype(arabic_font_path(bold), size, layout_engine=ImageFont.Layout.RAQM)
+
+def mont(size, weight="Bold"):
+    f = ImageFont.truetype(os.path.join(FONT_DIR, "Montserrat.ttf"), size)
+    f.set_variation_by_name(weight)
+    return f
+
+# ---------------------------------------------------------------- data
+# times are in source-video seconds (from word-level transcription + energy onsets)
+P = [
+    dict(ans="يُونُسُ عَلَيْهِ السَّلَامُ", ru="Пророк Юнус", L=6.60, name=10.45, xend=9.85,
+         words=[("🐋", "حُوتٌ", "кит", 2.75), ("🌊", "بَحْرٌ", "море", 3.98), ("🤲🏻", "دُعَاءٌ", "дуа", 4.90)]),
+    dict(ans="نُوحٌ عَلَيْهِ السَّلَامُ", ru="Пророк Нух", L=16.65, name=20.18, xend=19.70,
+         words=[("🚢", "سَفِينَةٌ", "корабль", 12.20), ("🌧️", "مَطَرٌ", "дождь", 13.73), ("🌊", "طُوفَانٌ", "потоп", 14.93)]),
+    dict(ans="مُوسَى عَلَيْهِ السَّلَامُ", ru="Пророк Муса", L=24.30, name=27.58, xend=26.88,
+         words=[("🪄", "عَصًا", "посох", 21.30), ("🐍", "ثُعْبَانٌ", "змея", 22.43), ("🌊", "بَحْرٌ", "море", 23.43)]),
+    dict(ans="إِبْرَاهِيمُ عَلَيْهِ السَّلَامُ", ru="Пророк Ибрахим", L=32.58, name=35.25, xend=35.05,
+         words=[("🔥", "نَارٌ", "огонь", 29.10), ("🕋", "كَعْبَةٌ", "Кааба", 30.35), ("⭐", "نَجْمٌ", "звезда", 31.38)]),
+    dict(ans="يُوسُفُ عَلَيْهِ السَّلَامُ", ru="Пророк Юсуф", L=41.05, name=44.60, xend=44.12,
+         words=[("🌙", "قَمَرٌ", "луна", 36.55), ("☀️", "شَمْسٌ", "солнце", 37.77), ("⭐", "نَجْمٌ", "звезда", 39.03),
+                ("👕", "قَمِيصٌ", "рубашка", 39.95)]),
+    dict(ans="سُلَيْمَانُ عَلَيْهِ السَّلَامُ", ru="Пророк Сулейман", L=49.98, name=52.65, xend=52.12,
+         words=[("🐜", "نَمْلَةٌ", "муравей", 46.28), ("🐦", "طَائِرٌ", "птица", 47.48), ("👑", "مُلْكٌ", "царская власть", 48.45)]),
+    dict(ans="صَالِحٌ عَلَيْهِ السَّلَامُ", ru="Пророк Салих", L=57.70, name=60.10, xend=59.70,
+         words=[("🐪", "نَاقَةٌ", "верблюдица", 54.40), ("🪨", "صَخْرَةٌ", "скала", 55.55), ("💧", "مَاءٌ", "вода", 56.48)]),
+    dict(ans="أَيُّوبُ عَلَيْهِ السَّلَامُ", ru="Пророк Айюб", L=64.08, name=66.70, xend=66.42,
+         words=[("🤒", "مَرَضٌ", "болезнь", 61.38), ("🤲🏻", "دُعَاءٌ", "дуа", 62.23), ("💧", "مَاءٌ", "вода", 63.00)]),
+    dict(ans="عِيسَى عَلَيْهِ السَّلَامُ", ru="Пророк Иса", L=71.53, name=74.40, xend=74.17,
+         words=[("👶🏻", "طِفْلٌ", "ребёнок", 68.58), ("🌴", "نَخْلَةٌ", "пальма", 69.65), ("🗣️", "كَلَامٌ", "речь", 70.58)]),
+    dict(ans="دَاوُدُ عَلَيْهِ السَّلَامُ", ru="Пророк Дауд", L=79.23, name=82.93, xend=82.53,
+         words=[("🐦", "طَيْرٌ", "птицы", 76.05), ("⛰️", "جَبَلٌ", "гора", 77.10), ("🪨", "حَجَرٌ", "камень", 78.28)]),
+    dict(ans="شُعَيْبٌ عَلَيْهِ السَّلَامُ", ru="Пророк Шуайб", L=87.95, name=90.88, xend=90.58,
+         words=[("⚖️", "مِيزَانٌ", "весы", 84.60), ("🛒", "تِجَارَةٌ", "торговля", 85.85), ("💰", "مَالٌ", "деньги", 86.73)]),
+    dict(ans="مُحَمَّدٌ ﷺ", ru="Пророк Мухаммад", L=95.68, name=97.78, xend=97.43,
+         words=[("🕋", "كَعْبَةٌ", "Кааба", 92.08), ("📖", "الصَّلَاةُ", "намаз", 93.03), ("🌙", "قَمَرٌ", "луна", 94.38)]),
+]
+VIDEOS = [(0.00, 28.90, P[0:3]), (28.75, 54.15, P[3:6]), (54.15, 75.75, P[6:9]), (75.75, 100.18, P[9:12])]
+END_HOLD = 1.6
+TIMER = 3.0
+AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
+
+# ---------------------------------------------------------------- easing
+def clamp(x, a=0.0, b=1.0): return max(a, min(b, x))
+def ease_out_back(x, s=1.9):
+    x = clamp(x); x -= 1
+    return x * x * ((s + 1) * x + s) + 1
+def ease_out_cubic(x): x = clamp(x); return 1 - (1 - x) ** 3
+def ease_in_cubic(x): x = clamp(x); return x ** 3
+
+# ---------------------------------------------------------------- sprites
+NAVY = (22, 33, 62)
+GOLD = (247, 188, 62)
+CREAM = (255, 250, 240)
+
+def text_sprite(text, font, fill, pad=20, glow=None, stroke=0, stroke_fill=None, direction=None):
+    kw = dict(direction=direction) if direction else {}
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    l, t, r, b = d.textbbox((0, 0), text, font=font, stroke_width=stroke, **kw)
+    im = Image.new("RGBA", (r - l + 2 * pad, b - t + 2 * pad), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((pad - l, pad - t), text, font=font, fill=fill, stroke_width=stroke,
+                            stroke_fill=stroke_fill, **kw)
+    if glow:
+        g = Image.new("RGBA", im.size, glow[:3] + (0,))
+        g.putalpha(im.getchannel("A").filter(ImageFilter.GaussianBlur(glow[3])).point(lambda v: min(255, v * 2)))
+        g.alpha_composite(im)
+        im = g
+    return im
+
+def emoji_sprite(ch, size):
+    f = ImageFont.truetype(EMOJI_FONT, 109, layout_engine=ImageFont.Layout.RAQM)
+    im = Image.new("RGBA", (400, 200), (0, 0, 0, 0))
+    ImageDraw.Draw(im).text((20, 20), ch, font=f, embedded_color=True)
+    im = im.crop(im.getbbox())
+    s = size / max(im.size)
+    return im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+
+def shadowed(im, radius=18, offset=(0, 10), alpha=110, pad=40):
+    out = Image.new("RGBA", (im.width + 2 * pad, im.height + 2 * pad), (0, 0, 0, 0))
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.putalpha(im.getchannel("A").point(lambda v: v * alpha // 255))
+    out.alpha_composite(sh, (pad + offset[0], pad + offset[1]))
+    out = out.filter(ImageFilter.GaussianBlur(radius))
+    out.alpha_composite(im, (pad, pad))
+    return out
+
+def rounded(size, r, fill, outline=None, width=0):
+    im = Image.new("RGBA", size, (0, 0, 0, 0))
+    ImageDraw.Draw(im).rounded_rectangle((0, 0, size[0] - 1, size[1] - 1), r, fill=fill, outline=outline, width=width)
+    return im
+
+def wrap_ru(text, font, maxw):
+    d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
+    if d.textlength(text, font=font) <= maxw:
+        return [text]
+    words, lines, cur = text.split(), [], ""
+    for w_ in words:
+        t = (cur + " " + w_).strip()
+        if d.textlength(t, font=font) <= maxw or not cur:
+            cur = t
+        else:
+            lines.append(cur); cur = w_
+    lines.append(cur)
+    return lines
+
+# ---------------------------------------------------------------- layout
+# Instagram Reels safe zone (1080x1920): keep everything inside y 241..1684, x 45..1029,
+# and left of x 900 below y 1173 (UI buttons). The speaker's head (hair..beard) spans
+# about y 780..1290, x 380..750 in the source, so nothing is drawn there.
+SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_R_LOW = 241, 1684, 45, 1029, 900
+HEAD_TOP, HEAD_BOTTOM = 775, 1295
+TITLE_CY = 322            # title panel 236..400 incl. shadow; panel itself 248..388
+CARD_H, CARD_CY = 300, 610  # cards 460..760
+PANEL_W, PANEL_H = 840, 372
+PANEL_CX, PANEL_CY = SAFE_L + 10 + PANEL_W // 2, 1310 + PANEL_H // 2   # 1310..1682, x 55..895
+
+def card_sprite(emoji, arw, ruw, cw):
+    ch = CARD_H
+    card = rounded((cw, ch), 34, CREAM + (240,), outline=GOLD + (255,), width=5)
+    e = emoji_sprite(emoji, 112 if cw > 260 else 100)
+    card.alpha_composite(e, ((cw - e.width) // 2, 22 + (112 - e.height) // 2))
+    fa = ar(56 if cw > 260 else 50)
+    a = text_sprite(arw, fa, NAVY + (255,), pad=8, direction="rtl")
+    if a.width > cw - 16:
+        a = a.resize((cw - 16, round(a.height * (cw - 16) / a.width)), Image.LANCZOS)
+    card.alpha_composite(a, ((cw - a.width) // 2, 140 + (90 - a.height) // 2))
+    fr = mont(28 if cw > 260 else 25, "SemiBold")
+    lines = wrap_ru(ruw, fr, cw - 26)
+    y = 238 if len(lines) == 1 else 224
+    for ln in lines:
+        s_ = text_sprite(ln, fr, (190, 70, 60, 255), pad=4)
+        card.alpha_composite(s_, ((cw - s_.width) // 2, y))
+        y += 32
+    return shadowed(card, radius=14, offset=(0, 8), pad=24)
+
+def build_title():
+    pw, ph = 960, 150
+    panel = rounded((pw, ph), 38, NAVY + (225,), outline=GOLD + (255,), width=4)
+    t1 = text_sprite("خَمِّنِ النَّبِيَّ مِنَ الرُّمُوزِ!", ar(60), GOLD + (255,), pad=4, direction="rtl")
+    panel.alpha_composite(t1, ((pw - t1.width) // 2, 12 + (88 - t1.height) // 2))
+    t2 = text_sprite("Угадай пророка по эмодзи!", mont(32, "Bold"), (255, 255, 255, 255), pad=4)
+    panel.alpha_composite(t2, ((pw - t2.width) // 2, 100))
+    return shadowed(panel, radius=12, offset=(0, 6), pad=14)
+
+def build_badge(i, n):
+    b = rounded((150, 50), 25, GOLD + (255,))
+    t = text_sprite(f"{i} / {n}", mont(30, "ExtraBold"), NAVY + (255,), pad=3)
+    b.alpha_composite(t, ((150 - t.width) // 2, (50 - t.height) // 2))
+    return shadowed(b, radius=8, offset=(0, 4), pad=12)
+
+def build_answer_panel():
+    p = rounded((PANEL_W, PANEL_H), 44, NAVY + (232,), outline=GOLD + (255,), width=5)
+    t = text_sprite("الإِجَابَةُ", ar(66), GOLD + (255,), pad=4, direction="rtl")
+    r = text_sprite("Ответ", mont(28, "SemiBold"), (255, 255, 255, 210), pad=4)
+    gap = 22
+    x0 = (PANEL_W - (t.width + gap + r.width)) // 2
+    p.alpha_composite(r, (x0, 22 + (88 - r.height) // 2 + 6))
+    p.alpha_composite(t, (x0 + r.width + gap, 10 + (88 - t.height) // 2))
+    ImageDraw.Draw(p).line((60, 104, PANEL_W - 60, 104), fill=GOLD + (110,), width=2)
+    return shadowed(p, radius=14, offset=(0, 8), pad=12)
+
+CONTENT_CY = PANEL_CY - PANEL_H // 2 + 104 + (PANEL_H - 104) // 2   # centre of area under the header
+
+def build_answer(pr):
+    maxw = PANEL_W - 60
+    a = text_sprite(pr["ans"], ar(84), (255, 255, 255, 255), pad=22, glow=GOLD + (12,), direction="rtl")
+    if a.width > maxw:
+        a = a.resize((maxw, round(a.height * maxw / a.width)), Image.LANCZOS)
+    r = text_sprite(pr["ru"], mont(38, "Bold"), GOLD + (255,), pad=6)
+    im = Image.new("RGBA", (max(a.width, r.width), a.height + r.height - 18), (0, 0, 0, 0))
+    im.alpha_composite(a, ((im.width - a.width) // 2, 0))
+    im.alpha_composite(r, ((im.width - r.width) // 2, a.height - 18))
+    return im
+
+DIGIT_FONT = None
+def timer_sprite(frac, digit, pop):
+    S = 2; R = 88
+    size = 2 * R + 30
+    im = Image.new("RGBA", (size * S, size * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = size * S // 2
+    d.ellipse((c - R * S, c - R * S, c + R * S, c + R * S), fill=(255, 255, 255, 30), outline=(255, 255, 255, 70), width=12 * S)
+    if frac > 0:
+        d.arc((c - R * S, c - R * S, c + R * S, c + R * S), -90, -90 + 360 * frac, fill=GOLD + (255,), width=14 * S)
+    im = im.resize((size, size), Image.LANCZOS)
+    ds = text_sprite(digit, DIGIT_FONT, (255, 255, 255, 255), pad=6)
+    sc = 1 + 0.35 * (1 - ease_out_cubic(pop))
+    ds = ds.resize((max(1, round(ds.width * sc)), max(1, round(ds.height * sc))), Image.BILINEAR)
+    im.alpha_composite(ds, ((size - ds.width) // 2, (size - ds.height) // 2))
+    return im
+
+# ---------------------------------------------------------------- compositing helpers
+def put(base, sp, cx, cy, scale=1.0, alpha=1.0):
+    if alpha <= 0.003 or scale <= 0.01:
+        return
+    if abs(scale - 1) > 1e-3:
+        sp = sp.resize((max(1, round(sp.width * scale)), max(1, round(sp.height * scale))), Image.BILINEAR)
+    if alpha < 0.999:
+        sp = sp.copy()
+        sp.putalpha(sp.getchannel("A").point(lambda v: int(v * alpha)))
+    x, y = round(cx - sp.width / 2), round(cy - sp.height / 2)
+    l, t = max(0, -x), max(0, -y)
+    r, b = min(sp.width, W - x), min(sp.height, H - y)
+    if r <= l or b <= t:
+        return
+    if (l, t, r, b) != (0, 0, sp.width, sp.height):
+        sp = sp.crop((l, t, r, b))
+    base.alpha_composite(sp, (x + l, y + t))
+
+def sparkles(base, cx, cy, t, seed):
+    """Burst of sparkles, clipped to the answer panel so it never reaches the face or unsafe area."""
+    if t < 0 or t > 1.4:
+        return
+    rng = np.random.default_rng(seed)
+    px, py = PANEL_CX - PANEL_W // 2, PANEL_CY - PANEL_H // 2
+    layer = Image.new("RGBA", (PANEL_W, PANEL_H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    cx, cy = cx - px, cy - py
+    p = ease_out_cubic(t / 1.4)
+    for k in range(46):
+        ang = rng.uniform(0, 2 * math.pi)
+        spd = rng.uniform(160, 430)
+        x = cx + math.cos(ang) * spd * p
+        y = cy + math.sin(ang) * spd * p * 0.45 + 50 * p * p
+        a = int(255 * (1 - t / 1.4))
+        r = rng.uniform(3, 8) * (1 - 0.5 * t / 1.4)
+        col = [GOLD, (255, 255, 255), (255, 120, 90), (120, 210, 255)][k % 4]
+        if k % 3 == 0:  # 4-point star
+            d.polygon([(x, y - 2.4 * r), (x + r * .6, y), (x, y + 2.4 * r), (x - r * .6, y)], fill=col + (a,))
+            d.polygon([(x - 2.4 * r, y), (x, y - r * .6), (x + 2.4 * r, y), (x, y + r * .6)], fill=col + (a,))
+        else:
+            d.ellipse((x - r, y - r, x + r, y + r), fill=col + (a,))
+    if t < 0.7:  # expanding ring flash
+        rr = 50 + 340 * ease_out_cubic(t / 0.7)
+        d.ellipse((cx - rr, cy - rr * 0.38, cx + rr, cy + rr * 0.38), outline=(255, 240, 200, int(220 * (1 - t / 0.7))), width=6)
+    mask = rounded((PANEL_W, PANEL_H), 44, (255, 255, 255, 255)).getchannel("A")
+    layer.putalpha(Image.fromarray(np.minimum(np.asarray(layer.getchannel("A")), np.asarray(mask))))
+    base.alpha_composite(layer, (px, py))
+
+# ---------------------------------------------------------------- SFX (synthesised)
+def env_exp(n, tau): return np.exp(-np.arange(n) / (tau * SR))
+
+def sfx_pop():
+    n = int(0.16 * SR); t = np.arange(n) / SR
+    f = 950 * np.exp(-t * 18) + 260
+    s = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(n, 0.035)
+    s[:int(0.004 * SR)] += np.random.default_rng(1).normal(0, 0.4, int(0.004 * SR))
+    return s * 0.55
+
+def sfx_tick(high=False):
+    n = int(0.09 * SR); t = np.arange(n) / SR
+    f = 2100 if high else 1500
+    s = (np.sin(2 * np.pi * f * t) + 0.4 * np.sin(2 * np.pi * f * 2.01 * t)) * env_exp(n, 0.012)
+    s += np.sin(2 * np.pi * 180 * t) * env_exp(n, 0.02) * 0.6
+    return s * 0.42
+
+def sfx_whoosh(dur=0.55):
+    n = int(dur * SR)
+    noise = np.random.default_rng(3).normal(0, 1, n)
+    # sweep a one-pole lowpass cutoff upward
+    out = np.zeros(n); y = 0.0
+    cut = np.linspace(0.02, 0.35, n)
+    for i in range(n):
+        y += cut[i] * (noise[i] - y); out[i] = y
+    e = np.sin(np.pi * np.linspace(0, 1, n)) ** 2
+    return out / np.abs(out).max() * e * 0.30
+
+def sfx_ding():
+    n = int(1.8 * SR); t = np.arange(n) / SR
+    s = np.zeros(n)
+    for f, a, tau in [(1046.5, 1.0, 0.7), (1568, 0.55, 0.5), (2093, 0.35, 0.35), (3136, 0.2, 0.2)]:
+        s += a * np.sin(2 * np.pi * f * t) * np.exp(-t / tau)
+    # little sparkle arpeggio
+    for k, f in enumerate([1318.5, 1568, 2093, 2637]):
+        st = int((0.07 + 0.06 * k) * SR); m = n - st
+        s[st:] += 0.22 * np.sin(2 * np.pi * f * t[:m]) * np.exp(-t[:m] / 0.18)
+    s *= np.minimum(1, t / 0.004)
+    return s / np.abs(s).max() * 0.45
+
+def sfx_swoosh_out(): return sfx_whoosh(0.35)[::-1] * 0.6
+
+SFX = dict(pop=sfx_pop(), tick=sfx_tick(), tick_hi=sfx_tick(True), whoosh=sfx_whoosh(), ding=sfx_ding(),
+           out=sfx_swoosh_out())
+
+# ---------------------------------------------------------------- per video
+def load_audio(start, end):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end}", "-i", SRC, "-vn", "-ac", "2",
+                          "-ar", str(SR), "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.int16).reshape(-1, 2).astype(np.float32) / 32768
+
+def render(vi):
+    global DIGIT_FONT
+    DIGIT_FONT = mont(100, "ExtraBold")
+    start, end, prs = VIDEOS[vi]
+    # freezes (source time, duration) so every timer gets its full 3 s before the name is spoken
+    freezes = []
+    for pr in prs:
+        ts = max(pr["name"] - TIMER, pr["L"])
+        deficit = ts + TIMER - pr["name"]
+        if deficit > 0.02:
+            freezes.append(((pr["xend"] + pr["name"]) / 2, deficit))
+        pr["ts"] = ts
+    freezes.append((end, END_HOLD))
+
+    def s2o(t):  # source -> output time
+        return (t - start) + sum(d for ft, d in freezes if ft < t - 1e-9)
+
+    def o2s(t):  # output -> source time
+        acc = 0.0
+        for ft, d in freezes:
+            o_ft = ft - start + acc
+            if t < o_ft:
+                break
+            if t < o_ft + d:
+                return ft
+            acc += d
+        return start + t - acc
+
+    total = (end - start) + sum(d for _, d in freezes)
+    nfr = int(round(total * FPS))
+
+    # ---------------- build per-prophet events in output time
+    title = build_title()
+    apanel = build_answer_panel()
+    items = []
+    for k, pr in enumerate(prs):
+        n = len(pr["words"])
+        cw = 300 if n == 3 else 228
+        gap = 26 if n == 3 else 14
+        cards = [card_sprite(e, a, r, cw) for e, a, r, _ in pr["words"]]
+        row_w = n * cw + (n - 1) * gap
+        xs = [(W - row_w) / 2 + cw / 2 + i * (cw + gap) for i in range(n)]
+        t_on = [s2o(t) for *_, t in pr["words"]]
+        nxt = s2o(prs[k + 1]["words"][0][3]) - 0.40 if k + 1 < len(prs) else total + 10
+        items.append(dict(cards=cards, xs=xs, t_on=t_on, L=s2o(pr["L"]), ts=s2o(pr["ts"]),
+                          reveal=s2o(pr["name"]), out=nxt, ans=build_answer(pr), badge=build_badge(k + 1, len(prs))))
+
+    # ---------------- audio
+    seg = load_audio(start, end)
+    pieces, cur = [], start
+    for ft, d in freezes:
+        a, b = int(round((cur - start) * SR)), int(round((min(ft, end) - start) * SR))
+        pieces.append(seg[a:b]); pieces.append(np.zeros((int(round(d * SR)), 2), np.float32))
+        cur = ft
+    audio = np.concatenate(pieces)
+    audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
+
+    def add(name, t, gain=1.0):
+        s = SFX[name] * gain; i = int(t * SR)
+        if i >= len(audio): return
+        m = min(len(s), len(audio) - i)
+        audio[i:i + m] += s[:m, None]
+
+    add("whoosh", 0.0, 0.9)
+    for it in items:
+        for t in it["t_on"]: add("pop", t)
+        add("whoosh", it["L"] - 0.15, 0.8)
+        for j in range(3):
+            add("tick_hi" if j == 2 else "tick", it["ts"] + j)
+        add("ding", it["reveal"])
+        if it["out"] < total: add("out", it["out"], 0.8)
+    peak = np.abs(audio).max()
+    if peak > 0.98: audio *= 0.98 / peak
+    os.makedirs(OUT_DIR, exist_ok=True)
+    wav_path = os.path.join(OUT_DIR, f".audio{vi}.wav")
+    with wave.open(wav_path, "wb") as wf:
+        wf.setnchannels(2); wf.setsampwidth(2); wf.setframerate(SR)
+        wf.writeframes((audio * 32767).astype(np.int16).tobytes())
+
+    # ---------------- video
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end + 0.5}", "-i", SRC, "-an",
+                            "-vf", f"fps={FPS},scale={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                           stdout=subprocess.PIPE)
+    out_path = os.path.join(OUT_DIR, f"video_{vi + 1}.mp4")
+    enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                            "-r", str(FPS), "-i", "-", "-i", wav_path, "-c:v", "libx264", "-preset", "medium",
+                            "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                            "-movflags", "+faststart", out_path], stdin=subprocess.PIPE)
+    fsz = W * H * 3
+    src_idx, frame = -1, None
+
+    for f in range(nfr):
+        t = f / FPS
+        want = int(round((o2s(t) - start) * FPS))
+        while src_idx < want:
+            buf = dec.stdout.read(fsz)
+            if len(buf) < fsz: break
+            frame, src_idx = buf, src_idx + 1
+        base = Image.frombuffer("RGB", (W, H), frame).convert("RGBA")
+
+        # title (pops in place at start)
+        put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+
+        for it in items:
+            if t < it["t_on"][0] - 0.3 or t > it["out"] + 0.35:
+                continue
+            fo = 1 - ease_in_cubic((t - it["out"]) / 0.3) if t > it["out"] else 1.0
+            fo_dy = 0 if t <= it["out"] else -60 * ease_in_cubic((t - it["out"]) / 0.3)
+            fo_sc = 1 if t <= it["out"] else 1 - 0.12 * ease_in_cubic((t - it["out"]) / 0.3)
+            # question badge, tucked under the title
+            pb = ease_out_back((t - (it["t_on"][0] - 0.3)) / 0.35, 1.5)
+            put(base, it["badge"], W / 2, TITLE_CY + 106, scale=pb * fo_sc, alpha=fo)
+            # emoji cards, one per spoken word (above the head)
+            for c, x, ton in zip(it["cards"], it["xs"], it["t_on"]):
+                lt = t - ton
+                if lt < 0: continue
+                sc = ease_out_back(lt / 0.42, 1.7)
+                wob = math.sin(lt * 2.6 + x) * 3 if lt > 0.42 else 0
+                put(base, c, x, CARD_CY + wob + 30 * (1 - ease_out_cubic(lt / 0.3)) + fo_dy, scale=sc * fo_sc,
+                    alpha=clamp(lt / 0.12) * fo)
+            # answer panel (below the head, left of the Reels buttons)
+            if t >= it["L"] - 0.15:
+                lt = t - (it["L"] - 0.15)
+                psc = (0.85 + 0.15 * ease_out_cubic(lt / 0.35)) * fo_sc
+                put(base, apanel, PANEL_CX, PANEL_CY, scale=psc, alpha=clamp(lt / 0.2) * fo)
+                cy = CONTENT_CY
+                if t < it["reveal"] + 0.25:
+                    el = clamp(t - it["ts"], 0, TIMER)
+                    remain = TIMER - el
+                    digit = str(max(1, math.ceil(remain - 1e-6))) if t < it["reveal"] else "1"
+                    pop = (el % 1.0) / 0.35 if t >= it["ts"] else 1.0
+                    ts_sp = timer_sprite(remain / TIMER, digit, pop)
+                    sc = 1.0 if t < it["reveal"] else 1 - ease_in_cubic((t - it["reveal"]) / 0.25)
+                    put(base, ts_sp, PANEL_CX, cy, scale=sc * ease_out_cubic(lt / 0.4), alpha=fo)
+                if t >= it["reveal"]:
+                    rt = t - it["reveal"]
+                    sparkles(base, PANEL_CX, cy, rt, int(it["reveal"] * 100))
+                    sc = ease_out_back(rt / 0.5, 1.5)
+                    pulse = 1 + 0.02 * math.sin(rt * 5) if rt > 0.5 else 1
+                    put(base, it["ans"], PANEL_CX, cy, scale=sc * pulse * fo_sc, alpha=clamp(rt / 0.12) * fo)
+        enc.stdin.write(base.convert("RGB").tobytes())
+        if f % 150 == 0:
+            print(f"video {vi + 1}: frame {f}/{nfr}", flush=True)
+    enc.stdin.close(); enc.wait(); dec.kill()
+    os.remove(wav_path)
+    print("done", out_path, f"{total:.2f}s")
+
+for vi in (ONLY or range(len(VIDEOS))):
+    render(vi)
