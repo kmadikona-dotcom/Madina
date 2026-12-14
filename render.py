@@ -90,12 +90,14 @@ def tr(text): return KK[text] if LANG == "kk" else text
 
 # Call-to-action clips appended at the end: trim (s), keyword moment (s, in the original clip), captions
 CTA = {
-    "ru": dict(trim=0.85, write_at=6.94, head="Хотите свободно говорить на арабском?",
+    # ru: starts at "свободному владению..." (the false start before it is cut), lead = still frame while fading in
+    "ru": dict(trim=4.95, lead=0.6, write_at=6.94, head="Хотите свободно говорить на арабском?",
                line="Напишите в комментариях", word="арабский"),
-    "kk": dict(trim=1.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
+    "kk": dict(trim=1.0, lead=0.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
                line="Комментарийге жазыңыз", word="араб тілі"),
 }
 CTA_TAIL = 0.6
+CTA_XFADE = 0.8
 TIMER = 3.0
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
@@ -442,7 +444,8 @@ def render(vi):
 
     quiz_total = (end - start) + sum(d for _, d in freezes)
     cta_len = (media_duration(cta_src) - cta["trim"]) if cta_src else 0.0
-    total = quiz_total + (cta_len + CTA_TAIL if cta_src else 0.0)
+    lead = cta["lead"] if cta_src else 0.0
+    total = quiz_total + (lead + cta_len + CTA_TAIL if cta_src else 0.0)
     nfr = int(round(total * FPS))
 
     # ---------------- build per-prophet events in output time
@@ -471,7 +474,9 @@ def render(vi):
     audio = np.concatenate(pieces)[:int(round(quiz_total * SR))]
     audio = np.concatenate([audio, np.zeros((max(0, int(round(quiz_total * SR)) - len(audio)), 2), np.float32)])
     if cta_src:
-        audio = np.concatenate([audio, load_audio(cta["trim"], cta["trim"] + cta_len, cta_src)])
+        ca = load_audio(cta["trim"], cta["trim"] + cta_len, cta_src)
+        nf = int(0.04 * SR); ca[:nf] *= np.linspace(0, 1, nf)[:, None]   # soft entry after the cut
+        audio = np.concatenate([audio, np.zeros((int(round(lead * SR)), 2), np.float32), ca])
     audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
 
     sfx_bus = np.zeros(len(audio), np.float32)
@@ -490,8 +495,8 @@ def render(vi):
         add("ding", it["reveal"])
         if it["out"] < quiz_total: add("out", it["out"], 0.8)
     if cta_src:
-        add("whoosh", quiz_total - 0.25, 0.7)
-        cta_write = quiz_total + cta["write_at"] - cta["trim"]
+        add("whoosh", quiz_total - 0.2, 0.6)
+        cta_write = quiz_total + lead + cta["write_at"] - cta["trim"]
         add("pop", cta_write - 0.06, 0.8)
     # side-chain ducking: SFX drop ~12 dB while the voice is active (fast attack, slow release)
     hop = SR // 100
@@ -542,14 +547,15 @@ def render(vi):
         if cta_src and t >= quiz_total:
             # ---------------- call-to-action clip (cross-fades in from the last quiz frame)
             ct = t - quiz_total
-            want = min(int(ct * FPS), int(cta_len * FPS) - 1)
+            want = min(int(max(0.0, ct - lead) * FPS), int(cta_len * FPS) - 1)
             while c_idx < want:
                 buf = cdec.stdout.read(fsz)
                 if len(buf) < fsz: break
                 c_frame, c_idx = buf, c_idx + 1
             base = Image.frombuffer("RGB", (W, H), c_frame).convert("RGBA")
-            if ct < 0.4 and last_quiz is not None:
-                base = Image.blend(last_quiz, base, ease_out_cubic(ct / 0.4))
+            if ct < CTA_XFADE and last_quiz is not None:
+                x = clamp(ct / CTA_XFADE)
+                base = Image.blend(last_quiz, base, x * x * (3 - 2 * x))
             hp = ct - 0.3
             if hp > 0:
                 put(base, c_head, W / 2, TITLE_CY + 20, scale=0.85 + 0.15 * ease_out_back(hp / 0.45, 1.4),
