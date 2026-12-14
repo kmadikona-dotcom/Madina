@@ -70,9 +70,10 @@ YES = [8.90, 18.90, 25.35, 34.20, 43.10, 51.25, 59.00, 65.53, 73.30, 81.12, 89.6
 for _p, _l, _y in zip(P, LEND, YES):
     _p["lend"], _p["yes"] = _l, _y
 # (start, end, prophets, caption language)
-VIDEOS = [(0.00, 28.90, P[0:3], "ru"), (28.75, 54.15, P[3:6], "ru"), (54.15, 75.75, P[6:9], "kk"),
-          (75.75, 100.18, P[9:12], "kk")]
-END_HOLD = 1.2
+# each quiz part ends 0.15 s after the last "...عليه السلام"
+VIDEOS = [(0.00, 28.60, P[0:3], "ru"), (28.75, 53.80, P[3:6], "ru"), (54.15, 75.57, P[6:9], "kk"),
+          (75.75, 99.75, P[9:12], "kk")]
+END_HOLD = 0.2
 LANG = "ru"
 UI = {
     "ru": dict(title="Угадай пророка по эмодзи!", answer="Ответ"),
@@ -91,13 +92,13 @@ def tr(text): return KK[text] if LANG == "kk" else text
 # Call-to-action clips appended at the end: trim (s), keyword moment (s, in the original clip), captions
 CTA = {
     # ru: starts at "свободному владению..." (the false start before it is cut), lead = still frame while fading in
-    "ru": dict(trim=4.95, lead=0.6, write_at=6.94, head="Хотите свободно говорить на арабском?",
+    "ru": dict(trim=4.92, end=9.83, lead=0.0, write_at=6.94, head="Хотите свободно говорить на арабском?",
                line="Напишите в комментариях", word="арабский"),
-    "kk": dict(trim=1.0, lead=0.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
+    "kk": dict(trim=1.65, end=12.18, lead=0.0, write_at=9.44, head="Араб тілін еркін сөйлегің келе ме?",
                line="Комментарийге жазыңыз", word="араб тілі"),
 }
-CTA_TAIL = 0.6
-CTA_XFADE = 0.8
+CTA_TAIL = 0.0
+CTA_XFADE = 0.5
 TIMER = 3.0
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
@@ -443,7 +444,7 @@ def render(vi):
         return start + t - acc
 
     quiz_total = (end - start) + sum(d for _, d in freezes)
-    cta_len = (media_duration(cta_src) - cta["trim"]) if cta_src else 0.0
+    cta_len = (min(cta["end"], media_duration(cta_src)) - cta["trim"]) if cta_src else 0.0
     lead = cta["lead"] if cta_src else 0.0
     total = quiz_total + (lead + cta_len + CTA_TAIL if cta_src else 0.0)
     nfr = int(round(total * FPS))
@@ -476,6 +477,7 @@ def render(vi):
     if cta_src:
         ca = load_audio(cta["trim"], cta["trim"] + cta_len, cta_src)
         nf = int(0.04 * SR); ca[:nf] *= np.linspace(0, 1, nf)[:, None]   # soft entry after the cut
+        ne = int(0.08 * SR); ca[-ne:] *= np.linspace(1, 0, ne)[:, None]    # and a click-free end
         audio = np.concatenate([audio, np.zeros((int(round(lead * SR)), 2), np.float32), ca])
     audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
 
