@@ -17,11 +17,11 @@ body{{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0D
 .sun{{position:absolute;left:430px;top:190px;width:220px;height:220px}}.sun svg{{width:220px;height:220px;display:block}}
 .eagle{{position:absolute;left:396px;top:306px}}
 .w{{position:absolute;left:150px;right:150px;top:460px;text-align:center}}
-.k{{font-weight:800;font-size:26px;letter-spacing:6px;color:#FEC50C;text-transform:uppercase}}
-.h{{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:84px;line-height:1.03;margin-top:12px;text-shadow:0 6px 24px rgba(0,60,80,.25)}}
+.k{{font-weight:800;font-size:30px;letter-spacing:8px;color:#FEC50C;text-transform:uppercase}}
+.h{{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:80px;line-height:1.03;margin-top:10px;text-shadow:0 6px 24px rgba(0,60,80,.25)}}
 .h span{{color:#FEC50C}}
 .t{{font-weight:600;font-size:32px;line-height:1.4;margin-top:18px;color:#EFFBFD}}
-.books{{position:absolute;left:130px;right:130px;top:905px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 40px}}
+.books{{position:absolute;left:130px;right:130px;top:925px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 40px}}
 .bk{{display:flex;flex-direction:column;align-items:center;text-align:center}}
 .bk img{{display:block;filter:drop-shadow(0 14px 20px rgba(0,30,40,.4))}}
 .nm{{font-weight:700;font-size:20px;margin-top:12px;max-width:260px;line-height:1.2}}
@@ -35,9 +35,9 @@ body{{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0D
 <svg class="band r" viewBox="0 0 100 1920" style="height:1920px"><defs>{PAT.replace('id=orn','id=orn2').replace('width=120 height=120','width=100 height=100').replace('<path','<path transform="scale(.8333)"')}</defs><rect width=100 height=1920 fill="url(#orn2)"/></svg>
 <div class=top><i></i><span class=badge>@global_tajweed ✓</span><i></i></div>
 <div class=sun>{SUN}</div><div class=eagle>{EAGLE.replace('width=630 height=333','width=289 height=153')}</div>
-<div class=w><div class=k>В честь Дня Независимости</div>
+<div class=w><div class=k>Напоминаем</div>
 <div class=h>Сегодня —<br><span>последний день</span><br>акции</div>
-<div class=t>Успейте приобрести все наши книги<br>со скидкой <b style="color:#FEC50C">−30%</b></div></div>
+<div class=t style="margin-top:14px">в честь <b style="color:#FEC50C;font-weight:800">Дня Независимости</b> —<br>все наши книги со скидкой <b style="color:#FEC50C;font-weight:800">−30%</b></div></div>
 <div class=books>
 {b("c_cover.png",150,"15 000","10 500","Хильят ат-тилява")}
 {b("c_illus.png",140,"20 000","14 000","Иллюстрированный таджвид")}
