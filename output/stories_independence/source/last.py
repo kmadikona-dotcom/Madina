@@ -4,12 +4,12 @@ kz=open("build.py").read()
 EAGLE=eval(kz.split("EAGLE=",1)[1].split("\n",1)[0])
 I="../sale/sh/"
 def b(img,w,o,n,name):
-    return f'<div class=bk><img src={I}{img} style="width:{w}px"><div class=nm>{name}</div><div class=pr><s>{o} ₸</s><b>{n} ₸</b></div></div>'
+    return f'<div class=bk><img class={img[2:5]} src={I}{img} style="width:{w}px"><div class=nm>{name}</div><div class=pr><s>{o} ₸</s><b>{n} ₸</b></div></div>'
 H=f'''<!DOCTYPE html><html><head><meta charset=utf-8><style>
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700;800&display=block');
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:1080px;height:1920px;overflow:hidden}}
-body{{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0DA 0,#00AFCA 32%,#0090AB 62%,#007A93 100%);color:#fff;position:relative}}
+body{{font-family:Montserrat,sans-serif;background:radial-gradient(circle at 50% 30%,#22C3DC 0,#00AFCA 45%,#0095B0 100%);color:#fff;position:relative}}
 .band{{position:absolute;top:0;bottom:0;width:100px}}.band.l{{left:22px}}.band.r{{right:22px;transform:scaleX(-1)}}
 .top{{position:absolute;top:110px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px}}
 .top i{{display:block;width:140px;height:3px;background:rgba(255,255,255,.55)}}
@@ -21,9 +21,10 @@ body{{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0D
 .h{{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:80px;line-height:1.03;margin-top:10px;text-shadow:0 6px 24px rgba(0,60,80,.25)}}
 .h span{{color:#FEC50C}}
 .t{{font-weight:600;font-size:32px;line-height:1.4;margin-top:18px;color:#EFFBFD}}
-.books{{position:absolute;left:130px;right:130px;top:925px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 40px}}
+.books{{position:absolute;left:130px;right:130px;top:925px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 34px}}
 .bk{{display:flex;flex-direction:column;align-items:center;text-align:center}}
 .bk img{{display:block;filter:drop-shadow(0 14px 20px rgba(0,30,40,.4))}}
+.bk img.juz{{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 14px 22px rgba(0,30,40,.55))}}
 .nm{{font-weight:700;font-size:20px;margin-top:12px;max-width:260px;line-height:1.2}}
 .pr{{display:flex;gap:10px;align-items:center;margin-top:6px}}
 .pr s{{font-weight:600;font-size:20px;opacity:.75;text-decoration-color:#FEC50C;text-decoration-thickness:2px}}
@@ -41,7 +42,7 @@ body{{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0D
 <div class=books>
 {b("c_cover.png",150,"15 000","10 500","Хильят ат-тилява")}
 {b("c_illus.png",140,"20 000","14 000","Иллюстрированный таджвид")}
-{b("c_juz.png",210,"16 000","11 200","Джуз Амма")}
+{b("c_juz_hi.png",250,"16 000","11 200","Джуз Амма")}
 {b("c_arabic.png",300,"55 000","38 500","Набор по арабскому языку")}
 {b("c_kids.png",260,"15 000","10 500","Детский таджвид")}
 </div>

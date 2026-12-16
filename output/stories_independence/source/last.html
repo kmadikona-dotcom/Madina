@@ -2,7 +2,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Montserrat:wght@500;600;700;800&display=block');
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden}
-body{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0DA 0,#00AFCA 32%,#0090AB 62%,#007A93 100%);color:#fff;position:relative}
+body{font-family:Montserrat,sans-serif;background:radial-gradient(circle at 50% 30%,#22C3DC 0,#00AFCA 45%,#0095B0 100%);color:#fff;position:relative}
 .band{position:absolute;top:0;bottom:0;width:100px}.band.l{left:22px}.band.r{right:22px;transform:scaleX(-1)}
 .top{position:absolute;top:110px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:26px}
 .top i{display:block;width:140px;height:3px;background:rgba(255,255,255,.55)}
@@ -14,9 +14,10 @@ body{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0DA
 .h{font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:80px;line-height:1.03;margin-top:10px;text-shadow:0 6px 24px rgba(0,60,80,.25)}
 .h span{color:#FEC50C}
 .t{font-weight:600;font-size:32px;line-height:1.4;margin-top:18px;color:#EFFBFD}
-.books{position:absolute;left:130px;right:130px;top:925px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 40px}
+.books{position:absolute;left:130px;right:130px;top:925px;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:34px 34px}
 .bk{display:flex;flex-direction:column;align-items:center;text-align:center}
 .bk img{display:block;filter:drop-shadow(0 14px 20px rgba(0,30,40,.4))}
+.bk img.juz{filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 14px 22px rgba(0,30,40,.55))}
 .nm{font-weight:700;font-size:20px;margin-top:12px;max-width:260px;line-height:1.2}
 .pr{display:flex;gap:10px;align-items:center;margin-top:6px}
 .pr s{font-weight:600;font-size:20px;opacity:.75;text-decoration-color:#FEC50C;text-decoration-thickness:2px}
@@ -32,11 +33,11 @@ body{font-family:Montserrat,sans-serif;background:linear-gradient(180deg,#1EC0DA
 <div class=h>Сегодня —<br><span>последний день</span><br>акции</div>
 <div class=t style="margin-top:14px">в честь <b style="color:#FEC50C;font-weight:800">Дня Независимости</b> —<br>все наши книги со скидкой <b style="color:#FEC50C;font-weight:800">−30%</b></div></div>
 <div class=books>
-<div class=bk><img src=../sale/sh/c_cover.png style="width:150px"><div class=nm>Хильят ат-тилява</div><div class=pr><s>15 000 ₸</s><b>10 500 ₸</b></div></div>
-<div class=bk><img src=../sale/sh/c_illus.png style="width:140px"><div class=nm>Иллюстрированный таджвид</div><div class=pr><s>20 000 ₸</s><b>14 000 ₸</b></div></div>
-<div class=bk><img src=../sale/sh/c_juz.png style="width:210px"><div class=nm>Джуз Амма</div><div class=pr><s>16 000 ₸</s><b>11 200 ₸</b></div></div>
-<div class=bk><img src=../sale/sh/c_arabic.png style="width:300px"><div class=nm>Набор по арабскому языку</div><div class=pr><s>55 000 ₸</s><b>38 500 ₸</b></div></div>
-<div class=bk><img src=../sale/sh/c_kids.png style="width:260px"><div class=nm>Детский таджвид</div><div class=pr><s>15 000 ₸</s><b>10 500 ₸</b></div></div>
+<div class=bk><img class=cov src=../sale/sh/c_cover.png style="width:150px"><div class=nm>Хильят ат-тилява</div><div class=pr><s>15 000 ₸</s><b>10 500 ₸</b></div></div>
+<div class=bk><img class=ill src=../sale/sh/c_illus.png style="width:140px"><div class=nm>Иллюстрированный таджвид</div><div class=pr><s>20 000 ₸</s><b>14 000 ₸</b></div></div>
+<div class=bk><img class=juz src=../sale/sh/c_juz_hi.png style="width:250px"><div class=nm>Джуз Амма</div><div class=pr><s>16 000 ₸</s><b>11 200 ₸</b></div></div>
+<div class=bk><img class=ara src=../sale/sh/c_arabic.png style="width:300px"><div class=nm>Набор по арабскому языку</div><div class=pr><s>55 000 ₸</s><b>38 500 ₸</b></div></div>
+<div class=bk><img class=kid src=../sale/sh/c_kids.png style="width:260px"><div class=nm>Детский таджвид</div><div class=pr><s>15 000 ₸</s><b>10 500 ₸</b></div></div>
 </div>
 <svg class=arrow viewBox="0 0 90 120"><path d="M45 6 V100 M14 72 L45 106 L76 72" fill=none stroke="#FEC50C" stroke-width=10 stroke-linecap=round stroke-linejoin=round /></svg>
 <div class=foot>GLOBAL TAJWEED</div>
