@@ -64,7 +64,7 @@ body{{background:#333;display:flex;flex-wrap:wrap;gap:30px;padding:30px}}
 .chips{{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px}}
 .chips span{{font:700 54px Amiri;color:#fff;background:rgba(255,255,255,.1);border:2px solid rgba(165,224,213,.4);border-radius:20px;padding:0 22px}}
 '''
-def page(part,words,start):
+def page(part,words,start,cta=False):
     n=len(words)+1; out=[]
     for i,(a,t,r,k) in enumerate(words):
         cls='ru long' if len(r)>24 else 'ru'
@@ -73,7 +73,13 @@ def page(part,words,start):
 <div class="ic"><svg viewBox="0 0 200 200">{DEFS}{CI[k]}</svg></div>
 <div class="{cls}">{r}</div><div class="sw">Листайте 👉</div></section>''')
     chips=''.join(f'<span>{a}</span>' for a,*_ in words)
-    out.append(f'''<section class="s d" id="p{n}" style="gap:44px;padding:150px 60px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
+    if cta: out.append(f'''<section class="s d" id="p{n}" style="gap:46px;padding:150px 70px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
+<div class="pill">РАЗГОВОРНЫЙ АРАБСКИЙ</div>
+<div class="big" style="font-size:96px;line-height:1.15">ХОЧЕШЬ ИЗУЧАТЬ<br><span class="pl">АРАБСКИЙ</span><br>В ЖИВОЙ ПРАКТИКЕ?</div>
+<div class="sm">Учим слова и сразу говорим их вслух —<br>через разговорную практику</div>
+<div class="cta" style="font-size:44px;text-align:center">Напиши <span style="background:#A5E0D5;color:#0B302C;padding:2px 16px;border-radius:12px">АРАБСКИЙ</span><br>в комментариях 👇</div>
+<div class="it" style="font-size:40px">и мы расскажем о курсе 🤍</div></section>''')
+    else: out.append(f'''<section class="s d" id="p{n}" style="gap:44px;padding:150px 60px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
 <div class="big" style="font-size:80px;line-height:1.15">КАКОЕ СЛОВО<br><span class="pl">ТЫ БЫ ПОДАРИЛ(А)</span><br>БЛИЗКОМУ ЧЕЛОВЕКУ?</div>
 <div class="chips gift">{chips}</div>
 <div class="it" style="font-size:44px">Напиши в комментариях 🤍</div></section>''')
@@ -84,4 +90,4 @@ import os
 from cute_icons import I as CI, DEFS
 d=os.path.dirname(os.path.abspath(__file__))
 open(f'{d}/slova-dlya-dushi-1.html','w').write(page(1,W[:11],0))
-open(f'{d}/slova-dlya-dushi-2.html','w').write(page(2,W[11:],11))
+open(f'{d}/slova-dlya-dushi-2.html','w').write(page(2,W[11:],11,cta=True))
