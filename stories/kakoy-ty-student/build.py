@@ -5,8 +5,9 @@ css=css.replace('{pattern}',re.search(r'pattern="""(.*?)"""',src,re.S).group(1))
 css+='''.q{font:700 92px/1.7 Amiri;direction:rtl;text-align:center}
 .qru{font:700 64px/1.15 Oswald;text-transform:uppercase;text-align:center}.qru span{background:#fff;color:#0B302C;padding:2px 26px 8px;display:inline-block}
 .row{padding:12px 30px}.row .e{font-size:60px;flex:none}.row .r{flex:1;text-align:left}.row .a{font-size:58px}
-.gap{flex:none;width:900px}'''
-def row(e,a,r): return f'<div class="row"><div class="e">{e}</div><div class="r">{r}</div><div class="a">{a}</div></div>'
+.gap{flex:none;width:900px}
+.num{flex:none;width:84px;height:84px;border-radius:50%;background:#A5E0D5;color:#0B302C;font:700 56px/84px Oswald;text-align:center}'''
+def row(k,e,a,r): return f'<div class="row"><div class="num">{k}</div><div class="e">{e}</div><div class="r">{r}</div><div class="a">{a}</div></div>'
 Q=[('أَيُّ طَالِبٍ أَنْتَ؟','Какой ты студент?',[('⏰','أَصِلُ قَبْلَ الْمُعَلِّمِ','Прихожу раньше учителя'),('🏃‍♀️','أَتَأَخَّرُ دَائِمًا','Всегда опаздываю')]),
    ('مَتَى تُحِبُّ أَنْ تَدْرُسَ؟','Когда ты любишь заниматься?',[('🌅','أُحِبُّ الدُّرُوسَ الصَّبَاحِيَّةَ','Люблю утренние уроки'),('🌙','أُحِبُّ الدُّرُوسَ الْمَسَائِيَّةَ','Люблю вечерние уроки')]),
    ('مَتَى تُنْجِزُ الْوَاجِبَ؟','Когда ты делаешь домашку?',[('✅','فَوْرًا','Сразу'),('⏳','فِي آخِرِ لَحْظَةٍ','В последний момент')]),
@@ -22,7 +23,7 @@ for i,(q,ru,opts) in enumerate(Q):
     fs=' style="font-size:80px"' if len(q)>28 else ''
     S.append(('',f'''<div class="pill">ВОПРОС {i+1} ИЗ {len(Q)}</div>
 <div class="q"{fs}>{q}</div><div class="qru"><span>{ru}</span></div>
-<div class="rows">{''.join(row(*o) for o in opts)}</div><div class="gap" style="height:330px"></div>'''))
+<div class="rows">{''.join(row(j+1,*o) for j,o in enumerate(opts))}</div><div class="gap" style="height:330px"></div>'''))
 S.append(('d','''<div class="pill">У НАС ОТЛИЧНАЯ НОВОСТЬ 🎉</div>
 <div class="big" style="font-size:92px">В ЯНВАРЕ<br><span class="pl">СТАРТУЕТ</span><br>НОВЫЙ ПОТОК 🗓️</div>
 <div class="sm" style="font-size:44px">арабского языка</div>
