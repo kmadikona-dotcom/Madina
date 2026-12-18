@@ -76,9 +76,8 @@ def page(part,words,start,cta=False):
     if cta: out.append(f'''<section class="s d" id="p{n}" style="gap:46px;padding:150px 70px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
 <div class="pill">РАЗГОВОРНЫЙ АРАБСКИЙ</div>
 <div class="big" style="font-size:96px;line-height:1.15">ХОЧЕШЬ ИЗУЧАТЬ<br><span class="pl">АРАБСКИЙ</span><br>В ЖИВОЙ ПРАКТИКЕ?</div>
-<div class="sm">Учим слова и сразу говорим их вслух —<br>через разговорную практику</div>
-<div class="cta" style="font-size:44px;text-align:center">Напиши <span style="background:#A5E0D5;color:#0B302C;padding:2px 16px;border-radius:12px">АРАБСКИЙ</span><br>в комментариях 👇</div>
-<div class="it" style="font-size:40px">и мы расскажем о курсе 🤍</div></section>''')
+<div class="sm">Учим слова и сразу применяем их<br>в разговорной практике</div>
+<div class="cta" style="font-size:44px;text-align:center">Напиши <span style="background:#A5E0D5;color:#0B302C;padding:2px 16px;border-radius:12px">АРАБСКИЙ</span><br>в комментариях 👇</div></section>''')
     else: out.append(f'''<section class="s d" id="p{n}" style="gap:44px;padding:150px 60px 110px"><div class="h">@global_arabic</div><div class="n">{n:02d} / {n:02d}</div>
 <div class="big" style="font-size:80px;line-height:1.15">КАКОЕ СЛОВО<br><span class="pl">ТЫ БЫ ПОДАРИЛ(А)</span><br>БЛИЗКОМУ ЧЕЛОВЕКУ?</div>
 <div class="chips gift">{chips}</div>
