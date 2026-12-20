@@ -45,7 +45,7 @@ def deco(theme):
     sk="#F28A4A" if theme=="green" else "#E8742F"
     return (f'<div class=orb style="width:420px;height:420px;background:{c1};left:-160px;top:820px"></div>'
             f'<div class=orb style="width:300px;height:300px;background:{c2};right:-120px;top:120px;opacity:.35;animation-duration:7s"></div>'
-            +"".join(f'<i class=spk style="color:{sk};left:{x}px;top:{y}px;animation-delay:{d}s"></i>' for x,y,d in [(120,300,.5),(930,520,1.3),(170,1080,2.0),(890,1150,.9),(540,250,1.7)]))
+            )
 def page(i,theme,body,moon=False):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{css}</style></head><body class={theme}>{deco(theme)}{'<div class="moon float"></div>' if moon else ''}
