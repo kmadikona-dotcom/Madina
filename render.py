@@ -95,15 +95,20 @@ def tr(text): return KK[text] if LANG == "kk" else text
 
 # Call-to-action clips appended at the end: trim (s), keyword moment (s, in the original clip), captions
 CTA = {
-    # ru: starts at "свободному владению..." (the false start before it is cut), lead = still frame while fading in
-    "ru": dict(trim=4.92, end=9.83, lead=0.0, write_at=6.94, head="Хотите свободно говорить на арабском?",
+    # ru: "Хотите обучиться" (1.45-2.85) + "свободному владению ... «арабский»" (4.95-8.6); a second voice
+    # says "угу" at 9.33, so the clip ends at 8.75. frame = (zoom, x offset) puts the face on the centre line
+    "ru": dict(parts=[(1.45, 2.95), (4.95, 8.75)], lead=0.25, write_at=6.94, frame=(1.025, 1),
+               head="Хотите свободно говорить на арабском?",
                line="Напишите в комментариях", word="арабский"),
     # kk: the first take (1.8-6.5 s) is a false start; the clean take starts at 7.4 s
-    "kk": dict(trim=7.30, end=12.18, lead=0.0, write_at=9.44, head="Араб тілінде еркін сөйлегің келе ме?",
+    "kk": dict(parts=[(7.30, 12.18)], lead=0.15, write_at=9.44, frame=(1.0, 0), head="Араб тілінде еркін сөйлегің келе ме?",
                line="Комментарийге жазыңыз", word="араб тілі"),
 }
 CTA_TAIL = 0.0
-CTA_XFADE = 0.5
+CTA_XFADE = 0.9
+PART_XFADE = 0.2   # dissolve over the jump cut between CTA parts
+# quiz footage: zoom 4.5 % and shift so the speaker's face sits on x = 540 (it is at x = 563 in the source)
+QUIZ_VF = f"fps=30,scale=1129:2006,crop=1080:1920:48:46"
 TIMER = 3.0
 AR_DIGITS = "٠١٢٣٤٥٦٧٨٩"
 
@@ -176,10 +181,11 @@ def wrap_ru(text, font, maxw):
 # about y 780..1290, x 380..750 in the source, so nothing is drawn there.
 SAFE_TOP, SAFE_BOTTOM, SAFE_L, SAFE_R, SAFE_R_LOW = 241, 1684, 45, 1029, 900
 HEAD_TOP, HEAD_BOTTOM = 775, 1295
+HEAD_BOX = (350, 790, 735, 1290)   # speaker's head after centring (x0, y0, x1, y1), kept free of graphics
 TITLE_CY = 322            # title panel 236..400 incl. shadow; panel itself 248..388
 CARD_H, CARD_CY = 300, 610  # cards 460..760
-PANEL_W, PANEL_H = 840, 372
-PANEL_CX, PANEL_CY = SAFE_L + 10 + PANEL_W // 2, 1310 + PANEL_H // 2   # 1310..1682, x 55..895
+PANEL_W, PANEL_H = 690, 372
+PANEL_CX, PANEL_CY = W // 2, 1298 + PANEL_H // 2   # centred: x 195..885, y 1298..1670 (shadow stays inside the safe zone)
 
 def card_sprite(emoji, arw, ruw, cw):
     ch = CARD_H
@@ -201,7 +207,7 @@ def card_sprite(emoji, arw, ruw, cw):
     return shadowed(card, radius=14, offset=(0, 8), pad=24)
 
 def build_title():
-    pw, ph = 960, 150
+    pw, ph = 930, 150
     panel = rounded((pw, ph), 38, NAVY + (225,), outline=GOLD + (255,), width=4)
     t1 = text_sprite("خَمِّنِ النَّبِيَّ مِنَ الرُّمُوزِ!", ar(60), GOLD + (255,), pad=4, direction="rtl")
     panel.alpha_composite(t1, ((pw - t1.width) // 2, 12 + (88 - t1.height) // 2))
@@ -240,7 +246,7 @@ def build_answer(pr):
     return im
 
 def build_cta_head(text):
-    pw = 960
+    pw = 930
     f = mont(46, "ExtraBold")
     d = ImageDraw.Draw(Image.new("RGBA", (1, 1)))
     words = text.split()
@@ -449,7 +455,21 @@ def render(vi):
         return start + t - acc
 
     quiz_total = (end - start) + sum(d for _, d in freezes)
-    cta_len = (min(cta["end"], media_duration(cta_src)) - cta["trim"]) if cta_src else 0.0
+    parts = [(a, min(b, media_duration(cta_src))) for a, b in cta["parts"]] if cta_src else []
+    cta_len = sum(b - a for a, b in parts)
+    def c2o(t_orig):  # CTA source time -> time inside the trimmed CTA
+        acc = 0.0
+        for a, b in parts:
+            if t_orig <= b: return acc + max(0.0, t_orig - a)
+            acc += b - a
+        return acc
+    def o2c(ct):      # time inside the trimmed CTA -> CTA source time
+        acc = 0.0
+        for a, b in parts:
+            if ct < acc + (b - a): return a + ct - acc
+            acc += b - a
+        return parts[-1][1] - 1e-3
+    joins = [sum(b - a for a, b in parts[:k]) for k in range(1, len(parts))]
     lead = cta["lead"] if cta_src else 0.0
     total = quiz_total + (lead + cta_len + CTA_TAIL if cta_src else 0.0)
     intro_len = (INTRO[1] - INTRO[0]) if vi in INTRO_FOR else 0.0
@@ -461,8 +481,8 @@ def render(vi):
     items = []
     for k, pr in enumerate(prs):
         n = len(pr["words"])
-        cw = 300 if n == 3 else 228
-        gap = 26 if n == 3 else 14
+        cw = 292 if n == 3 else 222
+        gap = 20 if n == 3 else 12
         cards = [card_sprite(e, a, tr(r), cw) for e, a, r, _ in pr["words"]]
         row_w = n * cw + (n - 1) * gap
         xs = [(W - row_w) / 2 + cw / 2 + i * (cw + gap) for i in range(n)]
@@ -481,9 +501,13 @@ def render(vi):
     audio = np.concatenate(pieces)[:int(round(quiz_total * SR))]
     audio = np.concatenate([audio, np.zeros((max(0, int(round(quiz_total * SR)) - len(audio)), 2), np.float32)])
     if cta_src:
-        ca = load_audio(cta["trim"], cta["trim"] + cta_len, cta_src)
-        nf = int(0.04 * SR); ca[:nf] *= np.linspace(0, 1, nf)[:, None]   # soft entry after the cut
-        ne = int(0.08 * SR); ca[-ne:] *= np.linspace(1, 0, ne)[:, None]    # and a click-free end
+        chunks = []
+        for a, b in parts:
+            ch = load_audio(a, b, cta_src)
+            nf = int(0.015 * SR); ch[:nf] *= np.linspace(0, 1, nf)[:, None]; ch[-nf:] *= np.linspace(1, 0, nf)[:, None]
+            chunks.append(ch)
+        ca = np.concatenate(chunks)
+        ne = int(0.08 * SR); ca[-ne:] *= np.linspace(1, 0, ne)[:, None]    # click-free end
         audio = np.concatenate([audio, np.zeros((int(round(lead * SR)), 2), np.float32), ca])
     audio = np.concatenate([audio, np.zeros((max(0, int(total * SR) - len(audio)) + SR, 2), np.float32)])[:int(total * SR)]
 
@@ -504,7 +528,7 @@ def render(vi):
         if it["out"] < quiz_total: add("out", it["out"], 0.8)
     if cta_src:
         add("whoosh", quiz_total - 0.2, 0.6)
-        cta_write = quiz_total + lead + cta["write_at"] - cta["trim"]
+        cta_write = quiz_total + lead + c2o(cta["write_at"])
         add("pop", cta_write - 0.06, 0.8)
     # side-chain ducking: SFX drop ~12 dB while the voice is active (fast attack, slow release)
     hop = SR // 100
@@ -532,8 +556,8 @@ def render(vi):
         wf.writeframes((audio * 32767).astype(np.int16).tobytes())
 
     # ---------------- video
-    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end + 0.5}", "-i", SRC, "-an",
-                            "-vf", f"fps={FPS},scale={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{start}", "-to", f"{end + CTA_XFADE + 0.5}", "-i", SRC, "-an",
+                            "-vf", QUIZ_VF, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                            stdout=subprocess.PIPE)
     out_path = os.path.join(OUT_DIR, f"video_{vi + 1}.mp4")
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
@@ -548,17 +572,36 @@ def render(vi):
         if not os.path.exists(lut):
             subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "make_lut.py"),
                             SRC, cta_src, lut], check=True, capture_output=True)
-        cdec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{cta['trim']}", "-i", cta_src, "-an",
-                                 "-vf", f"fps={FPS},scale={W}:{H},lut3d={lut}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+        zoom, cx = cta["frame"]
+        sw, sh = 2 * round(W * zoom / 2), 2 * round(H * zoom / 2)
+        cdec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{parts[0][0]}", "-i", cta_src, "-an",
+                                 "-vf", f"fps={FPS},scale={sw}:{sh},crop={W}:{H}:{cx}:{(sh - H) // 2},lut3d={lut}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                                 stdout=subprocess.PIPE)
         c_head, c_line, c_pill = build_cta_head(cta["head"]), build_cta_line(cta["line"]), build_cta_pill(cta["word"])
-        c_idx, c_frame, last_quiz = -1, None, None
+        c_idx, c_frame, last_ov, held = -1, None, None, {}
 
     if intro_len:
         idec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{INTRO[0]}", "-to", f"{INTRO[1] + 0.5}", "-i", SRC,
-                                 "-an", "-vf", f"fps={FPS},scale={W}:{H}", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
+                                 "-an", "-vf", QUIZ_VF, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"],
                                 stdout=subprocess.PIPE)
         i_idx, i_frame = -1, None
+    audit = dict(frames=0, outside=0, head=0, worst=None)
+    def check(ov):
+        a = ov.getchannel("A").point(lambda v: 255 if v > 24 else 0)
+        bb = a.getbbox(); audit["frames"] += 1
+        if not bb: return
+        x0, y0, x1, y1 = bb
+        bad = x0 < SAFE_L or y0 < SAFE_TOP or x1 > SAFE_R or y1 > SAFE_BOTTOM
+        low = a.crop((SAFE_R_LOW, 1173, W, H)).getbbox()
+        if bad or low:
+            audit["outside"] += 1; audit["worst"] = (round(f / FPS, 2), bb)
+            for k, v in (("left", x0 < SAFE_L), ("top", y0 < SAFE_TOP), ("right", x1 > SAFE_R),
+                         ("bottom", y1 > SAFE_BOTTOM), ("buttons", bool(low))):
+                if v: audit[k] = audit.get(k, 0) + 1
+            if low: audit["buttons_box"] = tuple(n + o for n, o in zip(low, (SAFE_R_LOW, 1173, SAFE_R_LOW, 1173)))
+        if a.crop(HEAD_BOX).getbbox():
+            audit["head"] += 1
+
     for f in range(nfr):
         t = f / FPS
         if t < intro_len:
@@ -569,33 +612,51 @@ def render(vi):
                 if len(buf) < fsz: break
                 i_frame, i_idx = buf, i_idx + 1
             base = Image.frombuffer("RGB", (W, H), i_frame).convert("RGBA")
-            put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+            put(ov, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+            check(ov); base.alpha_composite(ov)
             enc.stdin.write(base.convert("RGB").tobytes())
             continue
         t -= intro_len
         if cta_src and t >= quiz_total:
             # ---------------- call-to-action clip (cross-fades in from the last quiz frame)
             ct = t - quiz_total
-            want = min(int(max(0.0, ct - lead) * FPS), int(cta_len * FPS) - 1)
+            pt = min(max(0.0, ct - lead), cta_len - 1e-3)          # time inside the trimmed CTA
+            want = int(round((o2c(pt) - parts[0][0]) * FPS))       # frame index in the decoded CTA source
             while c_idx < want:
                 buf = cdec.stdout.read(fsz)
                 if len(buf) < fsz: break
                 c_frame, c_idx = buf, c_idx + 1
             base = Image.frombuffer("RGB", (W, H), c_frame).convert("RGBA")
-            if ct < CTA_XFADE and last_quiz is not None:
+            for j in joins:   # dissolve over the jump cut between parts
+                if pt < j - 0.5 / FPS: held[j] = base.copy()
+                elif pt < j + PART_XFADE and j in held:
+                    x = clamp((pt - j) / PART_XFADE)
+                    base = Image.blend(held[j], base, x * x * (3 - 2 * x))
+            if ct < CTA_XFADE and last_ov is not None:
+                # quiz footage keeps playing underneath while it dissolves into the CTA
+                want_q = int(round((end - start + ct) * FPS))
+                while src_idx < want_q:
+                    buf = dec.stdout.read(fsz)
+                    if len(buf) < fsz: break
+                    frame, src_idx = buf, src_idx + 1
+                q = Image.frombuffer("RGB", (W, H), frame).convert("RGBA")
+                q.alpha_composite(last_ov)
                 x = clamp(ct / CTA_XFADE)
-                base = Image.blend(last_quiz, base, x * x * (3 - 2 * x))
+                base = Image.blend(q, base, x * x * (3 - 2 * x))
+            ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             hp = ct - 0.3
             if hp > 0:
-                put(base, c_head, W / 2, TITLE_CY + 20, scale=0.85 + 0.15 * ease_out_back(hp / 0.45, 1.4),
+                put(ov, c_head, W / 2, TITLE_CY + 20, scale=0.85 + 0.15 * ease_out_back(hp / 0.45, 1.4),
                     alpha=clamp(hp / 0.25))
             wt = t - cta_write
             lt = wt + 0.6
             if lt > 0:
-                put(base, c_line, PANEL_CX, 1380, scale=0.85 + 0.15 * ease_out_cubic(lt / 0.35), alpha=clamp(lt / 0.2))
+                put(ov, c_line, PANEL_CX, 1380, scale=0.85 + 0.15 * ease_out_cubic(lt / 0.35), alpha=clamp(lt / 0.2))
             if wt > 0:
                 pulse = 1 + 0.045 * math.sin(max(0, wt - 0.5) * 6) if wt > 0.5 else 1
-                put(base, c_pill, PANEL_CX, 1555, scale=ease_out_back(wt / 0.5, 2.0) * pulse, alpha=clamp(wt / 0.12))
+                put(ov, c_pill, PANEL_CX, 1555, scale=ease_out_back(wt / 0.5, 2.0) * pulse, alpha=clamp(wt / 0.12))
+            check(ov); base.alpha_composite(ov)
             enc.stdin.write(base.convert("RGB").tobytes())
             continue
         want = int(round((o2s(t) - start) * FPS))
@@ -608,11 +669,12 @@ def render(vi):
             x = clamp(t / INTRO_XFADE)
             base = Image.blend(Image.frombuffer("RGB", (W, H), i_frame).convert("RGBA"), base, x * x * (3 - 2 * x))
 
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         # title (pops in place at start; already on screen after an intro)
         if intro_len:
-            put(base, title, W / 2, TITLE_CY)
+            put(ov, title, W / 2, TITLE_CY)
         else:
-            put(base, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
+            put(ov, title, W / 2, TITLE_CY, scale=0.85 + 0.15 * ease_out_cubic(t / 0.5), alpha=clamp(t / 0.3))
 
         for it in items:
             if t < it["t_on"][0] - 0.3 or t > it["out"] + 0.35:
@@ -622,20 +684,20 @@ def render(vi):
             fo_sc = 1 if t <= it["out"] else 1 - 0.12 * ease_in_cubic((t - it["out"]) / 0.3)
             # question badge, tucked under the title
             pb = ease_out_back((t - (it["t_on"][0] - 0.3)) / 0.35, 1.5)
-            put(base, it["badge"], W / 2, TITLE_CY + 106, scale=pb * fo_sc, alpha=fo)
+            put(ov, it["badge"], W / 2, TITLE_CY + 106, scale=pb * fo_sc, alpha=fo)
             # emoji cards, one per spoken word (above the head)
             for c, x, ton in zip(it["cards"], it["xs"], it["t_on"]):
                 lt = t - ton
                 if lt < 0: continue
-                sc = ease_out_back(lt / 0.42, 1.7)
+                sc = ease_out_back(lt / 0.42, 1.3)
                 wob = math.sin(lt * 2.6 + x) * 3 if lt > 0.42 else 0
-                put(base, c, x, CARD_CY + wob + 30 * (1 - ease_out_cubic(lt / 0.3)) + fo_dy, scale=sc * fo_sc,
+                put(ov, c, x, CARD_CY + wob + 30 * (1 - ease_out_cubic(lt / 0.3)) + fo_dy, scale=sc * fo_sc,
                     alpha=clamp(lt / 0.12) * fo)
             # answer panel (below the head, left of the Reels buttons)
             if t >= it["L"] - 0.15:
                 lt = t - (it["L"] - 0.15)
                 psc = (0.85 + 0.15 * ease_out_cubic(lt / 0.35)) * fo_sc
-                put(base, apanel, PANEL_CX, PANEL_CY, scale=psc, alpha=clamp(lt / 0.2) * fo)
+                put(ov, apanel, PANEL_CX, PANEL_CY, scale=psc, alpha=clamp(lt / 0.2) * fo)
                 cy = CONTENT_CY
                 if t < it["reveal"] + 0.25:
                     el = clamp(t - it["ts"], 0, TIMER)
@@ -644,15 +706,16 @@ def render(vi):
                     pop = (el % 1.0) / 0.35 if t >= it["ts"] else 1.0
                     ts_sp = timer_sprite(remain / TIMER, digit, pop)
                     sc = 1.0 if t < it["reveal"] else 1 - ease_in_cubic((t - it["reveal"]) / 0.25)
-                    put(base, ts_sp, PANEL_CX, cy, scale=sc * ease_out_cubic(lt / 0.4), alpha=fo)
+                    put(ov, ts_sp, PANEL_CX, cy, scale=sc * ease_out_cubic(lt / 0.4), alpha=fo)
                 if t >= it["reveal"]:
                     rt = t - it["reveal"]
-                    sparkles(base, PANEL_CX, cy, rt, int(it["reveal"] * 100))
+                    sparkles(ov, PANEL_CX, cy, rt, int(it["reveal"] * 100))
                     sc = ease_out_back(rt / 0.5, 1.5)
                     pulse = 1 + 0.02 * math.sin(rt * 5) if rt > 0.5 else 1
-                    put(base, it["ans"], PANEL_CX, cy, scale=sc * pulse * fo_sc, alpha=clamp(rt / 0.12) * fo)
+                    put(ov, it["ans"], PANEL_CX, cy, scale=sc * pulse * fo_sc, alpha=clamp(rt / 0.12) * fo)
         if cta_src and t + 1.5 / FPS >= quiz_total:
-            last_quiz = base.copy()
+            last_ov = ov.copy()
+        check(ov); base.alpha_composite(ov)
         enc.stdin.write(base.convert("RGB").tobytes())
         if f % 150 == 0:
             print(f"video {vi + 1}: frame {f}/{nfr}", flush=True)
@@ -660,7 +723,7 @@ def render(vi):
     if cta_src: cdec.kill()
     if intro_len: idec.kill()
     os.remove(wav_path)
-    print("done", out_path, f"{total + intro_len:.2f}s")
+    print("done", out_path, f"{total + intro_len:.2f}s", "| safe-zone audit:", audit)
 
 for vi in (ONLY or range(len(VIDEOS))):
     render(vi)
