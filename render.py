@@ -104,6 +104,10 @@ CTA = {
     "kk": dict(parts=[(7.30, 12.18)], lead=0.15, write_at=9.44, frame=(1.0, 0), head="Араб тілінде еркін сөйлегің келе ме?",
                line="Комментарийге жазыңыз", word="араб тілі"),
 }
+# per-video CTA overrides (video index -> fields)
+CTA_OVERRIDE = {
+    0: dict(parts=[(1.45, 2.25), (4.95, 8.75)]),   # video 1: drop the drawn-out pause after "обучиться"
+}
 CTA_TAIL = 0.0
 CTA_XFADE = 0.9
 PART_XFADE = 0.2   # dissolve over the jump cut between CTA parts
@@ -427,7 +431,7 @@ def render(vi):
     DIGIT_FONT = mont(100, "ExtraBold")
     start, end, prs, LANG = VIDEOS[vi]
     cta_src = CTA_SRC.get(LANG)
-    cta = CTA[LANG]
+    cta = {**CTA[LANG], **CTA_OVERRIDE.get(vi, {})}
     # freezes (source time, duration) so every timer gets its full 3 s before the name is spoken
     freezes = []
     for pr in prs:
