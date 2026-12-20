@@ -72,7 +72,7 @@ page("cream","""
  <div class=kick>Вопрос к вам</div>
  <div class=h style="font-size:64px">А как вы думаете, почему порой нам бывает так сложно ставить <span class=o>довольство Аллаха</span> выше собственных планов, желаний и мирских забот?</div>
  <div class=t style="font-size:40px;margin-top:30px">Что, на ваш взгляд, мешает нам делать это?</div>
- <div class=ask></div>
+ <div style="height:380px"></div>
 """),
 ]
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
