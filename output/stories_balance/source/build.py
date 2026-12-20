@@ -70,7 +70,8 @@ page("green","""
 """,moon=True),
 page("cream","""
  <div class=kick>Вопрос к вам</div>
- <div class=h style="font-size:70px;line-height:1.18">А как вы думаете, почему порой иногда бывает так сложно ставить <span class=o>довольство Аллаха</span> выше собственных планов, желаний, мирских забот?</div>
+ <div class=h style="font-size:72px;line-height:1.15">Бывали ли в вашей жизни ситуации, когда вы выбирали <span class=o>довольство Аллаха</span> вместо мирских благ или собственных желаний?</div>
+ <div class=t style="font-size:42px;margin-top:34px">И как этот выбор повлиял<br>на вашу жизнь?</div>
  <div style="height:380px"></div>
 """),
 ]
