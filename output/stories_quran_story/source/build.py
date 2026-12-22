@@ -58,13 +58,24 @@ page("cream","""
   <div class=sig style="margin-top:26px;font-size:26px">Зайтуна, 20 лет</div></div>
 """),
 page("green","""
+ <div class=kick>А теперь — главное</div>
+ <div class=h style="font-size:84px">Не нужно искать решение своих проблем <span class=o>разными путями</span></div>
+ <div class=rule></div>
+ <div class=t style="font-size:46px">Аллах уже ниспослал нам Свою Книгу — и <b>все ответы уже в ней</b></div>
+ <div class=t style="font-size:42px;margin-top:34px;color:#E4E9E8">Даже просто читая Коран, мы обретаем то спокойствие, которое ищем</div>
+ <div class=qt>
+  <div class=ar>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+  «Воистину, сердца успокаиваются при поминании Аллаха»
+  <div class=src>Сура «Ар-Раад», 13:28</div></div>
+""",moon=True),
+page("cream","""
  <div class=kick>Ваша очередь</div>
  <div class=h style="font-size:92px">Пусть Коран станет <span class=o>и вашим другом</span></div>
  <div class=rule></div>
  <div class=t style="font-size:44px">Начните свой путь к Корану уже сегодня — научитесь читать правильно и уверенно</div>
- <div class=t style="font-size:38px;margin-top:50px;color:#E4E9E8">Напишите в Direct слово</div>
+ <div class=t style="font-size:38px;margin-top:50px">Напишите в Direct слово</div>
  <div class=cta style="margin-top:26px">КОРАН</div>
  <div style="height:200px"></div>
-""",moon=True),
+"""),
 ]
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
