@@ -14,62 +14,85 @@ css+="""
 .step{font-weight:800;font-size:26px;letter-spacing:6px;color:#8CA19C;text-transform:uppercase;margin-bottom:26px}
 .cream .step{color:#ACADA7}
 """
+SIL=(D/"sil.svg.txt").read_text()
+SIL_C=SIL.replace("C1","#4F6F67").replace("C2","#3E5A53").replace("C3","rgba(247,243,236,.16)")
+def SPK(n):
+    return f"""<div class=spk><div class=av>{SIL_C}</div><div class=sn><b>Зайтуна, 20 лет</b><span>рассказывает свою историю</span></div><div class=pg>{n}/5</div></div>"""
+def GT(k):
+    return f"""<div class=spk gt><div class=av><img src=logo.png></div><div class=sn><b>Global Tajweed</b><span>{k}</span></div></div>"""
+css+="""
+.spk{display:flex;align-items:center;gap:34px;width:900px;padding:26px 40px 26px 26px;border-radius:40px;background:#fff;box-shadow:0 12px 30px rgba(31,43,40,.08);margin-bottom:50px;text-align:left}
+.spk .av{width:190px;height:190px;border-radius:50%;background:#E9E2D6;overflow:hidden;flex:0 0 auto;display:flex;align-items:flex-end;justify-content:center}
+.spk .av svg{width:170px;height:204px;display:block;margin-bottom:-14px}
+.spk .sn{display:flex;flex-direction:column;gap:10px;flex:1}
+.spk .sn b{font-family:Oswald;font-weight:700;font-size:54px;text-transform:uppercase;color:#1F2B28;line-height:1}
+.spk .sn span{font-weight:600;font-size:30px;color:#65817A}
+.spk .pg{font-family:Oswald;font-weight:700;font-size:48px;color:#E8742F}
+.spk[gt]{background:rgba(255,255,255,.1);box-shadow:none}
+.spk[gt] .av{background:none}.spk[gt] .av img{width:190px;height:190px}
+.spk[gt] .sn b{color:#fff}.spk[gt] .sn span{color:#F28A4A;font-weight:800;letter-spacing:4px;text-transform:uppercase;font-size:26px}
+.cream .ar{color:#4F6F67}
+.cream .src{color:#8CA19C}
+.green .t b{color:#F28A4A}
+"""
+_pg=page
+def page(theme,body,moon=False): return _pg(theme,body,moon and theme=="green")
 S=[
-page("green","""
- <div class=kick>Коран меняет жизни</div>
+page("green",f"""
+ {GT("Коран меняет жизни")}
  <div class=h style="font-size:96px;line-height:1.08">Как я избавилась <span class=o>от беспокойства</span> и начала жить продуктивной жизнью</div>
  <div class=rule></div>
  <div class=t style="font-size:42px">Сегодня делимся историей нашей читательницы — о том, как Коран <b>изменил её жизнь</b></div>
  <div class=sig style="margin-top:50px">Зайтуна, 20 лет</div>
 """,moon=True),
-page("cream","""
- <div class=step>История Зайтуны · 1</div>
+page("cream",f"""
+ {SPK(1)}
  <div class=h style="font-size:96px">Когда тревога <span class=o>мешает жить</span></div>
  <div class=qt><span class=qm>“</span>Очень трудно быть продуктивным, когда ты постоянно находишься в состоянии тревожности. Сколько бы сил ты ни прилагал к делу, как усердно бы ни учился, заканчивается тем, что ты начинаешь <b style="color:#E8742F">паниковать в самый ответственный момент</b></div>
 """),
-page("green","""
- <div class=step>История Зайтуны · 2</div>
+page("cream",f"""
+ {SPK(2)}
  <div class=t style="font-size:50px;line-height:1.45">Большую часть своей жизни так я вела себя в стрессовых ситуациях.</div>
  <div class=rule></div>
  <div class=h style="font-size:78px">Даже самый лёгкий экзамен <span class=o>пугал меня так</span>, что я не могла сосредоточиться и нормально ответить</div>
 """,moon=True),
-page("cream","""
- <div class=step>История Зайтуны · 3</div>
+page("cream",f"""
+ {SPK(3)}
  <div class=t style="font-size:46px">И каким-то образом это всё изменилось, когда</div>
  <div class=h style="font-size:82px;margin-top:24px">Коран перестал быть просто книгой, которую я читаю, и стал <span class=o>книгой, которая разговаривает со мной</span></div>
  <div class=rule></div>
  <div class=t style="font-size:48px">Коран стал моим <b>пристанищем и другом</b></div>
 """),
-page("green","""
- <div class=step>История Зайтуны · 4</div>
+page("cream",f"""
+ {SPK(4)}
  <div class=t style="font-size:46px">Когда беспокойство одолевает меня, я произношу</div>
- <div class=h style="font-size:84px;margin-top:16px">дуа пророка <span class=o>Мусы</span></div>
+ <div class=h style="font-size:76px;margin-top:10px">дуа пророка <span class=o>Мусы</span></div>
  <div class=qt>
-  <div class=ar>رَبِّ اشْرَحْ لِي صَدْرِي<br>وَيَسِّرْ لِي أَمْرِي<br>وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي<br>يَفْقَهُوا قَوْلِي</div>
-  «Господи! Раскрой для меня мою грудь! Облегчи мою миссию! Развяжи узел на моём языке, чтобы они могли понять мою речь»
+  <div class=ar style="font-size:48px;line-height:1.65;margin-bottom:14px">رَبِّ اشْرَحْ لِي صَدْرِي<br>وَيَسِّرْ لِي أَمْرِي<br>وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي<br>يَفْقَهُوا قَوْلِي</div>
+  <span style="font-size:37px;line-height:1.45">«Господи! Раскрой для меня мою грудь! Облегчи мою миссию! Развяжи узел на моём языке, чтобы они могли понять мою речь»</span>
   <div class=src>Сура «Та Ха», 20:25–28</div></div>
 """,moon=True),
-page("cream","""
- <div class=step>История Зайтуны · 5</div>
+page("cream",f"""
+ {SPK(5)}
  <div class=h style="font-size:96px">Эффект этих аятов <span class=o>невероятен</span></div>
  <div class=rule></div>
  <div class=t style="font-size:46px">То, что казалось для меня невозможным, вдруг оказывается <b>реальным и лёгким</b></div>
  <div class=qt style="margin-top:56px"><span class=qm>“</span>Не недооценивайте силу слов Аллаха. Если вы не верите в себя, поверьте, что <b style="color:#E8742F">Коран может изменить вас</b> и укрепить как продуктивного мусульманина
   <div class=sig style="margin-top:26px;font-size:26px">Зайтуна, 20 лет</div></div>
 """),
-page("green","""
- <div class=kick>А теперь — главное</div>
- <div class=h style="font-size:84px">Не нужно искать решение своих проблем <span class=o>разными путями</span></div>
+page("green",f"""
+ {GT("А теперь — главное")}
+ <div class=h style="font-size:74px">Не нужно искать решение своих проблем <span class=o>разными путями</span></div>
  <div class=rule></div>
- <div class=t style="font-size:46px">Аллах уже ниспослал нам Свою Книгу — и <b>все ответы уже в ней</b></div>
- <div class=t style="font-size:42px;margin-top:34px;color:#E4E9E8">Даже просто читая Коран, мы обретаем то спокойствие, которое ищем</div>
+ <div class=t style="font-size:42px">Аллах уже ниспослал нам Свою Книгу — и <b>все ответы уже в ней</b></div>
+ <div class=t style="font-size:38px;margin-top:24px;color:#E4E9E8">Даже просто читая Коран, мы обретаем то спокойствие, которое ищем</div>
  <div class=qt>
   <div class=ar>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
   «Воистину, сердца успокаиваются при поминании Аллаха»
   <div class=src>Сура «Ар-Раад», 13:28</div></div>
 """,moon=True),
-page("cream","""
- <div class=kick>Ваша очередь</div>
+page("green",f"""
+ {GT("Ваша очередь")}
  <div class=h style="font-size:92px">Пусть Коран станет <span class=o>и вашим другом</span></div>
  <div class=rule></div>
  <div class=t style="font-size:44px">Начните свой путь к Корану уже сегодня — научитесь читать правильно и уверенно</div>
