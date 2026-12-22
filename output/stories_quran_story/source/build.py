@@ -82,23 +82,30 @@ page("cream",f"""
 """),
 page("green",f"""
  {GT("А теперь — главное")}
- <div class=h style="font-size:74px">Не нужно искать решение своих проблем <span class=o>разными путями</span></div>
+ <div class=t style="font-size:46px">Когда нам тяжело, мы часто ищем решение где-то <b>снаружи</b></div>
+ <div class=t style="font-size:38px;margin-top:26px;color:#D3DBD9">Идём к психологам, делимся с друзьями и близкими, ищем советы в интернете…</div>
  <div class=rule></div>
- <div class=t style="font-size:42px">Аллах уже ниспослал нам Свою Книгу — и <b>все ответы уже в ней</b></div>
- <div class=t style="font-size:38px;margin-top:24px;color:#E4E9E8">Даже просто читая Коран, мы обретаем то спокойствие, которое ищем</div>
- <div class=qt>
-  <div class=ar>أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
+ <div class=h style="font-size:84px">И забываем главное: <span class=o>в первую очередь нужно обращаться к Аллаху</span></div>
+""",moon=True),
+page("green",f"""
+ {GT("Прямой разговор")}
+ <div class=t style="font-size:42px">Ведь Коран — это слова Аллаха, обращённые к каждому из нас. Открывая Его Книгу, мы слышим, что Он говорит нам, а в дуа сами обращаемся к Нему.</div>
+ <div class=h style="font-size:80px;margin-top:34px">Это и есть <span class=o>прямой разговор с Аллахом</span></div>
+ <div class=t style="font-size:40px;margin-top:22px">И именно в нём сердце находит покой</div>
+ <div class=qt style="margin-top:40px">
+  <div class=ar style="font-size:52px;line-height:1.5;margin-bottom:10px">أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ</div>
   «Воистину, сердца успокаиваются при поминании Аллаха»
   <div class=src>Сура «Ар-Раад», 13:28</div></div>
 """,moon=True),
 page("green",f"""
- {GT("Ваша очередь")}
- <div class=h style="font-size:92px">Пусть Коран станет <span class=o>и вашим другом</span></div>
+ {GT("Начните с нуля")}
+ <div class=t style="font-size:42px">Хотите, чтобы Коран стал частью вашей жизни, но не знаете, с чего начать?</div>
  <div class=rule></div>
- <div class=t style="font-size:44px">Начните свой путь к Корану уже сегодня — научитесь читать правильно и уверенно</div>
- <div class=t style="font-size:38px;margin-top:50px">Напишите в Direct слово</div>
- <div class=cta style="margin-top:26px">КОРАН</div>
- <div style="height:200px"></div>
-"""),
+ <div class=t style="font-size:38px;color:#E4E9E8">Чтобы облегчить вам изучение Корана, мы создали <b>обучение в формате бота</b>: вы можете начать <b>с нуля</b>, в удобное время и в своём темпе</div>
+ <div class=h style="font-size:92px;margin-top:44px">Первый урок —<br><span class=o>бесплатно!</span></div>
+ <div class=t style="font-size:40px;margin-top:36px">Переходите по ссылке</div>
+ <svg width="64" height="86" viewBox="0 0 64 86" style="margin-top:16px;flex:0 0 auto"><path d="M32 4v70M10 52l22 24 22-24" stroke="#F28A4A" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div style="height:230px"></div>
+""",moon=True),
 ]
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
