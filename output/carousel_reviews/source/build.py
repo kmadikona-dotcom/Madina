@@ -48,8 +48,8 @@ page(1,"green",f"""
   <path d="M14 640V246C14 104 156 18 300 -24C444 18 586 104 586 246V640" fill="none" stroke="#F28A4A" stroke-width="4" opacity=".9"/>
   <path d="M40 640V250C40 120 170 40 300 0C430 40 560 120 560 250V640Z" fill="url(#ag)"/>
   <g clip-path="url(#cp)">
-   <ellipse cx="420" cy="300" rx="300" ry="280" fill="url(#gl)"/>
-   <g transform="translate(-14 52)">SILX</g>
+   <ellipse cx="380" cy="320" rx="300" ry="280" fill="url(#gl)"/>
+   <g transform="translate(-30 20)">SILX</g>
   </g>
  </svg>
  <div style="position:absolute;top:968px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#E8742F;color:#fff;font-weight:800;font-size:24px;letter-spacing:5px;padding:14px 34px;border-radius:40px">ЛИСТАЙТЕ →</span></div>
