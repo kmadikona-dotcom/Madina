@@ -18,6 +18,7 @@ CSS+="""
 .lead{font-family:Lora,serif;font-style:italic;font-weight:600}
 .mini{width:920px;background:#fff;border-radius:30px;padding:34px 44px;text-align:left;color:#1F2B28;font-weight:500;font-size:31px;line-height:1.45;box-shadow:0 12px 30px rgba(31,43,40,.08);margin-top:26px}
 .mini em{font-family:Lora,serif;font-style:italic;font-weight:600;font-size:1.2em;color:#4F6F67;background:linear-gradient(transparent 62%,rgba(232,116,47,.22) 62%)}
+.mini .nm{display:block;margin-top:14px;font-family:Oswald;font-weight:700;font-size:24px;letter-spacing:1px;text-transform:uppercase;color:#65817A}
 .green .rv,.green .mini{box-shadow:0 18px 44px rgba(0,0,0,.18)}
 """
 SIL=(D/"sil.svg.txt").read_text().replace("C1","#4F6F67").replace("C2","#3E5A53").replace("C3","rgba(247,243,236,.16)")
@@ -31,9 +32,9 @@ def page(i,theme,body,moon=False):
 <div class=num>{i:02d} / {N:02d}</div>
 <div class=wrap>{body}</div>
 <div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
-def rv(paras,who="Ученица курса ИТ",sub=""):
+def rv(paras,who="",sub="ученица курса ИТ"):
     ps="".join(f"<p>{p}</p>" for p in paras)
-    return f"""<div class=rv><div class=qm>“</div>{ps}<div class=who><div class=av>{SIL}</div><div><b>{who}</b></div><div class=st>★★★★★</div></div></div>"""
+    return f"""<div class=rv><div class=qm>“</div>{ps}<div class=who><div class=av>{SIL}</div><div><b>{who}</b><span>{sub}</span></div><div class=st>★★★★★</div></div></div>"""
 def head(k,h): return f'<div class=kick>{k}</div><div class=h style="font-size:56px;margin-bottom:64px">{h}</div>'
 S=[
 page(1,"green",f"""
@@ -54,32 +55,33 @@ page(1,"green",f"""
  </svg>
  <div style="position:absolute;top:968px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#E8742F;color:#fff;font-weight:800;font-size:24px;letter-spacing:5px;padding:14px 34px;border-radius:40px">ЛИСТАЙТЕ →</span></div>
 """),
-page(2,"cream",head("Результат","С нуля — <span class=o>до конца курса</span>")+rv([
- "Я пришла можно сказать с нулевым уровнем. Для меня все буквы были как обычные русские буквы, правил я вообще не знала. <em>Благодаря курсу я много узнала.</em>",
- "Сколько раз у меня опускались руки, даже доходило до слёз, но <em>с поддержкой я дошла до конца.</em> Альхамдулиллах!"])),
+page(2,"cream",head("Результат","С нуля — <span class=o>до чтения Корана</span>")+rv([
+ "В начале курса я даже <em>не знала ни одной буквы Корана.</em>",
+ "А теперь меня обучили чтению Корана! Спасибо за труд, терпение, внимание, поддержку и <em>мягкие исправления.</em>"],who="Гулназ, г. Алматы")),
 page(3,"green",head("Результат","Уже читаем <span class=o>целые суры</span>")+rv([
  "Мы пришли, не умея произнести один слог красиво и правильно, а <em>сегодня мы уже можем читать целые суры</em> — пусть даже не идеально, но уже читаем.",
- "7 месяцев учёбы пролетели так быстро, и <em>уже видны результаты!</em>"]),moon=True),
+ "7 месяцев учёбы пролетели так быстро, и <em>уже видны результаты!</em>"],who="Эльмира, 37 лет"),moon=True),
 page(4,"cream",head("Результат","Махраджи <span class=o>и сыфаты</span>")+rv([
- "<em>Нам исправили махраджи во многих буквах</em> и научили читать каждую букву, давая ей её полное право.",
- "Даже если пока не всегда получается, но осознание уже есть."])+
- '<div class=mini>«Махраджи не знала. <em>Сыфаты даже не снились мне.</em> А теперь я дошла до конца курса»</div>'),
-page(5,"green",head("Результат","Слышу <span class=o>свои ошибки</span>")+rv([
- "Ценные знания очень структурированно и мягко донесены. Ещё надо исправлять, но <em>я уже слышу и вижу ошибки.</em>"])+
- '<div class=mini>«Каждую тему объясняли, <em>разжёвывая все тонкости и детали</em> — и информация ложится в память, как будто всегда там была»</div>',moon=True),
+ "Махраджи не знала. <em>Сыфаты даже не снились мне.</em>",
+ "Вы первая, кто взял меня и <em>довёл до конца.</em> Альхамдулиллах, что встретила вас!"],who="Шахноза, 38 лет")+
+ '<div class=mini>«Нам исправили <em>махраджи во многих буквах</em> и научили читать каждую букву, давая ей её полное право»<span class=nm>— Эльмира, 37 лет</span></div>'),
+page(5,"green",head("Результат","Легко <span class=o>и понятно</span>")+rv([
+ "<em>Легко и понятно всё доносите до нас.</em> Нам очень повезло, что мы попали именно к вам!"],who="Маргарита, г. Екатеринбург")+
+ '<div class=mini>«Информацию доносят, разжёвывая, — и <em>она ложится в память, как будто всегда там была</em>»<span class=nm>— Зауреш, 39 лет</span></div>',moon=True),
 page(6,"cream",head("Результат","Правила — <span class=o>легко</span>")+rv([
- "Сложное становилось лёгким, а <em>правила, которые раньше казались трудными, теперь укладываются в сердце</em> с любовью к Корану."])+
- '<div class=mini>«Информацию доносят так, что <em>у всех у нас теория очень хорошо!</em>»</div>'),
+ "Сложное становилось лёгким, а <em>правила, которые раньше казались трудными, теперь укладываются в сердце</em> с любовью к Корану."],who="Гулназ Мирзаева")+
+ '<div class=mini>«Благодаря этому <em>у всех у нас теория очень хорошо!</em>»<span class=nm>— Эльмира, г. Жаркент</span></div>'),
 page(7,"green",head("Результат","Экзамен <span class=o>без страха</span>")+rv([
  "Перед экзаменом я несколько ночей не спала, думала, что не пройду на углублённый уровень.",
- "Но экзамен прошёл так спокойно, что <em>у меня больше этих страхов никогда не будет.</em>"])+
- '<div class=mini>«<em>Мы сегодня легко сдаём экзамен</em>»</div>',moon=True),
-page(8,"cream",head("Результат","Знания <span class=o>на всю жизнь</span>")+rv([
- "Знания в области Корана, которые мы получаем, очень нам нужны — <em>они будут сопровождать нас и дальше на жизненном пути.</em>",
- "Мы учимся не только Корану, но и <em>адабу.</em>"])),
+ "Но экзамен прошёл так спокойно, что <em>у меня больше этих страхов никогда не будет.</em>"],who="Гулжахон Исмаилова")+
+ '<div class=mini>«<em>Самые баракатные месяцы были!</em>»<span class=nm>— Зауреш Ахметова</span></div>',moon=True),
+page(8,"cream",head("Результат","Любовь <span class=o>к Корану</span>")+rv([
+ "В вас столько любви к Корану, и <em>эта любовь передавалась нам на каждом уроке.</em>",
+ "Рядом с вами хотелось учиться, стараться и <em>становиться ближе к Аллаху.</em>"],who="Зауреш, г. Павлодар")+
+ '<div class=mini>«Объясняли каждую тему, <em>разжёвывая все тонкости и детали</em>»<span class=nm>— Жамиля Исаева</span></div>'),
 page(9,"green",head("Результат","Путь, который <span class=o>меняет</span>")+rv([
  "Мы стали друг другу родными. Каждая набралась знаний, опыта, новых знакомств.",
- "Каждая сделала вклад в мою душу, изменила меня к лучшему, и <em>такой, как раньше, я уже никогда не буду</em>, ин шаа Аллах."]),moon=True),
+ "Каждая сделала вклад в мою душу, изменила меня к лучшему, и <em>такой, как раньше, я уже никогда не буду</em>, ин шаа Аллах."],who="Хеди, 39 лет"),moon=True),
 page(10,"cream","""
  <div class=kick>Ваш первый шаг</div>
  <div class=h style="font-size:84px">Хотите тоже <span class=o>сделать свой первый шаг</span> к Корану?</div>
