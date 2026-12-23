@@ -22,6 +22,8 @@ CSS+="""
 """
 SIL=(D/"sil.svg.txt").read_text().replace("C1","#4F6F67").replace("C2","#3E5A53").replace("C3","rgba(247,243,236,.16)")
 N=10
+import re
+SILG=re.sub(r"</?svg[^>]*>","",SIL)
 def page(i,theme,body,moon=False):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
@@ -35,12 +37,23 @@ def rv(paras,who="Ученица курса",sub="отзыв о преподав
 def head(k,h): return f'<div class=kick>{k}</div><div class=h style="font-size:56px;margin-bottom:64px">{h}</div>'
 S=[
 page(1,"green",f"""
- <div class=kick>Отзывы наших учениц</div>
- <div class=lead style="font-size:60px;line-height:1.3;color:#fff">«Вы стали причиной того, что я стала больше изучать Коран — именно так, как положено. Вы дали мне понять его глубину и важность»</div>
- <div class=rule></div>
- <div class=h style="font-size:78px">Вот что пишут <span class=o>наши ученицы</span></div>
- <div class=pill style="color:#F28A4A;border-color:#F28A4A">ЛИСТАЙТЕ →</div>
-""",moon=True),
+ <div style="position:absolute;top:0;left:0;right:0;text-align:center"><div class=kick>Отзывы наших учениц</div></div>
+ <div class=lead style="position:absolute;top:56px;left:0;right:0;font-size:47px;line-height:1.3;color:#fff;text-align:center">«Вы стали причиной того, что я&nbsp;стала больше изучать Коран — именно так, как положено. Вы дали мне понять его <span style="color:#F28A4A">глубину и&nbsp;важность</span>»</div>
+ <svg style="position:absolute;left:170px;top:360px" width="560" height="590" viewBox="0 -30 600 640">
+  <defs>
+   <linearGradient id=ag x1=0 y1=0 x2=0 y2=1><stop offset=0 stop-color="#FBF7F0"/><stop offset=1 stop-color="#F1DFCB"/></linearGradient>
+   <radialGradient id=gl cx=".5" cy=".42" r=".5"><stop offset=0 stop-color="#FFE2C4" stop-opacity="1"/><stop offset=".55" stop-color="#F7C79F" stop-opacity=".55"/><stop offset=1 stop-color="#F7C79F" stop-opacity="0"/></radialGradient>
+   <clipPath id=cp><path d="M40 640V250C40 120 170 40 300 0C430 40 560 120 560 250V640Z"/></clipPath>
+  </defs>
+  <path d="M14 640V246C14 104 156 18 300 -24C444 18 586 104 586 246V640" fill="none" stroke="#F28A4A" stroke-width="4" opacity=".9"/>
+  <path d="M40 640V250C40 120 170 40 300 0C430 40 560 120 560 250V640Z" fill="url(#ag)"/>
+  <g clip-path="url(#cp)">
+   <ellipse cx="300" cy="250" rx="300" ry="260" fill="url(#gl)"/>
+   <g transform="translate(90 188) scale(2.1)">SILX</g>
+  </g>
+ </svg>
+ <div style="position:absolute;top:916px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#E8742F;color:#fff;font-weight:800;font-size:24px;letter-spacing:5px;padding:14px 34px;border-radius:40px">ЛИСТАЙТЕ →</span></div>
+"""),
 page(2,"cream",head("Отзыв","С нуля — <span class=o>до конца курса</span>")+rv([
  "К вам в школу я пришла можно сказать с нулевым уровнем. Для меня все буквы были как обычные русские буквы, правил я вообще не знала.",
  "Вы сами знаете, сколько раз у меня опускались руки, даже доходило до слёз, но <em>с вашей поддержкой я дошла до конца.</em> Альхамдулиллах!"])),
@@ -75,4 +88,5 @@ page(10,"cream","""
  <div class=cta>АЛИФБА</div>
 """),
 ]
+S[0]=S[0].replace("SILX",SILG)
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
