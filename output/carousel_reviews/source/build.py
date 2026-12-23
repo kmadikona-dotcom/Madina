@@ -48,11 +48,11 @@ page(1,"green",f"""
   <path d="M14 640V246C14 104 156 18 300 -24C444 18 586 104 586 246V640" fill="none" stroke="#F28A4A" stroke-width="4" opacity=".9"/>
   <path d="M40 640V250C40 120 170 40 300 0C430 40 560 120 560 250V640Z" fill="url(#ag)"/>
   <g clip-path="url(#cp)">
-   <ellipse cx="380" cy="320" rx="300" ry="280" fill="url(#gl)"/>
-   <g transform="translate(-30 20)">SILX</g>
+   <ellipse cx="300" cy="250" rx="300" ry="260" fill="url(#gl)"/>
+   <g transform="translate(90 188) scale(2.1)">SILX</g>
   </g>
  </svg>
- <div style="position:absolute;top:968px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#E8742F;color:#fff;font-weight:800;font-size:24px;letter-spacing:5px;padding:14px 34px;border-radius:40px">ЛИСТАЙТЕ →</span></div>
+ <div style="position:absolute;top:916px;left:0;right:0;text-align:center"><span style="display:inline-block;background:#E8742F;color:#fff;font-weight:800;font-size:24px;letter-spacing:5px;padding:14px 34px;border-radius:40px">ЛИСТАЙТЕ →</span></div>
 """),
 page(2,"cream",head("Отзыв","С нуля — <span class=o>до конца курса</span>")+rv([
  "К вам в школу я пришла можно сказать с нулевым уровнем. Для меня все буквы были как обычные русские буквы, правил я вообще не знала.",
@@ -88,7 +88,5 @@ page(10,"cream","""
  <div class=cta>АЛИФБА</div>
 """),
 ]
-SIDE=(D/"side.svg.txt").read_text()
-for k,v in {"1":"#4F6F67","2":"#3E5A53","3":"rgba(247,243,236,.18)","4":"#FFFFFF","5":"#F3ECE0","6":"#B9824F"}.items(): SIDE=SIDE.replace(f"@{k}@",v)
-S[0]=S[0].replace("SILX",SIDE)
+S[0]=S[0].replace("SILX",SILG)
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h,encoding="utf-8")
