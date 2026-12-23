@@ -1,0 +1,10 @@
+<g>
+ <path d="M412 380L474 560M470 380L404 560" stroke="@6@" stroke-width="11" stroke-linecap="round"/>
+ <path d="M250 132C290 132 312 160 310 196C309 222 300 240 286 250C306 266 322 290 324 320C326 370 318 420 330 450C380 455 430 468 442 500C452 530 444 560 420 560L120 560C118 500 140 440 160 380C178 330 186 290 192 240C190 175 212 132 250 132Z" fill="@1@"/>
+ <path d="M200 300C192 360 182 440 180 540M238 330C242 380 240 450 232 540M300 262C288 290 270 312 250 326" fill="none" stroke="@3@" stroke-width="3" stroke-linecap="round"/>
+ <path d="M262 292C300 312 350 330 394 338C408 341 412 356 400 362C360 364 300 352 256 332Z" fill="@2@"/>
+ <path d="M384 378L442 356L442 324L388 344Z" fill="@4@"/>
+ <path d="M442 356L502 374L500 342L442 324Z" fill="@5@"/>
+ <path d="M384 378L442 356L502 374" fill="none" stroke="@6@" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M398 360L430 348M398 350L430 338M454 340L488 350M454 350L488 360" stroke="#CFC6B6" stroke-width="2.5" stroke-linecap="round"/>
+</g>
