@@ -43,18 +43,18 @@ css+="""
 """
 S=[
 page("green",f"""
- {GT("Вопрос дня")}
+
  <div class=t style="font-size:44px">Вчера мы говорили о том, что Коран — это не просто книга, а <b>Слово Аллаха</b>, к которому мы можем обращаться за наставлением и утешением</div>
  <div class=rule></div>
  <div class=h style="font-size:90px">Но сегодня хочется задать вам <span class=o>один вопрос…</span></div>
 """,moon=True),
 page("cream",f"""
- {GT("Опрос")}
+
  <div class=h style="font-size:92px">Когда вы открываете Коран, <span class=o>о чём вы думаете</span> в первую очередь?</div>
  <div style="height:640px"></div>
 """),
 page("green",f"""
- {GT("Путь к Корану")}
+
  <div class=h style="font-size:96px">У каждого из нас <span class=o>свой путь</span> к Корану</div>
  <div class=rule></div>
  <ul class=ex style="margin-top:10px">
@@ -65,7 +65,7 @@ page("green",f"""
  <div class=t style="font-size:46px;margin-top:30px">Но важно <b>не останавливаться на достигнутом</b></div>
 """,moon=True),
 page("cream",f"""
- {GT("Ваш ответ")}
+
  <div class=h style="font-size:84px">А что вам сейчас больше всего хотелось бы <span class=o>улучшить в отношениях с Кораном?</span></div>
  <div style="height:520px"></div>
 """),
