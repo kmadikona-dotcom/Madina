@@ -47,6 +47,10 @@ PHRASES = [
          ar=["سَاعِدْنِي", "مِنْ", "فَضْلِكَ"], at=[40.70, 41.06, 41.18],
          tr="Са‘идни мин фадлик", ru="Помогите мне, пожалуйста"),
 ]
+# closing call to action over the blurred last frame
+CTA_DUR = 4.2
+CTA_HEAD = "Хотите практиковать арабский через разговорную речь?"
+CTA_LINE1, CTA_WORD, CTA_LINE2 = "Напишите слово", "арабский", "в комментариях"
 TITLE_AR, TITLE_RU = "عِبَارَاتٌ لِلْعُمْرَةِ", "Часто используемые слова во время Умры"
 
 # ---------------------------------------------------------------- framing & layout
@@ -182,6 +186,36 @@ def build_badge(i, n):
     b.alpha_composite(t, ((132 - t.width) // 2, (46 - t.height) // 2))
     return shadowed(b, radius=6, offset=(0, 3), pad=8)
 
+def build_cta_head():
+    f = mont(50, "ExtraBold")
+    lines = wrap(CTA_HEAD, f, 800)
+    while max(f.getlength(l) for l in lines) > 830:
+        f = mont(f.size - 2, "ExtraBold"); lines = wrap(CTA_HEAD, f, 800)
+    sps = [text_sprite(l, f, (255, 255, 255, 255), pad=4) for l in lines]
+    pw = 930; ph = 70 + sum(s.height for s in sps) + 8 * (len(sps) - 1)
+    p = rounded((pw, ph), 40, NAVY + (235,), outline=GOLD + (255,), width=5)
+    y = 35
+    for sp in sps:
+        p.alpha_composite(sp, ((pw - sp.width) // 2, y)); y += sp.height + 8
+    return shadowed(p)
+
+def build_cta_pill():
+    e = emoji("💬", 64)
+    t = text_sprite(f"«{CTA_WORD}»", mont(62, "ExtraBold"), NAVY + (255,), pad=4)
+    pw, ph = e.width + t.width + 110, 120
+    p = rounded((pw, ph), 60, GOLD + (255,))
+    p.alpha_composite(e, (44, (ph - e.height) // 2))
+    p.alpha_composite(t, (44 + e.width + 20, (ph - t.height) // 2))
+    return shadowed(p, radius=10, offset=(0, 6), pad=14)
+
+def cta_line2():
+    t = text_sprite(CTA_LINE2, mont(50, "Bold"), (255, 255, 255, 255), pad=4)
+    e = emoji("👇", 56)
+    im = Image.new("RGBA", (t.width + e.width + 14, max(t.height, e.height)), (0, 0, 0, 0))
+    im.alpha_composite(t, (0, (im.height - t.height) // 2))
+    im.alpha_composite(e, (t.width + 14, (im.height - e.height) // 2))
+    return im
+
 AR_SIZE = 78
 def arabic_words(words):
     """Sprites for each word in two states (dim / lit) and their x centres, laid out right-to-left."""
@@ -315,7 +349,8 @@ def main():
         s["o0"], s["len"], s["zoom"] = off, b - a, ZOOMS[k % 2]
         s["o"] = (lambda a, o: (lambda t: o + t - a))(a, off)
         off += b - a
-    total = off
+    quiz_total = off
+    total = off + CTA_DUR
     nfr = int(round(total * FPS))
 
     # audio: cut clips, 12 ms fades at every join
@@ -339,6 +374,10 @@ def main():
         add("pop", s["o0"] + 0.02, 0.9)
         for t in s["at"]:
             add("tick", s["o"](t) - 0.03, 0.8)
+    add("whoosh", quiz_total - 0.15, 1.0)
+    add("pop", quiz_total + 0.35, 1.0)
+    add("pop", quiz_total + 0.75, 0.8)
+    add("chime", quiz_total + 1.05, 0.9)
     hop = SR // 100; mono = np.abs(audio.mean(1)); nh = len(mono) // hop
     rms = np.sqrt((mono[:nh * hop].reshape(nh, hop) ** 2).mean(1)); act = (rms > 0.03).astype(np.float32)
     g = np.empty(nh, np.float32); cur = 0.0
@@ -379,7 +418,7 @@ def main():
                             "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
                             "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     audit = dict(frames=0, outside=0, head=0)
-    def check(ov, t):
+    def check(ov, t, head=True):
         a = ov.getchannel("A").point(lambda v: 255 if v > 24 else 0)
         audit["frames"] += 1
         bb = a.getbbox()
@@ -387,7 +426,7 @@ def main():
         if (bb[0] < SAFE_L or bb[1] < SAFE_TOP or bb[2] > SAFE_R or bb[3] > SAFE_BOTTOM
                 or a.crop((SAFE_R_LOW, SAFE_LOW_Y, W, H)).getbbox()):
             audit["outside"] += 1; audit["last_outside"] = (round(t, 2), bb)
-        if a.crop(HEAD_BOX).getbbox():
+        if head and a.crop(HEAD_BOX).getbbox():
             audit["head"] += 1; audit["last_head"] = (round(t, 2), a.crop(HEAD_BOX).getbbox())
 
     fsz = W * H * 3
@@ -455,7 +494,41 @@ def main():
             enc.stdin.write(base.convert("RGB").tobytes())
             f_out += 1
         dec.kill()
+        last_raw, last_ov = frame, ov
         print(f"clip {k + 1}/{len(segs)} done", flush=True)
+
+    # ---- CTA: last frame blurs out, the card pops in
+    head_sp = build_cta_head()
+    l1 = text_sprite(CTA_LINE1, mont(50, "Bold"), (255, 255, 255, 255), pad=4)
+    l2 = cta_line2()
+    pill = build_cta_pill()
+    last_img = Image.frombuffer("RGB", (W, H), last_raw)
+    blur_cache = {}
+    while f_out < nfr:
+        t = f_out / FPS; ct = t - quiz_total
+        r = round(30 * ease_out_cubic(ct / 0.5))
+        if r not in blur_cache:
+            blur_cache[r] = last_img.filter(ImageFilter.GaussianBlur(r)) if r else last_img
+        base = blur_cache[r].convert("RGBA")
+        base.alpha_composite(Image.new("RGBA", (W, H), NAVY + (int(120 * ease_out_cubic(ct / 0.5)),)))
+        ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        if ct < 0.3:
+            fo = last_ov.copy(); fo.putalpha(fo.getchannel("A").point(lambda v: int(v * (1 - ct / 0.3))))
+            ov.alpha_composite(fo)
+        k1 = (ct - 0.3) / 0.45
+        put(ov, head_sp, W / 2, 700, scale=0.7 + 0.3 * ease_out_back(k1, 0.8), alpha=clamp(k1 / 0.4))
+        k2 = (ct - 0.7) / 0.35
+        put(ov, l1, W / 2, 925 + 20 * (1 - ease_out_cubic(k2)), alpha=clamp(k2))
+        k3 = (ct - 1.0) / 0.45
+        pulse = 1 + 0.045 * math.sin(max(0, ct - 1.5) * 6.5)
+        put(ov, pill, W / 2, 1055, scale=ease_out_back(k3, 2.2) * pulse, alpha=clamp(k3 / 0.3))
+        k4 = (ct - 1.3) / 0.35
+        put(ov, l2, W / 2, 1175 + 20 * (1 - ease_out_cubic(k4)) + 6 * math.sin(max(0, ct - 1.7) * 5), alpha=clamp(k4))
+        check(ov, t, head=False)
+        base.alpha_composite(ov)
+        enc.stdin.write(base.convert("RGB").tobytes())
+        f_out += 1
+    print("cta done", flush=True)
     enc.stdin.close(); enc.wait()
     print("done", OUT, f"{total:.2f}s", "| safe-zone audit:", audit)
 
