@@ -1,0 +1,138 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>О курсе — анимация</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#222}
+.s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#175852;color:#fff;font-family:Montserrat;display:none;flex-direction:column;align-items:center;justify-content:center;gap:34px;padding:320px 70px 290px}
+.s.on{display:flex}
+.s.d{background:#0E3F3A}
+.s::before{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
+.s::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.2),transparent 62%)}
+.s>*{position:relative;z-index:1}
+.a{animation:up .7s cubic-bezier(.2,.8,.2,1) both}
+.p{animation:pop .6s cubic-bezier(.2,.8,.2,1.2) both}
+@keyframes up{from{opacity:0;transform:translateY(70px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.5)}70%{opacity:1;transform:scale(1.07)}100%{opacity:1;transform:scale(1)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-700px) rotate(var(--r))}75%{opacity:1;transform:translateY(14px) rotate(var(--r))}100%{opacity:1;transform:translateY(0) rotate(var(--r))}}
+@keyframes shake{0%,100%{transform:rotate(var(--r))}25%{transform:rotate(calc(var(--r) + 5deg)) translateX(8px)}75%{transform:rotate(calc(var(--r) - 5deg)) translateX(-8px)}}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes gray{to{opacity:.45;filter:grayscale(1)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(22px)}}
+@keyframes wig{0%,100%{transform:rotate(0)}25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+.n{position:absolute!important;top:250px;left:80px;font:500 36px Oswald;letter-spacing:.1em;color:#A5E0D5}
+.h{font:700 118px/1.08 Oswald;text-transform:uppercase;text-align:center}
+.h2{font:700 88px/1.12 Oswald;text-transform:uppercase;text-align:center}
+.mk{background:#A5E0D5;color:#0B302C;padding:0 22px 6px;display:inline-block}
+.pill{border:3px solid #A5E0D5;border-radius:60px;padding:14px 40px;font:800 36px Montserrat;color:#A5E0D5}
+.t{font:600 52px/1.35 Montserrat;text-align:center}
+.t b{color:#0B302C;background:#A5E0D5;padding:0 12px;border-radius:12px}
+.it{font:800 italic 50px/1.3 Montserrat;color:#A5E0D5;text-align:center}
+.gap{flex:none;width:900px}
+/* S1 */
+.pile{position:relative;width:940px;height:540px;flex:none}
+.cd{position:absolute;background:#F4E9D4;color:#0B302C;border-radius:22px;padding:18px 40px 24px;font:700 70px Oswald;box-shadow:0 18px 40px rgba(0,0,0,.35);animation:drop .8s cubic-bezier(.3,.7,.3,1) both,shake .45s 3.1s 2 ease-in-out}
+.cd.ar{font:700 84px/1.3 Amiri;padding:6px 40px 16px}
+/* S2 */
+.cmp{width:940px;border-radius:36px;padding:34px 40px;flex:none}
+.cmp .lb{font:800 34px Montserrat;letter-spacing:.08em;margin-bottom:18px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.st{display:flex;flex-direction:column;align-items:center;gap:6px;font:700 40px Montserrat}
+.st i{font-style:normal;font-size:78px;line-height:1}
+.ar2{font:700 50px Montserrat;opacity:.7}
+.old{background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.3);position:relative;animation:up .7s .6s both,gray .6s 2.4s forwards}
+.old::after{content:"";position:absolute;left:30px;right:30px;top:52%;height:12px;border-radius:6px;background:#E86A6A;transform-origin:left;transform:scaleX(0);animation:strike .5s 2s forwards}
+.new{background:#fff;color:#0B302C;animation:up .7s 2.9s both,pulse 1.4s 3.7s infinite}
+.new .lb{color:#175852}
+/* bubbles */
+.chat{display:flex;flex-direction:column;gap:16px;width:940px}
+.bb{max-width:780px;border-radius:40px;padding:20px 38px 24px;font:700 54px/1.3 Montserrat;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.L{align-self:flex-start;background:#fff;color:#0B302C;border-bottom-left-radius:8px}
+.R{align-self:flex-end;background:#A5E0D5;color:#0B302C;border-bottom-right-radius:8px}
+.bb .a1{font:700 60px/1.5 Amiri;direction:rtl;text-align:right}
+.bb .r1{font:600 32px/1.3 Montserrat;color:#3C6B64}
+.bb.w{min-width:560px}.bb.w .a1{font-size:68px}.bb .tg{font:800 26px Montserrat;letter-spacing:.06em;color:#175852;opacity:.8;margin-bottom:2px}
+.emo{font-size:170px;line-height:1}
+.circle{width:240px;height:240px;border-radius:50%;background:#F4E9D4;display:flex;align-items:center;justify-content:center;box-shadow:0 24px 60px rgba(0,0,0,.3);flex:none}
+.circle .emo{font-size:140px}
+.bad{position:absolute;top:-26px;right:-20px;width:76px;height:76px;border-radius:50%;background:#E86A6A;color:#fff;font:800 46px/76px Montserrat;text-align:center}
+.good{background:#2FA36B}
+.chips{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.chips span{background:rgba(255,255,255,.12);border:2px solid rgba(165,224,213,.5);border-radius:40px;padding:12px 30px;font:700 38px Montserrat}
+/* S6 */
+.cal{width:460px;border-radius:40px;overflow:hidden;background:#fff;color:#0B302C;box-shadow:0 30px 70px rgba(0,0,0,.4);flex:none;animation:pop .7s .5s both,wig .8s 1.4s 1}
+.cal .top{background:#A5E0D5;font:700 76px Oswald;text-align:center;padding:16px 0 20px;letter-spacing:.06em}
+.cal .mid{font:700 58px/1.15 Oswald;text-align:center;padding:30px 20px 36px;text-transform:uppercase}
+.conf{position:absolute;font-size:80px}
+.cta{background:#fff;color:#0B302C;border-radius:30px;padding:22px 50px;font:800 52px Montserrat;animation:pop .6s 2.6s both,pulse 1.3s 3.3s infinite}
+.arw{font-size:100px;animation:up .5s 3s both,bounce 1s 3.5s infinite}
+</style></head><body>
+
+<section class="s d" id="p1"><div class="n">01 / 06</div>
+ <div class="h p" style="animation-delay:.2s;font-size:100px">ВЫ ЗАМЕЧАЛИ? 🤔</div>
+ <div class="pile">
+  <div class="cd" style="--r:-8deg;left:40px;top:20px;animation-delay:.8s,3.1s">ПРАВИЛА</div>
+  <div class="cd" style="--r:7deg;left:500px;top:60px;animation-delay:1.15s,3.1s">ТАБЛИЦЫ</div>
+  <div class="cd" style="--r:-3deg;left:50px;top:200px;animation-delay:1.5s,3.1s">ИСКЛЮЧЕНИЯ</div>
+  <div class="cd" style="--r:10deg;left:570px;top:250px;animation-delay:1.85s,3.1s">ПАДЕЖИ</div>
+  <div class="cd ar" style="--r:-9deg;left:330px;top:380px;animation-delay:2.2s,3.1s">قَوَاعِدُ</div>
+ </div>
+ <div class="t a" style="animation-delay:3.4s">Почти все курсы арабского<br>начинают <b>с грамматики</b> 😵‍💫</div>
+ <div class="gap" style="height:230px"></div>
+</section>
+
+<section class="s" id="p2"><div class="n">02 / 06</div>
+ <div class="pill p" style="animation-delay:.2s">А МЫ ПОМЕНЯЛИ ПОДХОД ✨</div>
+ <div class="cmp old"><div class="lb">ОБЫЧНО</div>
+  <div class="row"><div class="st"><i>📚</i>Грамматика</div><div class="ar2">→</div><div class="st"><i>😴</i>Правила</div><div class="ar2">→</div><div class="st"><i>🤐</i>Молчание</div></div></div>
+ <div class="cmp new"><div class="lb">У НАС</div>
+  <div class="row"><div class="st"><i>🗣️</i>Разговор</div><div class="ar2">→</div><div class="st"><i>💬</i>Фразы</div><div class="ar2">→</div><div class="st"><i>✨</i>Речь</div></div></div>
+ <div class="it a" style="animation-delay:3.8s">Грамматика приходит постепенно —<br>через живую речь</div>
+</section>
+
+<section class="s" id="p3"><div class="n">03 / 06</div>
+ <div class="emo p" style="animation-delay:.2s">👶</div>
+ <div class="h2 a" style="animation-delay:.5s">КАК ВЫ ЗАГОВОРИЛИ<br>НА <span class="mk">РОДНОМ ЯЗЫКЕ?</span></div>
+ <div class="chat">
+  <div class="bb L p" style="animation-delay:1.3s">Ма-ма! 🥰</div>
+  <div class="bb L p" style="animation-delay:1.8s">Дай мишку! 🧸</div>
+  <div class="bb L p" style="animation-delay:2.3s">Хочу печенье 🍪</div>
+ </div>
+ <div class="t a" style="animation-delay:3s">Без правил. С ошибками.<br><b>Но вы говорили!</b></div>
+ <div class="it a" style="animation-delay:3.8s">Так же и с арабским 🤍</div>
+</section>
+
+<section class="s" id="p4"><div class="n">04 / 06</div>
+ <div class="h2 p" style="animation-delay:.2s;font-size:80px">О ЧЁМ МЫ ГОВОРИМ<br><span class="mk">С ПЕРВЫХ УРОКОВ</span> 💬</div>
+ <div class="chat">
+  <div class="bb L p w" style="animation-delay:.9s"><div class="tg">👋 ЗНАКОМСТВО</div><div class="a1">اِسْمِي آمِنَةُ</div><div class="r1">Меня зовут Амина</div></div>
+  <div class="bb R p w" style="animation-delay:1.45s"><div class="tg">👨‍👩‍👧 СЕМЬЯ</div><div class="a1">هَذِهِ أُمِّي</div><div class="r1">Это моя мама</div></div>
+  <div class="bb L p w" style="animation-delay:2s"><div class="tg">🕌 ГОРОД</div><div class="a1">أَيْنَ الْمَسْجِدُ؟</div><div class="r1">Где мечеть?</div></div>
+  <div class="bb R p w" style="animation-delay:2.55s"><div class="tg">✈️ ПОЕЗДКИ</div><div class="a1">سَافَرْتُ إِلَى مَكَّةَ</div><div class="r1">Я ездила в Мекку</div></div>
+ </div>
+ <div class="it a" style="animation-delay:3.4s">Живые фразы — а не таблицы ✨</div>
+</section>
+
+<section class="s" id="p5"><div class="n">05 / 06</div>
+ <div class="h p" style="animation-delay:.2s;font-size:104px">И ВЫ <span class="mk">НЕ ОДНИ</span> 🤍</div>
+ <div class="circle p" style="animation-delay:.7s"><span class="emo">👩‍🏫</span></div>
+ <div class="chat">
+  <div class="bb R p w" style="animation-delay:1.4s;position:relative"><div class="tg">УЧЕНИЦА</div><div class="a1">هَذَا قَهْوَةٌ</div><div class="bad p" style="animation-delay:2s">✕</div></div>
+  <div class="bb L p w" style="animation-delay:2.5s;position:relative"><div class="tg">ПРЕПОДАВАТЕЛЬ</div><div class="a1">هَذِهِ قَهْوَةٌ 👍</div><div class="r1">«Кофе» — женского рода 😉</div><div class="bad good p" style="animation-delay:3s">✓</div></div>
+ </div>
+ <div class="chips a" style="animation-delay:3.5s"><span>направляет</span><span>поправляет</span><span>поддерживает</span></div>
+</section>
+
+<section class="s d" id="p6"><div class="n">06 / 06</div>
+ <div class="pill p" style="animation-delay:.2s">У НАС ОТЛИЧНАЯ НОВОСТЬ 🎉</div>
+ <div class="cal"><div class="top">ЯНВАРЬ</div><div class="mid">Старт<br>нового потока</div></div>
+ <div class="conf p" style="animation-delay:1.1s;left:150px;top:560px">🎉</div>
+ <div class="conf p" style="animation-delay:1.3s;right:150px;top:600px">✨</div>
+ <div class="t a" style="animation-delay:1.8s">Давно мечтаете<br><b>заговорить на арабском?</b></div>
+ <div class="cta">Открыта предзапись</div>
+ <div class="arw">👇</div>
+ <div class="gap" style="height:170px"></div>
+</section>
+
+<script>const m=location.search.match(/s=(\d+)/);const k=m?m[1]:'1';document.getElementById('p'+k).classList.add('on');</script>
+</body></html>
