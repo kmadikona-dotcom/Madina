@@ -23,27 +23,27 @@ TMP = os.path.join(os.path.dirname(os.path.abspath(OUT)), ".umrah_tmp")
 os.makedirs(TMP, exist_ok=True)
 
 # ---------------------------------------------------------------- content (source-video seconds)
-# clips: (start, end) kept from the source; speech = (start, end) of the phrase; words = start of each word
+# clips: (start, end) kept from the source, trimmed to frames where he looks straight into the camera; speech = (start, end) of the phrase; words = start of each word
 INTRO = dict(clip=(0.12, 3.50), speech=(0.42, 2.54),
              ru_words=[("Часто", 0.42), ("используемые", 0.62), ("слова", 1.26), ("во", 1.86), ("время", 1.95),
                        ("Умры", 2.14)],
              ar="كَلِمَاتٌ تُسْتَخْدَمُ كَثِيرًا فِي الْعُمْرَةِ")
 PHRASES = [
-    dict(clip=(3.99, 6.47), speech=(4.29, 5.37), scene="entrance",
+    dict(clip=(3.99, 6.45), speech=(4.29, 5.37), scene="entrance",
          ar=["أَيْنَ", "مَدْخَلُ", "الْحَرَمِ؟"], at=[4.29, 4.55, 4.82],
          tr="Айна мадхалю ль-харам?", ru="Где вход в Харам?"),
     dict(clip=(10.89, 13.06), speech=(11.19, 11.96), scene="safa",
          ar=["أَيْنَ", "الصَّفَا؟"], at=[11.19, 11.45], tr="Айна ас-Сафа?", ru="Где Сафа?"),
-    dict(clip=(13.40, 15.49), speech=(13.70, 14.49), scene="marwa",
+    dict(clip=(13.40, 15.10), speech=(13.70, 14.49), scene="marwa",
          ar=["أَيْنَ", "الْمَرْوَةُ؟"], at=[13.70, 13.95], tr="Айна аль-Марва?", ru="Где Марва?"),
-    dict(clip=(19.62, 22.04), speech=(19.92, 20.94), scene="wudu",
+    dict(clip=(19.62, 21.85), speech=(19.92, 20.94), scene="wudu",
          ar=["أَيْنَ", "مَكَانُ", "الْوُضُوءِ؟"], at=[19.92, 20.08, 20.32],
          tr="Айна макану ль-вуду?", ru="Где место для омовения?"),
-    dict(clip=(25.95, 28.10), speech=(26.25, 27.00), scene="exit",
+    dict(clip=(25.95, 27.83), speech=(26.25, 27.00), scene="exit",
          ar=["أَيْنَ", "الْمَخْرَجُ؟"], at=[26.25, 26.55], tr="Айна аль-махрадж?", ru="Где выход?"),
-    dict(clip=(31.48, 33.93), speech=(31.78, 32.93), scene="lost",
+    dict(clip=(31.48, 33.55), speech=(31.78, 32.93), scene="lost",
          ar=["فَقَدْتُ", "مَجْمُوعَتِي"], at=[31.78, 32.15], tr="Факадту маджму‘ати", ru="Я потерял свою группу"),
-    dict(clip=(40.40, 42.90), speech=(40.70, 41.67), scene="help",
+    dict(clip=(40.40, 42.70), speech=(40.70, 41.67), scene="help",
          ar=["سَاعِدْنِي", "مِنْ", "فَضْلِكَ"], at=[40.70, 41.06, 41.18],
          tr="Са‘идни мин фадлик", ru="Помогите мне, пожалуйста"),
 ]
@@ -187,7 +187,7 @@ def arabic_words(words):
     """Sprites for each word in two states (dim / lit) and their x centres, laid out right-to-left."""
     f = ar_font(AR_SIZE)
     dim = [text_sprite(w, f, (255, 255, 255, 120), pad=18, rtl=True) for w in words]
-    lit = [text_sprite(w, f, GOLD + (255,), pad=18, glow=GOLD + (10,), rtl=True) for w in words]
+    lit = [text_sprite(w, f, GOLD + (255,), pad=18, rtl=True) for w in words]   # plain yellow, no glow
     gap = 22 - 36  # sprites carry 18 px padding on each side
     total = sum(s.width for s in dim) + gap * (len(dim) - 1)
     scale = min(1.0, (PANEL_W - 50) / total)
@@ -444,7 +444,7 @@ def main():
                     yb = top + 132
                     put(ov, dim, x, yb, scale=s["sc"], alpha=1 - on)
                     if on > 0:
-                        put(ov, lit, x, yb, scale=s["sc"] * (1 + 0.12 * (1 - ease_out_cubic(on))), alpha=on)
+                        put(ov, lit, x, yb, scale=s["sc"], alpha=on)
                 rk = clamp((src_t - s["speech"][0] - 0.15) / 0.3)
                 put(ov, s["tr_sp"], W / 2, top + 222, alpha=rk)
                 for li, sp in enumerate(s["ru_sp"]):
