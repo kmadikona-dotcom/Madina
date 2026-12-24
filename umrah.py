@@ -63,6 +63,15 @@ TITLE_CY = 318                       # header 248..388
 CARD_W, CARD_H, CARD_CY = 640, 236, 520   # scene card 402..638 (shadow clears the head)
 PANEL_W, PANEL_H, PANEL_CY = 690, 376, 1478  # subtitle panel 1290..1666, x 195..885
 
+def hdr_to_sdr():
+    """iPhone clips are HDR (HLG / BT.2020): tone-map to SDR BT.709 so the colours look as in the original."""
+    trc = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=color_transfer",
+                          "-of", "csv=p=0", SRC], capture_output=True, text=True).stdout.strip().strip(",")
+    if trc in ("arib-std-b67", "smpte2084"):
+        return ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,"
+                "zscale=t=bt709:m=bt709:r=tv,format=gbrp,")
+    return ""
+
 def framing(z):
     sw, sh = 2 * round(W * z / 2), 2 * round(H * z / 2)
     cx = int(round(FACE_X * z - W / 2))
@@ -342,6 +351,8 @@ def load_audio(path, a, b):
 
 # ---------------------------------------------------------------- main
 def main():
+    global HDR_VF
+    HDR_VF = hdr_to_sdr()
     segs = [dict(INTRO, kind="intro", scene="intro")] + [dict(p, kind="phrase") for p in PHRASES]
     off = 0.0
     for k, s in enumerate(segs):
@@ -415,7 +426,8 @@ def main():
 
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                             "-r", str(FPS), "-i", "-", "-i", wav_path, "-c:v", "libx264", "-preset", "medium",
-                            "-crf", "19", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-shortest",
+                            "-crf", "19", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-pix_fmt", "yuv420p",
+                            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-c:a", "aac", "-b:a", "192k", "-shortest",
                             "-movflags", "+faststart", OUT], stdin=subprocess.PIPE)
     audit = dict(frames=0, outside=0, head=0)
     def check(ov, t, head=True):
@@ -434,7 +446,7 @@ def main():
     first_phrase_o = segs[1]["o0"]
     for k, s in enumerate(segs):
         a, b = s["clip"]
-        vf = f"fps={FPS}," + framing(s["zoom"]) + (f",lut3d={lut}" if lut else "")
+        vf = HDR_VF + f"fps={FPS}," + framing(s["zoom"]) + (f",lut3d={lut}" if lut else "")
         dec = subprocess.Popen(["ffmpeg", "-v", "error", "-ss", f"{a}", "-to", f"{b + 0.2}", "-i", SRC, "-an",
                                 "-vf", vf, "-pix_fmt", "rgb24", "-f", "rawvideo", "-"], stdout=subprocess.PIPE)
         frame = None
