@@ -19,7 +19,8 @@ R=[('kz','Жанар','курс оқушысы','Араб тілі сабақт�
 ('ru','Ирада','ученица курса','Уроки проходят на одном дыхании, материал объясняют очень доступно и понятно. <b>Я не просто учу язык — я чувствую, как приближаюсь к пониманию Слова Аллаха</b> 🤍',''),
 ('ru','Мадина','ученица курса','Всё чётко, ясно, без воды! Даже не хочется останавливаться! <b>Радует, что когда читаешь Коран, уже есть знакомые слова</b> 😭🤍',''),
 ('ru','Мадина','ученица курса','Я очень довольна уроками, всё доходчиво объясняют. <b>Игры мне очень нравятся — быстрее запоминаешь пройденные слова</b> ☺️','')]
-n=len(R)+1;S=[]
+R=[R[i] for i in (0,3,1,4,2,5,6,7)]
+n=len(R)+2;S=[]
 S.append(('d','''<div class="pill">ПІКІРЛЕР · ОТЗЫВЫ</div>
 <div class="stars">⭐⭐⭐⭐⭐</div>
 <div class="big">ЧТО ГОВОРЯТ<br><span class="pl">НАШИ УЧЕНИЦЫ</span> 🤍</div>
@@ -33,6 +34,11 @@ for lang,nm,rl,t,tr in R:
     S.append(('',f'''<div class="pill">{pill}</div>
 <div class="card"><div class="q">“</div><p{pc}>{t}</p>
 <div class="who"><div class="av">{av}</div><div><div class="nm">{name}</div><div class="rl">{rl if nm else ('курс арабского языка' if lang=='ru' else rl)}</div></div></div></div>{trn}'''))
+S.append(('d','''<div class="pill">У НАС ОТЛИЧНАЯ НОВОСТЬ 🎉</div>
+<div class="big" style="font-size:88px">ХОТИТЕ ТАКЖЕ<br><span class="pl">ПРАКТИКОВАТЬ</span><br>АРАБСКИЙ? 🗣️</div>
+<div class="sm" style="font-size:44px">через <b>живую разговорную практику</b></div>
+<div class="sm">🗓️ В январе стартует новый поток</div>
+<div class="it">Переходите по ссылке 👇</div><div class="gap" style="width:900px;height:190px"></div>'''))
 out=''.join(f'<section class="s {c}" id="p{i+1}"><div class="n">{i+1:02d} / {n:02d}</div>{h}</section>' for i,(c,h) in enumerate(S))
 FONTS='<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,600;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">'
 open('otzyvy.html','w').write(f'<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>Отзывы</title>{FONTS}<style>{css}</style></head><body>{out}</body></html>')
