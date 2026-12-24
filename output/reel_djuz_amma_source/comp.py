@@ -11,6 +11,7 @@ def sp(n):
         SP[n]=im
     return SP[n]
 CREAM=np.array([236,243,247],np.float32)/255  # BGR
+DARK=np.array([40,43,31],np.float32)/255
 ORANGE=np.array([47,116,232],np.float32)/255
 def clamp(x):return max(0.0,min(1.0,x))
 def eout(x):x=clamp(x);return 1-(1-x)**3
@@ -107,13 +108,29 @@ RP=None
 def frame(fr,t):
     global RP
     if RP is None: RP=rulepos()
-    # title
-    for rect,ti,n,(cx,cy) in TITLE:
-        if ti<=t<=3.45:
-            a=clamp((t-ti)/0.1)*(1-clamp((t-3.28)/0.17)); glass(fr,rect,a)
-            x=(t-ti-0.03)/0.45
-            if n=="tb": s=0.6+0.4*eback(x); blit(fr,sp(n),cx,cy,s,a*clamp((t-ti)/0.15))
-            else: blit(fr,sp(n),cx,cy+30*(1-eout(x)),1.0,a*clamp((t-ti)/0.2))
+    # hook: blurred, tinted background + kinetic title
+    if t<3.55:
+        f=1.0 if t<3.2 else 1-eout((t-3.2)/0.3)
+        if f>0.002:
+            sm=cv2.resize(fr,(270,480),interpolation=cv2.INTER_AREA)
+            sm=cv2.GaussianBlur(sm,(0,0),12)
+            bg=cv2.resize(sm,(W,H),interpolation=cv2.INTER_LINEAR)
+            bg=bg*0.42+DARK*0.58
+            fr[:]=fr*(1-f)+bg*f
+        ex=clamp((t-3.0)/0.25); es=1+0.18*eout(ex); ea=1-ex
+        if t>=0.08:
+            x=(t-0.08)/0.45; blit(fr,sp("ha"),540,730+40*(1-eout(x)),es,clamp((t-0.08)/0.25)*ea)
+        if t>=1.40:
+            x=(t-1.40)/0.32; sc=1+0.35*(1-eout(x)); al=clamp((t-1.40)/0.08)*ea
+            if t<1.75:
+                q=clamp((t-1.40)/0.35); blit(fr,sp("hb"),540,880,sc*(1+0.25*q),al*(1-q)*0.35)
+            blit(fr,sp("hb"),540,880,sc*es,al)
+        if t>=1.62:
+            w=int(520*eout((t-1.62)/0.35)*es); y=1000
+            if w>4: 
+                ov=fr.copy(); cv2.rectangle(ov,(540-w//2,y),(540+w//2,y+12),tuple(float(v) for v in ORANGE),-1); fr[:]=fr*(1-ea)+ov*ea
+        if t>=1.98:
+            x=(t-1.98)/0.45; blit(fr,sp("hc"),540,1090+40*(1-eout(x)),es,clamp((t-1.98)/0.25)*ea)
     g=capglass(t)
     if g: glass(fr,g[0],g[1])
     captext(fr,t)
@@ -138,7 +155,7 @@ def run():
             cv2.imwrite(f"cf_{t}.png",(fr*255).clip(0,255).astype(np.uint8))
         return
     dec=subprocess.Popen(["ffmpeg","-v","error","-i",V,"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",V,"-map","0:v","-map","1:a","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-c:a","copy","-movflags","+faststart","-shortest",OUT],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-","-i",V,"-i","sfx.wav","-filter_complex","[1:a]aresample=44100[va];[va][2:a]amix=inputs=2:normalize=0:duration=first[aout]","-map","0:v","-map","[aout]","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart","-shortest",OUT],stdin=subprocess.PIPE)
     n=0
     while True:
         raw=dec.stdout.read(W*H*3)
