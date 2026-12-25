@@ -83,7 +83,7 @@ window.render=function(t){amb(t);const main=$('main'),intro=$('intro'),outro=$('
  op(intro,0);op(main,1);
  if(t<OUT){op(outro,0);main.style.filter='none';
   const i=Math.floor((t-IN)/C),u=t-IN-i*C;setCard(i);
-  const inK=eo(u/.45),outK=u>C-.35?eo((u-(C-.35))/.35):0;
+  const inK=eo(u/.45),outK=(u>C-.35&&i<W.length-1)?eo((u-(C-.35))/.35):0;
   $('card').style.transform=`translateX(${(1-inK)*1100-outK*1100}px) rotate(${(1-inK)*8-outK*8}deg)`;
   $('q').style.transform=`scale(${.9+.1*back((u-.05)/.45)})`;op($('q'),inK*(1-outK));
   $('img').style.transform=`scale(${1+.02*Math.sin(u*2)}) translateY(${Math.sin(u*2.2)*6}px)`;
