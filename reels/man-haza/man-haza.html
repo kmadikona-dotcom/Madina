@@ -1,88 +1,109 @@
 <!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>مَنْ هَذَا؟ — профессии</title>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;background:#175852;font-family:Montserrat;color:#fff}
-#bg{position:absolute;inset:0;background:#175852}
-#bg::before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
-#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.22),transparent 62%)}
+body{width:1080px;height:1920px;overflow:hidden;background:#0E3F3A;font-family:Montserrat;color:#fff}
 .abs{position:absolute}
+#bg{inset:0;background:radial-gradient(ellipse at 50% 38%,#1E6A62 0%,#175852 38%,#0B302C 100%)}
+#pat{inset:0;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
+.blob{border-radius:50%;filter:blur(70px)}
+#b1{width:560px;height:560px;background:rgba(165,224,213,.28);left:-160px;top:300px}
+#b2{width:520px;height:520px;background:rgba(233,185,73,.18);right:-170px;top:1050px}
+.st{color:#E9B949;font-size:46px;line-height:1}
 #brand{left:0;right:0;top:250px;text-align:center}
-#brand span{border:3px solid #A5E0D5;border-radius:50px;padding:10px 34px;font:800 30px Montserrat;color:#A5E0D5;letter-spacing:.06em}
-#stage{left:110px;top:330px;width:860px;height:830px}
-.back{position:absolute;inset:0;border-radius:54px;background:#E9DFC9;box-shadow:0 20px 40px rgba(0,0,0,.25)}
-.b1{transform:translate(18px,22px) rotate(2.5deg);opacity:.75}.b2{transform:translate(-14px,30px) rotate(-2deg);opacity:.55}
-#card{position:absolute;inset:0;border-radius:54px;background:#FBF7EE;color:#0B302C;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding-top:34px}
-#q{font:700 100px/1.5 Amiri;direction:rtl;color:#175852}
-#num{position:absolute;top:36px;left:44px;font:700 34px Oswald;color:#7A9C96;letter-spacing:.08em}
-#ic{width:340px;height:340px;border-radius:50%;background:#E4F3EF;display:flex;align-items:center;justify-content:center;margin-top:6px}
-#emo{font-size:210px;line-height:1}
-#ans{position:relative;height:290px;width:100%;margin-top:14px}
-#qm{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 200px/1 Oswald;color:#A5E0D5}
-#aw{position:absolute;left:0;right:0;top:0;text-align:center}
-#word{font:700 112px/1.55 Amiri;direction:rtl;color:#175852}
-#tr{font:700 italic 40px Montserrat;color:#3C6B64;margin-top:-14px}
-#ru{font:700 40px Montserrat;color:#0B302C;margin-top:10px}#ru i{font-style:normal;color:#C08A2E}
-#timer{left:470px;top:1215px;width:140px;height:140px}
-#timer svg{position:absolute;inset:0}
-#tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 76px Oswald;color:#fff}
-#hint{left:0;right:0;top:1395px;text-align:center;font:800 italic 40px Montserrat;color:#A5E0D5}
-/* intro */
-#intro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:300px 80px}
-.big{font:700 220px/1.4 Amiri;direction:rtl}
-.h{font:700 120px/1.05 Oswald;text-transform:uppercase}
-.mk{background:#A5E0D5;color:#0B302C;padding:0 26px 8px;display:inline-block}
+#brand span{background:rgba(255,255,255,.1);border:2px solid rgba(165,224,213,.6);border-radius:50px;padding:10px 32px;font:800 28px Montserrat;color:#A5E0D5;letter-spacing:.08em}
+#dots{left:0;right:0;top:318px;display:flex;justify-content:center;gap:14px}
+#dots i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);display:block}
+#dots i.on{background:#A5E0D5;width:54px;border-radius:12px}
+#dots i.done{background:rgba(165,224,213,.6)}
+#q{left:0;right:0;top:372px;text-align:center;font:700 136px/1.5 Amiri;direction:rtl;text-shadow:0 8px 30px rgba(0,0,0,.25)}
+#por{left:270px;top:628px;width:540px;height:540px}
+#por .disc{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 40% 32%,#FFF8EA,#F4E9D4 60%,#E6D6B6);box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 -14px 30px rgba(0,0,0,.08);display:flex;align-items:center;justify-content:center}
+#emo{font-size:300px;line-height:1}
+#por svg{position:absolute;inset:0}
+#badge{position:absolute;right:-6px;top:10px;width:150px;height:150px;border-radius:50%;background:#E9B949;color:#0B302C;font:700 92px/150px Oswald;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+#ok{position:absolute;right:-6px;top:10px;width:150px;height:150px;border-radius:50%;background:#2FA36B;color:#fff;font:800 86px/150px Montserrat;text-align:center;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.spk{position:absolute;color:#E9B949;font-size:60px;line-height:1}
+#ans{left:90px;right:90px;top:1215px;height:320px}
+#ph{position:absolute;inset:0;border:4px dashed rgba(165,224,213,.55);border-radius:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#ph .qq{font:700 130px/1 Oswald;color:#A5E0D5}
+#ph .hh{font:800 italic 38px Montserrat;color:#A5E0D5}
+#aw{position:absolute;inset:0;background:#fff;border-radius:44px;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0B302C}
+#word{font:700 112px/1.45 Amiri;direction:rtl;color:#175852;margin-top:-10px}
+#tr{font:700 italic 38px Montserrat;color:#3C6B64;margin-top:-18px}
+#ru{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);white-space:nowrap;background:#A5E0D5;color:#0B302C;border-radius:40px;padding:12px 38px;font:800 40px Montserrat;box-shadow:0 12px 26px rgba(0,0,0,.25)}
+#ru i{font-style:normal;color:#175852;opacity:.55;margin:0 8px}
+#intro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding:300px 80px}
+.big{font:700 230px/1.4 Amiri;direction:rtl;text-shadow:0 10px 40px rgba(0,0,0,.3)}
+.h{font:700 124px/1.05 Oswald;text-transform:uppercase;text-align:center}
+.mk{background:#A5E0D5;color:#0B302C;padding:0 26px 8px;display:inline-block;border-radius:10px}
 .sm{font:600 46px/1.4 Montserrat;text-align:center;color:#E4F6F2}
-/* outro */
-#outro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:300px 90px 320px;background:rgba(9,40,36,.55)}
-.cta{background:#fff;color:#0B302C;border-radius:36px;padding:30px 50px;font:800 50px/1.35 Montserrat;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.chip{background:#E9B949;color:#0B302C;border-radius:50px;padding:14px 40px;font:800 40px Montserrat}
+#outro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:300px 90px 320px;background:rgba(9,40,36,.6)}
+.cta{background:#fff;color:#0B302C;border-radius:36px;padding:30px 50px;font:800 52px/1.35 Montserrat;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
 .cta b{background:#A5E0D5;padding:0 16px;border-radius:14px}
 </style></head><body>
-<div id="bg" class="abs"></div>
-<div id="brand" class="abs"><span>ARABIYA FUSKHA · УГАДАЙ ПРОФЕССИЮ</span></div>
-<div id="stage" class="abs"><div class="back b2"></div><div class="back b1"></div>
- <div id="card"><div id="num">1 / 10</div><div id="q">مَنْ هَذَا؟</div><div id="ic"><span id="emo">👨‍⚕️</span></div>
-  <div id="ans"><div id="qm">?</div><div id="aw"><div id="word"></div><div id="tr"></div><div id="ru"></div></div></div></div></div>
-<div id="timer" class="abs"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle id="ring" cx="70" cy="70" r="60" fill="none" stroke="#A5E0D5" stroke-width="10" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="377" stroke-dashoffset="0"/></svg><div id="tnum">3</div></div>
-<div id="hint" class="abs">Успеешь угадать? ⏱️</div>
-<div id="intro" class="abs"><div class="big" id="i1">مَنْ هَذَا؟</div><div class="h" id="i2">КТО <span class="mk">ЭТО?</span></div><div class="sm" id="i3">Угадай профессию за 3 секунды ⏱️<br>Кім бұл? Мамандықты тап!</div></div>
-<div id="outro" class="abs"><div class="h" id="o1" style="font-size:96px;text-align:center">ХОТИТЕ ИЗУЧАТЬ<br><span class="mk">АРАБСКИЙ</span></div>
+<div id="bg" class="abs"></div><div id="b1" class="abs blob"></div><div id="b2" class="abs blob"></div><div id="pat" class="abs"></div>
+<div id="stars"></div>
+<div id="main" class="abs" style="inset:0">
+ <div id="brand" class="abs"><span>УГАДАЙ ПРОФЕССИЮ · ARABIYA FUSKHA</span></div>
+ <div id="dots" class="abs"></div>
+ <div id="q" class="abs">مَنْ هَذَا؟</div>
+ <div id="por" class="abs"><div class="disc"><span id="emo">👨‍⚕️</span></div>
+  <svg viewBox="0 0 540 540"><circle cx="270" cy="270" r="256" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="16"/><circle id="ring" cx="270" cy="270" r="256" fill="none" stroke="#A5E0D5" stroke-width="16" stroke-linecap="round" transform="rotate(-90 270 270)" stroke-dasharray="1608.5" stroke-dashoffset="0"/></svg>
+  <div id="badge">3</div><div id="ok">✓</div>
+  <div id="spks"></div></div>
+ <div id="ans" class="abs"><div id="ph"><div class="qq">?</div><div class="hh">Успеешь угадать за 3 секунды? ⏱️</div></div>
+  <div id="aw"><div id="word"></div><div id="tr"></div><div id="ru"></div></div></div>
+</div>
+<div id="intro" class="abs"><div class="chip" id="i0">🎯 ИГРА</div><div class="big" id="i1">مَنْ هَذَا؟</div><div class="h" id="i2">УГАДАЙ <span class="mk">ПРОФЕССИЮ</span></div><div class="sm" id="i3">У тебя всего 3 секунды ⏱️<br>Кім бұл? Мамандықты тап!</div></div>
+<div id="outro" class="abs"><div class="h" id="o1" style="font-size:96px">ХОТИТЕ ИЗУЧАТЬ<br><span class="mk">АРАБСКИЙ</span></div>
  <div class="sm" id="o2" style="font-size:50px">через <b style="color:#A5E0D5">разговорную<br>практику?</b>&nbsp;🗣️</div>
  <div class="cta" id="o3">Напишите <b>АРАБСКИЙ</b><br>в комментариях 👇</div></div>
 <script>
-const W=[['مَنْ هَذَا؟','👨‍⚕️','طَبِيبٌ','таби́б','Врач','Дәрігер'],['مَنْ هَذِهِ؟','👩‍🏫','مُعَلِّمَةٌ','муалли́ма','Учительница','Мұғалім'],['مَنْ هَذَا؟','👨‍🍳','طَبَّاخٌ','табба́х','Повар','Аспаз'],['مَنْ هَذِهِ؟','👩‍⚕️','مُمَرِّضَةٌ','мумарри́да','Медсестра','Мейірбике'],['مَنْ هَذَا؟','👨‍✈️','طَيَّارٌ','тайя́р','Пилот','Ұшқыш'],['مَنْ هَذِهِ؟','👩‍💻','مُبَرْمِجَةٌ','мубарми́джа','Программистка','Бағдарламашы'],['مَنْ هَذَا؟','👮‍♂️','شُرْطِيٌّ','шу́рты','Полицейский','Полицей'],['مَنْ هَذِهِ؟','👩‍🎨','رَسَّامَةٌ','расса́ма','Художница','Суретші'],['مَنْ هَذَا؟','👷‍♂️','مُهَنْدِسٌ','муха́ндис','Инженер','Инженер'],['مَنْ هَذِهِ؟','👩‍🎓','طَالِبَةٌ','та́либа','Студентка','Студент']];
-const IN=2.5,C=6,OUT=IN+C*W.length;
+const W=[['مَنْ هَذَا؟','👨‍⚕️','هَذَا طَبِيبٌ','ха́за таби́б','Врач','Дәрігер'],['مَنْ هَذِهِ؟','👩‍🏫','هَذِهِ مُعَلِّمَةٌ','ха́зихи муалли́ма','Учительница','Мұғалім'],['مَنْ هَذَا؟','👨‍🍳','هَذَا طَبَّاخٌ','ха́за табба́х','Повар','Аспаз'],['مَنْ هَذِهِ؟','👩‍⚕️','هَذِهِ مُمَرِّضَةٌ','ха́зихи мумарри́да','Медсестра','Мейірбике'],['مَنْ هَذَا؟','👨‍✈️','هَذَا طَيَّارٌ','ха́за тайя́р','Пилот','Ұшқыш'],['مَنْ هَذِهِ؟','👩‍💻','هَذِهِ مُبَرْمِجَةٌ','ха́зихи мубарми́джа','Программистка','Бағдарламашы'],['مَنْ هَذَا؟','👮‍♂️','هَذَا شُرْطِيٌّ','ха́за шу́рты','Полицейский','Полицей'],['مَنْ هَذِهِ؟','👩‍🎨','هَذِهِ رَسَّامَةٌ','ха́зихи расса́ма','Художница','Суретші'],['مَنْ هَذَا؟','👷‍♂️','هَذَا مُهَنْدِسٌ','ха́за муха́ндис','Инженер','Инженер'],['مَنْ هَذِهِ؟','👩‍🎓','هَذِهِ طَالِبَةٌ','ха́зихи та́либа','Студентка','Студент']];
+// card timing (s): in 0-.45, question voice .5, timer 1.3->4.3, reveal 4.3, out C-.35
+const IN=2.6,C=6.6,T0=1.3,REV=4.3,OUT=IN+C*W.length;window.TOTAL=OUT+6;
 const $=id=>document.getElementById(id);
-const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
-const eo=x=>1-Math.pow(1-cl(x),3);
-const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 const op=(e,v)=>e.style.opacity=v;
-function setCard(i){const w=W[i];$('num').textContent=(i+1)+' / '+W.length;$('q').textContent=w[0];$('emo').textContent=w[1];$('word').textContent=w[2];$('tr').textContent='['+w[3]+']';$('ru').innerHTML=w[4]+' <i>·</i> '+w[5];}
-window.render=function(t){
- const intro=$('intro'),outro=$('outro'),stage=$('stage'),timer=$('timer'),hint=$('hint');
- // intro
- if(t<IN){op(intro,1);op(outro,0);op(stage,0);op(timer,0);op(hint,0);op($('brand'),0);
-  [['i1',.1],['i2',.45],['i3',.8]].forEach(([id,d])=>{const e=$(id);const k=eo((t-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*60}px) scale(${.85+.15*back((t-d)/.5)})`});
-  if(t>IN-.3){op(intro,cl((IN-t)/.3));}
-  return;}
- op(intro,0);op($('brand'),1);
- if(t<OUT){op(outro,0);stage.style.filter='none';
+// static decor
+let sh='';[[90,560,0],[960,480,1],[70,1250,2],[985,1580,3],[150,1640,4],[930,900,5]].forEach(([x,y,k])=>sh+=`<div class="abs st" data-k="${k}" style="left:${x}px;top:${y}px">✦</div>`);$('stars').innerHTML=sh;
+$('dots').innerHTML=W.map(()=>'<i></i>').join('');
+let sp='';for(let k=0;k<8;k++){const a=k/8*Math.PI*2;sp+=`<div class="spk" data-a="${a}">✦</div>`}$('spks').innerHTML=sp;
+function setCard(i){const w=W[i];$('q').textContent=w[0];$('emo').textContent=w[1];$('word').textContent=w[2];$('tr').textContent='['+w[3]+']';$('ru').innerHTML=w[4]+'<i>•</i>'+w[5];
+ [...$('dots').children].forEach((d,k)=>d.className=k<i?'done':k===i?'on':'');}
+function stars(t){document.querySelectorAll('#stars .st').forEach(e=>{const k=+e.dataset.k;e.style.transform=`translateY(${Math.sin(t*1.3+k)*14}px) scale(${.8+.25*Math.sin(t*2+k*1.7)})`;e.style.opacity=.35+.35*(.5+.5*Math.sin(t*1.7+k))});
+ $('b1').style.transform=`translate(${Math.sin(t*.4)*60}px,${Math.cos(t*.3)*50}px)`;$('b2').style.transform=`translate(${Math.cos(t*.35)*60}px,${Math.sin(t*.45)*50}px)`;}
+window.render=function(t){stars(t);
+ const main=$('main'),intro=$('intro'),outro=$('outro');
+ if(t<IN){op(main,0);op(outro,0);op(intro,1);
+  [['i0',.05],['i1',.25],['i2',.6],['i3',.95]].forEach(([id,d])=>{const e=$(id);const k=eo((t-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*60}px) scale(${.8+.2*back((t-d)/.55)})`});
+  if(t>IN-.3)op(intro,cl((IN-t)/.3));return;}
+ op(intro,0);
+ if(t<OUT){op(outro,0);op(main,1);main.style.filter='none';
   const i=Math.floor((t-IN)/C),u=t-IN-i*C;setCard(i);
-  let x=0;if(u<.4)x=(1-eo(u/.4))*1150;else if(u>C-.3)x=-eo((u-(C-.3))/.3)*1150;
-  op(stage,1);stage.style.transform=`translateX(${x}px) rotate(${x/120}deg)`;
-  const ek=back((u-.25)/.45);$('emo').style.transform=`scale(${cl(ek,0,1.2)})`;
-  const rv=u>=3.9, rk=back((u-3.9)/.35);
-  op($('qm'),rv?0:1);$('qm').style.transform=`scale(${1+.06*Math.sin(u*6)})`;
-  op($('aw'),rv?cl((u-3.9)/.15):0);$('aw').style.transform=`scale(${rv?.6+.4*cl(rk,0,1.15):.6})`;
+  const inK=eo(u/.45),outK=u>C-.35?eo((u-(C-.35))/.35):0;
+  const sc=(.6+.4*back(u/.5))*(1-.3*outK);
+  $('por').style.transform=`scale(${sc}) rotate(${(1-inK)*-12+outK*10}deg)`;op($('por'),cl(inK*1.5)*(1-outK));
+  $('q').style.transform=`translateY(${(1-inK)*-50}px) scale(${.9+.1*back((u-.05)/.45)})`;op($('q'),inK*(1-outK));
+  op($('ans'),inK*(1-outK));$('ans').style.transform=`translateY(${(1-inK)*80+outK*60}px)`;
   // timer
-  const tv=u>=2.4&&u<3.9;op(timer,tv?1:0);op(hint,u>=.6&&u<3.9?eo((u-.6)/.3):0);
-  if(tv){const n=u<3.0?3:u<3.5?2:1;$('tnum').textContent=n;const s=u-[2.5,3.0,3.5][3-n];$('tnum').style.transform=`scale(${1+.35*Math.max(0,1-s/.25)})`;$('ring').style.strokeDashoffset=377*cl((u-2.5)/1.4);}
+  const tk=cl((u-T0)/(REV-T0));$('ring').style.strokeDashoffset=u<T0?0:1608.5*tk;
+  $('ring').style.stroke=tk>.66?'#E9B949':'#A5E0D5';
+  const tv=u>=T0&&u<REV;op($('badge'),tv?1:0);
+  if(tv){const n=3-Math.floor(u-T0);$('badge').textContent=n;const s=(u-T0)%1;$('badge').style.transform=`scale(${1+.3*Math.max(0,1-s/.22)})`;}
+  const rv=u>=REV,rk=(u-REV);
+  op($('ok'),rv?1:0);$('ok').style.transform=`scale(${rv?cl(back(rk/.4),0,1.25):0})`;
+  $('emo').style.transform=`scale(${rv?1+.12*Math.sin(cl(rk/.5)*Math.PI):1+.03*Math.sin(u*5)})`;
+  document.querySelectorAll('.spk').forEach(e=>{const a=+e.dataset.a;const k=cl(rk/.7);const r=230+170*eo(k);e.style.left=(270+Math.cos(a)*r-22)+'px';e.style.top=(270+Math.sin(a)*r-30)+'px';op(e,rv?(1-k)*1:0);e.style.transform=`scale(${.6+.8*Math.sin(k*Math.PI)}) rotate(${k*120}deg)`});
+  op($('ph'),rv?cl(1-rk/.15):1);$('ph').querySelector('.qq').style.transform=`scale(${1+.07*Math.sin(u*6)})`;
+  op($('aw'),rv?cl(rk/.12):0);$('aw').style.transform=`scale(${rv?.7+.3*cl(back(rk/.4),0,1.1):.7})`;
   return;}
- // outro
- const v=t-OUT;setCard(W.length-1);op(stage,1);stage.style.transform='none';$('emo').style.transform='scale(1)';op($('qm'),0);op($('aw'),1);$('aw').style.transform='scale(1)';op(timer,0);op(hint,0);
- stage.style.filter=`blur(${eo(v/.5)*18}px)`;op(outro,eo(v/.4));
- [['o1',.3],['o2',.8],['o3',1.4]].forEach(([id,d])=>{const e=$(id);const k=eo((t-OUT-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*70}px) scale(${.85+.15*back((t-OUT-d)/.5)})`});
- if(v>2.2){$('o3').style.transform=`scale(${1+.04*Math.sin((v-2.2)*5)})`}
+ const v=t-OUT;setCard(W.length-1);op(main,1);$('por').style.transform='none';op($('por'),1);op($('q'),1);op($('ans'),1);$('ans').style.transform='none';op($('ph'),0);op($('aw'),1);$('aw').style.transform='none';op($('badge'),0);op($('ok'),1);$('ok').style.transform='none';$('ring').style.strokeDashoffset=1608.5;document.querySelectorAll('.spk').forEach(e=>op(e,0));
+ main.style.filter=`blur(${eo(v/.5)*20}px)`;op(outro,eo(v/.4));
+ [['o1',.3],['o2',.8],['o3',1.4]].forEach(([id,d])=>{const e=$(id);const k=eo((v-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*70}px) scale(${.85+.15*back((v-d)/.5)})`});
+ if(v>2.2)$('o3').style.transform=`scale(${1+.04*Math.sin((v-2.2)*5)})`;
 };
-window.TOTAL=OUT+6;
 </script></body></html>
