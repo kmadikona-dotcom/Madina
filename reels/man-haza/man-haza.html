@@ -1,0 +1,88 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>مَنْ هَذَا؟ — профессии</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Montserrat:ital,wght@0,500;0,600;0,700;0,800;1,800&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#175852;font-family:Montserrat;color:#fff}
+#bg{position:absolute;inset:0;background:#175852}
+#bg::before{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(165,224,213,.22),transparent 62%)}
+.abs{position:absolute}
+#brand{left:0;right:0;top:250px;text-align:center}
+#brand span{border:3px solid #A5E0D5;border-radius:50px;padding:10px 34px;font:800 30px Montserrat;color:#A5E0D5;letter-spacing:.06em}
+#stage{left:110px;top:330px;width:860px;height:830px}
+.back{position:absolute;inset:0;border-radius:54px;background:#E9DFC9;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+.b1{transform:translate(18px,22px) rotate(2.5deg);opacity:.75}.b2{transform:translate(-14px,30px) rotate(-2deg);opacity:.55}
+#card{position:absolute;inset:0;border-radius:54px;background:#FBF7EE;color:#0B302C;box-shadow:0 30px 70px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;padding-top:34px}
+#q{font:700 100px/1.5 Amiri;direction:rtl;color:#175852}
+#num{position:absolute;top:36px;left:44px;font:700 34px Oswald;color:#7A9C96;letter-spacing:.08em}
+#ic{width:340px;height:340px;border-radius:50%;background:#E4F3EF;display:flex;align-items:center;justify-content:center;margin-top:6px}
+#emo{font-size:210px;line-height:1}
+#ans{position:relative;height:290px;width:100%;margin-top:14px}
+#qm{position:absolute;left:0;right:0;top:10px;text-align:center;font:700 200px/1 Oswald;color:#A5E0D5}
+#aw{position:absolute;left:0;right:0;top:0;text-align:center}
+#word{font:700 112px/1.55 Amiri;direction:rtl;color:#175852}
+#tr{font:700 italic 40px Montserrat;color:#3C6B64;margin-top:-14px}
+#ru{font:700 40px Montserrat;color:#0B302C;margin-top:10px}#ru i{font-style:normal;color:#C08A2E}
+#timer{left:470px;top:1215px;width:140px;height:140px}
+#timer svg{position:absolute;inset:0}
+#tnum{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 76px Oswald;color:#fff}
+#hint{left:0;right:0;top:1395px;text-align:center;font:800 italic 40px Montserrat;color:#A5E0D5}
+/* intro */
+#intro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:300px 80px}
+.big{font:700 220px/1.4 Amiri;direction:rtl}
+.h{font:700 120px/1.05 Oswald;text-transform:uppercase}
+.mk{background:#A5E0D5;color:#0B302C;padding:0 26px 8px;display:inline-block}
+.sm{font:600 46px/1.4 Montserrat;text-align:center;color:#E4F6F2}
+/* outro */
+#outro{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;padding:300px 90px 320px;background:rgba(9,40,36,.55)}
+.cta{background:#fff;color:#0B302C;border-radius:36px;padding:30px 50px;font:800 50px/1.35 Montserrat;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.cta b{background:#A5E0D5;padding:0 16px;border-radius:14px}
+</style></head><body>
+<div id="bg" class="abs"></div>
+<div id="brand" class="abs"><span>ARABIYA FUSKHA · УГАДАЙ ПРОФЕССИЮ</span></div>
+<div id="stage" class="abs"><div class="back b2"></div><div class="back b1"></div>
+ <div id="card"><div id="num">1 / 10</div><div id="q">مَنْ هَذَا؟</div><div id="ic"><span id="emo">👨‍⚕️</span></div>
+  <div id="ans"><div id="qm">?</div><div id="aw"><div id="word"></div><div id="tr"></div><div id="ru"></div></div></div></div></div>
+<div id="timer" class="abs"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="60" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.25)" stroke-width="10"/><circle id="ring" cx="70" cy="70" r="60" fill="none" stroke="#A5E0D5" stroke-width="10" stroke-linecap="round" transform="rotate(-90 70 70)" stroke-dasharray="377" stroke-dashoffset="0"/></svg><div id="tnum">3</div></div>
+<div id="hint" class="abs">Успеешь угадать? ⏱️</div>
+<div id="intro" class="abs"><div class="big" id="i1">مَنْ هَذَا؟</div><div class="h" id="i2">КТО <span class="mk">ЭТО?</span></div><div class="sm" id="i3">Угадай профессию за 3 секунды ⏱️<br>Кім бұл? Мамандықты тап!</div></div>
+<div id="outro" class="abs"><div class="h" id="o1" style="font-size:96px;text-align:center">ХОТИТЕ ИЗУЧАТЬ<br><span class="mk">АРАБСКИЙ</span></div>
+ <div class="sm" id="o2" style="font-size:50px">через <b style="color:#A5E0D5">разговорную<br>практику?</b>&nbsp;🗣️</div>
+ <div class="cta" id="o3">Напишите <b>АРАБСКИЙ</b><br>в комментариях 👇</div></div>
+<script>
+const W=[['مَنْ هَذَا؟','👨‍⚕️','طَبِيبٌ','таби́б','Врач','Дәрігер'],['مَنْ هَذِهِ؟','👩‍🏫','مُعَلِّمَةٌ','муалли́ма','Учительница','Мұғалім'],['مَنْ هَذَا؟','👨‍🍳','طَبَّاخٌ','табба́х','Повар','Аспаз'],['مَنْ هَذِهِ؟','👩‍⚕️','مُمَرِّضَةٌ','мумарри́да','Медсестра','Мейірбике'],['مَنْ هَذَا؟','👨‍✈️','طَيَّارٌ','тайя́р','Пилот','Ұшқыш'],['مَنْ هَذِهِ؟','👩‍💻','مُبَرْمِجَةٌ','мубарми́джа','Программистка','Бағдарламашы'],['مَنْ هَذَا؟','👮‍♂️','شُرْطِيٌّ','шу́рты','Полицейский','Полицей'],['مَنْ هَذِهِ؟','👩‍🎨','رَسَّامَةٌ','расса́ма','Художница','Суретші'],['مَنْ هَذَا؟','👷‍♂️','مُهَنْدِسٌ','муха́ндис','Инженер','Инженер'],['مَنْ هَذِهِ؟','👩‍🎓','طَالِبَةٌ','та́либа','Студентка','Студент']];
+const IN=2.5,C=6,OUT=IN+C*W.length;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const op=(e,v)=>e.style.opacity=v;
+function setCard(i){const w=W[i];$('num').textContent=(i+1)+' / '+W.length;$('q').textContent=w[0];$('emo').textContent=w[1];$('word').textContent=w[2];$('tr').textContent='['+w[3]+']';$('ru').innerHTML=w[4]+' <i>·</i> '+w[5];}
+window.render=function(t){
+ const intro=$('intro'),outro=$('outro'),stage=$('stage'),timer=$('timer'),hint=$('hint');
+ // intro
+ if(t<IN){op(intro,1);op(outro,0);op(stage,0);op(timer,0);op(hint,0);op($('brand'),0);
+  [['i1',.1],['i2',.45],['i3',.8]].forEach(([id,d])=>{const e=$(id);const k=eo((t-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*60}px) scale(${.85+.15*back((t-d)/.5)})`});
+  if(t>IN-.3){op(intro,cl((IN-t)/.3));}
+  return;}
+ op(intro,0);op($('brand'),1);
+ if(t<OUT){op(outro,0);stage.style.filter='none';
+  const i=Math.floor((t-IN)/C),u=t-IN-i*C;setCard(i);
+  let x=0;if(u<.4)x=(1-eo(u/.4))*1150;else if(u>C-.3)x=-eo((u-(C-.3))/.3)*1150;
+  op(stage,1);stage.style.transform=`translateX(${x}px) rotate(${x/120}deg)`;
+  const ek=back((u-.25)/.45);$('emo').style.transform=`scale(${cl(ek,0,1.2)})`;
+  const rv=u>=3.9, rk=back((u-3.9)/.35);
+  op($('qm'),rv?0:1);$('qm').style.transform=`scale(${1+.06*Math.sin(u*6)})`;
+  op($('aw'),rv?cl((u-3.9)/.15):0);$('aw').style.transform=`scale(${rv?.6+.4*cl(rk,0,1.15):.6})`;
+  // timer
+  const tv=u>=2.4&&u<3.9;op(timer,tv?1:0);op(hint,u>=.6&&u<3.9?eo((u-.6)/.3):0);
+  if(tv){const n=u<3.0?3:u<3.5?2:1;$('tnum').textContent=n;const s=u-[2.5,3.0,3.5][3-n];$('tnum').style.transform=`scale(${1+.35*Math.max(0,1-s/.25)})`;$('ring').style.strokeDashoffset=377*cl((u-2.5)/1.4);}
+  return;}
+ // outro
+ const v=t-OUT;setCard(W.length-1);op(stage,1);stage.style.transform='none';$('emo').style.transform='scale(1)';op($('qm'),0);op($('aw'),1);$('aw').style.transform='scale(1)';op(timer,0);op(hint,0);
+ stage.style.filter=`blur(${eo(v/.5)*18}px)`;op(outro,eo(v/.4));
+ [['o1',.3],['o2',.8],['o3',1.4]].forEach(([id,d])=>{const e=$(id);const k=eo((t-OUT-d)/.45);op(e,k);e.style.transform=`translateY(${(1-k)*70}px) scale(${.85+.15*back((t-OUT-d)/.5)})`});
+ if(v>2.2){$('o3').style.transform=`scale(${1+.04*Math.sin((v-2.2)*5)})`}
+};
+window.TOTAL=OUT+6;
+</script></body></html>
