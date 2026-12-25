@@ -11,6 +11,7 @@ bg=cv2.imread("bg.png").astype(np.float32)
 Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2"]}
 SB={(k,c):cv2.imread(f"sb{k}_{c}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(7) for c in (0,1)}
 LT=[CTA+2.05+0.17*k for k in range(6)]
+BADGE=cv2.imread("badge.png",cv2.IMREAD_UNCHANGED).astype(np.float32)
 caps=[cv2.imread(f"cap{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(len(CAP))]
 m=np.zeros((VH,VW),np.float32); r=36
 cv2.rectangle(m,(r,0),(VW-r,VH),1,-1); cv2.rectangle(m,(0,r),(VW,VH-r),1,-1)
@@ -76,6 +77,7 @@ def frame(t,src):
     v=cv2.resize(v,(VW,VH),interpolation=cv2.INTER_CUBIC)
     v=np.clip(v*1.5-cv2.GaussianBlur(v,(0,0),2)*0.5,0,255)
     fr[VY:VY+VH,VX:VX+VW]=fr[VY:VY+VH,VX:VX+VW]*(1-m)+v*m
+    if t<CTA+0.2: blit(fr,BADGE,VX+262*VW/SW,VY+(791-CY)*VH/(SH0-CY),1.0 if t<CTA-0.05 else max(0,1-(t-CTA+0.05)/0.25))
     if t>CTA-0.05:
         bl=eout((t-CTA+0.05)/0.45)
         reg=fr[VY:VY+VH,VX:VX+VW]
@@ -110,7 +112,7 @@ def get(idx):
     while cur<idx:
         b=dec.stdout.read(fsz)
         if len(b)<fsz: idx=cur; break
-        cur+=1; cache[cur]=clean(np.frombuffer(b,np.uint8).reshape(SH0,SW,3))
+        cur+=1; cache[cur]=np.frombuffer(b,np.uint8).reshape(SH0,SW,3)
         for k in [k for k in cache if k<cur-40]: del cache[k]
     return cache[idx]
 CF=0.5
