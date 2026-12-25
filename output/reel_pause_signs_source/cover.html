@@ -1,25 +1,33 @@
 <!DOCTYPE html><html><head><meta charset=utf-8><style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Oswald:wght@600;700&family=Amiri:wght@700&display=swap');
 body{margin:0;width:1080px;height:1920px;position:relative;overflow:hidden;font-family:Montserrat;
 background:radial-gradient(ellipse at 50% 55%,#FFFFFF 0%,#F7F3EC 55%,#EFE8DC 100%)}
 .ring{position:absolute;border-radius:50%;border:2px solid rgba(79,111,103,.12)}
 .top{position:absolute;top:320px;left:0;right:0;text-align:center}
 .brand{font-weight:800;letter-spacing:12px;font-size:28px;color:#4F6F67}
 .pill{display:inline-block;margin-top:26px;background:#4F6F67;color:#fff;font-weight:800;font-size:30px;letter-spacing:6px;padding:12px 32px;border-radius:40px}
-.h{font-family:Oswald;font-weight:700;text-transform:uppercase;color:#1F2B28;font-size:112px;line-height:1.0;margin-top:22px}
+.h{font-family:Oswald;font-weight:700;text-transform:uppercase;color:#1F2B28;font-size:128px;line-height:1.0;margin-top:18px;white-space:nowrap}
 .h span{color:#E8742F}
-.sub{font-weight:700;font-size:40px;color:#4F6F67;margin-top:18px}
-.signs{position:absolute;left:50%;top:815px;transform:translateX(-50%);height:800px;filter:drop-shadow(0 26px 36px rgba(31,43,40,.22))}
-.glow{position:absolute;left:50%;top:1180px;width:900px;height:900px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(232,116,47,.16),rgba(232,116,47,0) 65%)}
+.list{position:absolute;left:120px;right:120px;top:700px;display:flex;flex-direction:column;gap:20px}
+.row{display:flex;align-items:center;gap:30px;background:#fff;border-radius:34px;padding:14px 34px 14px 20px;box-shadow:0 14px 30px rgba(31,43,40,.10)}
+.ic{flex:none;width:136px;height:136px;position:relative;display:flex;align-items:center;justify-content:center}
+.ic svg{position:absolute;inset:0}
+.ar{position:relative;font-family:Amiri;font-weight:700;color:#fff;font-size:80px;line-height:1;margin-top:-10px}
+.lb{font-weight:800;font-size:40px;line-height:1.15;color:#1F2B28;text-transform:uppercase}
+.lb small{display:block;font-weight:600;font-size:26px;text-transform:none;color:#4F6F67;margin-top:4px}
 </style></head><body>
-<div class=ring style="width:1300px;height:1300px;left:-110px;top:540px"></div>
-<div class=ring style="width:1000px;height:1000px;left:40px;top:690px"></div>
-<div class=glow></div>
+<div class=ring style="width:1300px;height:1300px;left:-110px;top:560px"></div>
+<div class=ring style="width:1000px;height:1000px;left:40px;top:710px"></div>
 <div class=top>
  <div class=brand>GLOBAL TAJWEED</div>
  <div class=pill>ТАДЖВИД</div>
- <div class=h>Знаки <span>паузы</span><br>в Коране</div>
- <div class=sub>5 знаков, которые нужно знать</div>
+ <div class=h><span>Знаки</span> в Коране</div>
 </div>
-<img class=signs src="signs_c3.png">
+<div class=list>
+ <div class=row><div class=ic><svg viewBox="0 0 100 100"><polygon points="30,3 70,3 97,30 97,70 70,97 30,97 3,70 3,30" fill="#E8742F" stroke="#fff" stroke-width="4"/></svg><span class=ar style="font-size:92px">مـ</span></div><div class=lb>Стоп<small>обязательная остановка</small></div></div>
+ <div class=row><div class=ic><svg viewBox="0 0 100 100"><polygon points="50,4 97,92 3,92" fill="#4F6F67" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span class=ar style="font-size:54px;margin-top:34px">قلى</span></div><div class=lb>Лучше остановиться<small>можно читать дальше</small></div></div>
+ <div class=row><div class=ic><svg viewBox="0 0 100 100"><polygon points="50,3 97,50 50,97 3,50" fill="#E8742F" stroke="#fff" stroke-width="4" stroke-linejoin="round"/></svg><span class=ar style="font-size:84px">ج</span></div><div class=lb>На ваш выбор<small>остановиться или продолжить</small></div></div>
+ <div class=row><div class=ic><svg viewBox="0 0 100 100"><rect x="5" y="5" width="90" height="90" rx="18" fill="#4F6F67" stroke="#fff" stroke-width="4"/></svg><span class=ar style="font-size:64px">صلى</span></div><div class=lb>Лучше продолжить<small>можно остановиться</small></div></div>
+ <div class=row><div class=ic><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#E8742F" stroke="#fff" stroke-width="4"/></svg><span class=ar style="font-size:88px">لا</span></div><div class=lb>Без остановки<small>мысль не закончена</small></div></div>
+</div>
 </body></html>
