@@ -13,7 +13,7 @@ sb=sosfiltfilt(butter(4,[250,3500],'bp',fs=SR,output='sos'),a)
 hop=480; n=len(a)//hop
 rms=np.sqrt((sb[:n*hop].reshape(n,hop)**2).mean(1))+1e-9
 d=20*np.log10(rms)
-TH=float(sys.argv[1]) if len(sys.argv)>1 else -38
+TH=float(sys.argv[1]) if len(sys.argv)>1 else -44
 on=d>TH
 # remove short blips (<90ms) = clicks
 segs=[];i=0
@@ -26,19 +26,22 @@ while i<n:
 # merge gaps <140ms
 m=[]
 for s in segs:
-    if m and s[0]-m[-1][1]<14: m[-1][1]=s[1]
+    if m and s[0]-m[-1][1]<30: m[-1][1]=s[1]
     else: m.append(s)
 m=[s for s in m if s[1]-s[0]>=9]
 # require peak level inside segment > -30 (breaths are quieter)
 m=[s for s in m if d[s[0]:s[1]].max()>-30]
-END=33.75
+END=33.86
 g=np.zeros(n)
 for s,e in m:
-    g[max(0,s-5):min(n,e+8)]=1
+    g[max(0,s-8):min(n,e+28)]=1
 g[int(END*100):]=0
+END_I=int(END*100)
 gs=np.repeat(g,hop); gs=np.pad(gs,(0,len(a)-len(gs)))
-k=int(0.012*SR); ker=np.hanning(2*k); ker/=ker.sum()
+k=int(0.04*SR); ker=np.hanning(2*k); ker/=ker.sum()
 gs=np.convolve(gs,ker,'same')
+gs=0.12+0.88*gs
+e0=int((END-0.08)*SR); gs[e0:int(END*SR)]*=np.linspace(1,0,int(END*SR)-e0); gs[int(END*SR):]=0
 out=a*gs
 for s,e in m:
     if s/100<END: print(f"{s/100:.2f}-{e/100:.2f} peak{d[s:e].max():.0f}")

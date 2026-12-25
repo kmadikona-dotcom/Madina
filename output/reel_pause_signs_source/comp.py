@@ -73,7 +73,7 @@ def get(idx):
     while cur<idx:
         b=dec.stdout.read(fsz)
         if len(b)<fsz: idx=cur; break
-        cur+=1; cache[cur]=clean(np.frombuffer(b,np.uint8).reshape(SH0,SW,3))
+        cur+=1; cache[cur]=np.frombuffer(b,np.uint8).reshape(SH0,SW,3)
         for k in [k for k in cache if k<cur-40]: del cache[k]
     return cache[idx]
 CF=0.5
