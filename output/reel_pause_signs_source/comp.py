@@ -8,7 +8,9 @@ SW,SH0=512,910; CY=200
 VX,VY,VW,VH=159,502,762,1060
 CB=910
 bg=cv2.imread("bg.png").astype(np.float32)
-Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2","q3","q4","q5"]}
+Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2"]}
+SB={(k,c):cv2.imread(f"sb{k}_{c}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(7) for c in (0,1)}
+LT=[CTA+2.05+0.17*k for k in range(6)]
 caps=[cv2.imread(f"cap{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(len(CAP))]
 m=np.zeros((VH,VW),np.float32); r=36
 cv2.rectangle(m,(r,0),(VW-r,VH),1,-1); cv2.rectangle(m,(0,r),(VW,VH-r),1,-1)
@@ -19,10 +21,10 @@ Y0,Y1,X0,X1=764,818,148,376
 PMK=np.zeros((SH0,SW),np.float32)
 cv2.rectangle(PMK,(X0+27,Y0),(X1-27,Y1),1,-1); cv2.circle(PMK,(X0+27,(Y0+Y1)//2),27,1,-1); cv2.circle(PMK,(X1-27,(Y0+Y1)//2),27,1,-1)
 HARD=(cv2.dilate(PMK,np.ones((9,9)))>0.5).astype(np.uint8)*255
-SOFT=cv2.GaussianBlur(cv2.dilate(PMK,np.ones((15,15))),(0,0),5)[...,None]
+SOFT=cv2.GaussianBlur(cv2.dilate(PMK,np.ones((9,9))),(0,0),2.5)[...,None]
 RY0,RY1,RX0,RX1=Y0-60,Y1+60,X0-60,X1+60
 HH=Y1-Y0+12
-def clean(src):
+def spatial(src):
     s2=src.astype(np.float32)
     reg=src[RY0:RY1,RX0:RX1]
     sm=cv2.resize(reg,None,fx=0.5,fy=0.5,interpolation=cv2.INTER_AREA)
@@ -30,14 +32,38 @@ def clean(src):
     base=cv2.inpaint(sm,mk,6,cv2.INPAINT_NS)
     base=cv2.resize(base,(reg.shape[1],reg.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)
     base=cv2.GaussianBlur(base,(0,0),2.2)
-    # texture from reflected neighbourhood
-    up=s2[Y0-6-HH:Y0-6][::-1]; dn=s2[Y1+6:Y1+6+HH][::-1]
-    refl=dn
-    det=refl-cv2.GaussianBlur(refl,(0,0),3)
-    tex=base.copy(); tex[Y0-6-RY0:Y0-6-RY0+HH]+=det[:,RX0:RX1]*0.4
-    m=SOFT[RY0:RY1,RX0:RX1]
-    s2[RY0:RY1,RX0:RX1]=s2[RY0:RY1,RX0:RX1]*(1-m)+tex*m
-    return np.clip(s2,0,255).astype(np.uint8)
+    out=s2.copy(); out[RY0:RY1,RX0:RX1]=base; return out
+FY0,FY1=560,910
+MF=(HARD[FY0:FY1]>0).astype(np.uint8)
+MFd=cv2.dilate(MF,np.ones((11,11)))
+GX,GY=np.meshgrid(np.arange(SW,dtype=np.float32),np.arange(FY1-FY0,dtype=np.float32))
+ST={"prev":None,"pg":None,"i":-1}
+CUTS=[int(x*30) for x in (2.30,3.90,4.20,9.50,25.93,28.17,32.13)]
+def fill_flow(fl):
+    # replace flow inside dilated mask by normalized-convolution of outside flow
+    w=(1-MFd).astype(np.float32)
+    out=fl.copy()
+    for c in range(2):
+        num=cv2.GaussianBlur(fl[...,c]*w,(0,0),18); den=cv2.GaussianBlur(w,(0,0),18)+1e-6
+        out[...,c]=np.where(MFd>0,num/den,fl[...,c])
+    return out
+def clean(src):
+    g=cv2.cvtColor(src[FY0:FY1],cv2.COLOR_BGR2GRAY)
+    s2=src.astype(np.float32)
+    ST["i"]+=1; i=ST["i"]; paper=int(4.2*30)<i<int(9.5*30)
+    prev=ST["prev"]
+    cut = prev is None or i in CUTS or np.abs(g.astype(np.float32)-ST["pg"].astype(np.float32))[MFd==0].mean()>22
+    if cut:
+        filled=spatial(src)
+    else:
+        fl=cv2.calcOpticalFlowFarneback(g,ST["pg"],None,0.5,4,21,4,5,1.1,0)
+        fl=fill_flow(fl)
+        warped=cv2.remap(prev[FY0:FY1],GX+fl[...,0],GY+fl[...,1],cv2.INTER_LINEAR,borderMode=cv2.BORDER_REPLICATE)
+        sp=spatial(src); filled=sp.copy(); filled[FY0:FY1]=warped if paper else warped*0.8+sp[FY0:FY1]*0.2
+    m=SOFT
+    out=s2*(1-m)+filled*m
+    ST["prev"]=out; ST["pg"]=g
+    return np.clip(out,0,255).astype(np.uint8)
 TC=float(np.interp(CUTV,V+[VEND],OUT+[TOTAL]))
 def eout(x): x=min(max(x,0),1); return 1-(1-x)**3
 def src_time(t): return float(np.interp(t,OUT+[TOTAL],V+[VEND]))
@@ -55,16 +81,20 @@ def frame(t,src):
         reg=fr[VY:VY+VH,VX:VX+VW]
         bb=cv2.GaussianBlur(cv2.resize(reg,(VW//4,VH//4)),(0,0),6); bb=cv2.resize(bb,(VW,VH))*0.62+np.array([31,43,40],np.float32)*0.38
         fr[VY:VY+VH,VX:VX+VW]=reg*(1-bl*m)+bb*(bl*m)
-        for key,ts,y in [("q1",CTA+0.45,800),("q2",CTA+0.9,965),("q3",CTA+1.6,1120),("q4",CTA+1.95,1245),("q5",CTA+2.45,1385)]:
+        for key,ts,y in [("q1",CTA+0.45,880),("q2",CTA+0.9,1045)]:
             if t>=ts:
                 e=eout((t-ts)/0.3)
-                if key in("q2","q4"):
+                if key=="q2":
                     sc=0.6+0.4*e+0.12*np.sin(min(1,(t-ts)/0.35)*np.pi)
-                    sp=Q[key]; sp=cv2.resize(sp,None,fx=sc,fy=sc)
-                    if key=="q4" and t>ts+0.6: 
-                        p=1+0.03*np.sin((t-ts-0.6)*5); sp=cv2.resize(Q[key],None,fx=p,fy=p)
-                    blit(fr,sp,540,y,min(1,(t-ts)/0.12))
+                    blit(fr,cv2.resize(Q[key],None,fx=sc,fy=sc),540,y,min(1,(t-ts)/0.12))
                 else: blit(fr,Q[key],540,y+30*(1-e),e)
+        ts=CTA+1.6
+        if t>=ts:
+            e=eout((t-ts)/0.35); n=sum(1 for x in LT if t>=x)
+            cur=1 if (n<6 or int((t-LT[-1])*2.5)%2==0) else 0
+            sp=SB[(n,cur)]; sc=0.7+0.3*e+0.06*np.sin(min(1,(t-ts)/0.4)*np.pi)
+            if n==6 and t>LT[-1]+0.2: sc*=1+0.025*np.sin((t-LT[-1])*5)
+            blit(fr,cv2.resize(sp,None,fx=sc,fy=sc),540,1235,min(1,(t-ts)/0.15))
     for k in range(len(CAP)):
         if t>=CTA: break
         a,b=OUT[k],OUT[k+1]
