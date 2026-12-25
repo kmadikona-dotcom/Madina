@@ -18,19 +18,26 @@ PM=np.zeros((SH0,SW),np.uint8); cv2.rectangle(PM,(148,764),(374,817),255,-1)
 Y0,Y1,X0,X1=764,818,148,376
 PMK=np.zeros((SH0,SW),np.float32)
 cv2.rectangle(PMK,(X0+27,Y0),(X1-27,Y1),1,-1); cv2.circle(PMK,(X0+27,(Y0+Y1)//2),27,1,-1); cv2.circle(PMK,(X1-27,(Y0+Y1)//2),27,1,-1)
-PMK=cv2.GaussianBlur(cv2.dilate(PMK,np.ones((9,9))),(0,0),2.5)[...,None]
+HARD=(cv2.dilate(PMK,np.ones((9,9)))>0.5).astype(np.uint8)*255
+SOFT=cv2.GaussianBlur(cv2.dilate(PMK,np.ones((15,15))),(0,0),5)[...,None]
+RY0,RY1,RX0,RX1=Y0-60,Y1+60,X0-60,X1+60
 HH=Y1-Y0+12
 def clean(src):
     s2=src.astype(np.float32)
-    up=s2[Y0-6-HH:Y0-6][::-1]     # reflect region above
-    dn=s2[Y1+6:Y1+6+HH][::-1] if Y1+6+HH<=SH0 else up
-    w=np.linspace(0,1,HH)[:,None,None]
-    fill=up*(1-w)+dn*w             # top uses reflection of above, bottom of below
-    reg=s2[Y0-6:Y0-6+HH]
-    fill=cv2.GaussianBlur(fill,(0,0),0.8)
-    m=PMK[Y0-6:Y0-6+HH]
-    s2[Y0-6:Y0-6+HH]=reg*(1-m)+fill*m
-    return s2.astype(np.uint8)
+    reg=src[RY0:RY1,RX0:RX1]
+    sm=cv2.resize(reg,None,fx=0.5,fy=0.5,interpolation=cv2.INTER_AREA)
+    mk=cv2.resize(HARD[RY0:RY1,RX0:RX1],None,fx=0.5,fy=0.5,interpolation=cv2.INTER_NEAREST)
+    base=cv2.inpaint(sm,mk,6,cv2.INPAINT_NS)
+    base=cv2.resize(base,(reg.shape[1],reg.shape[0]),interpolation=cv2.INTER_CUBIC).astype(np.float32)
+    base=cv2.GaussianBlur(base,(0,0),2.2)
+    # texture from reflected neighbourhood
+    up=s2[Y0-6-HH:Y0-6][::-1]; dn=s2[Y1+6:Y1+6+HH][::-1]
+    refl=dn
+    det=refl-cv2.GaussianBlur(refl,(0,0),3)
+    tex=base.copy(); tex[Y0-6-RY0:Y0-6-RY0+HH]+=det[:,RX0:RX1]*0.4
+    m=SOFT[RY0:RY1,RX0:RX1]
+    s2[RY0:RY1,RX0:RX1]=s2[RY0:RY1,RX0:RX1]*(1-m)+tex*m
+    return np.clip(s2,0,255).astype(np.uint8)
 TC=float(np.interp(CUTV,V+[VEND],OUT+[TOTAL]))
 def eout(x): x=min(max(x,0),1); return 1-(1-x)**3
 def src_time(t): return float(np.interp(t,OUT+[TOTAL],V+[VEND]))
@@ -73,7 +80,7 @@ def get(idx):
     while cur<idx:
         b=dec.stdout.read(fsz)
         if len(b)<fsz: idx=cur; break
-        cur+=1; cache[cur]=np.frombuffer(b,np.uint8).reshape(SH0,SW,3)
+        cur+=1; cache[cur]=clean(np.frombuffer(b,np.uint8).reshape(SH0,SW,3))
         for k in [k for k in cache if k<cur-40]: del cache[k]
     return cache[idx]
 CF=0.5
