@@ -11,6 +11,8 @@ bg=cv2.imread("bg.png").astype(np.float32)
 Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2"]}
 SB={(k,c):cv2.imread(f"sb{k}_{c}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(7) for c in (0,1)}
 LT=[CTA+2.05+0.17*k for k in range(6)]
+NB={n:cv2.imread(f"nb{n}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for n in range(1,6)}
+SPAN={1:(6,8),2:(8,11),3:(11,13),4:(13,16),5:(16,19)}
 BADGE=cv2.imread("badge.png",cv2.IMREAD_UNCHANGED).astype(np.float32)
 caps=[cv2.imread(f"cap{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(len(CAP))]
 m=np.zeros((VH,VW),np.float32); r=36
@@ -66,6 +68,8 @@ def clean(src):
     ST["prev"]=out; ST["pg"]=g
     return np.clip(out,0,255).astype(np.uint8)
 TC=float(np.interp(CUTV,V+[VEND],OUT+[TOTAL]))
+def eback(x):
+    x=min(max(x,0),1); c=1.9; return 1+(c+1)*(x-1)**3+c*(x-1)**2
 def eout(x): x=min(max(x,0),1); return 1-(1-x)**3
 def src_time(t): return float(np.interp(t,OUT+[TOTAL],V+[VEND]))
 def blit(fr,sp,cx,cy,a):
@@ -102,7 +106,20 @@ def frame(t,src):
         a,b=OUT[k],OUT[k+1]
         if a-0.02<=t<b:
             e=eout((t-a)/0.18); fo=min(1,(b-t)/0.08) if k<len(CAP)-1 else min(1,(CTA-t)/0.2)
-            blit(fr,caps[k],540,338+24*(1-e),e*fo)
+            sc=0.86+0.14*eback((t-a)/0.32)
+            sp=caps[k] if abs(sc-1)<0.004 else cv2.resize(caps[k],None,fx=sc,fy=sc)
+            blit(fr,sp,540,338+18*(1-e),e*fo)
+            for n,(i0,i1) in SPAN.items():
+                if i0<=k<i1:
+                    ta=OUT[i0]+0.12; ch,cw=caps[k].shape[:2]
+                    bx=540+(cw-60)/2-6; by=338-(ch-70)/2+4
+                    if t>=ta:
+                        x=(t-ta)/0.35; bs=max(0.05,eback(x)); bb=cv2.resize(NB[n],None,fx=bs,fy=bs)
+                        bfo=1 if k<i1-1 else min(1,(OUT[i1]-t)/0.12)
+                        if x<1.2:
+                            rr=int(40+70*min(1,x/1.2)); al=0.6*(1-min(1,x/1.2))
+                            ov=fr.copy(); cv2.circle(ov,(int(bx),int(by)),rr,(47,116,232),6,cv2.LINE_AA); fr[:]=fr*(1-al)+ov*al
+                        blit(fr,bb,bx,by,min(1,x*4)*bfo)
     return np.clip(fr,0,255).astype(np.uint8)
 dec=subprocess.Popen(["ffmpeg","-v","error","-i",SRC,"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
 fsz=SW*SH0*3; cur=-1; cache={}
@@ -130,7 +147,7 @@ if TEST:
     sys.exit()
 N=int(math.ceil(TOTAL*FPS))
 enc=subprocess.Popen(["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","bgr24","-s",f"{W}x{H}","-r",str(FPS),"-i","-",
- "-i",AUD,"-i","sfx2.wav","-filter_complex",f"[1:a]atrim=start={SH},asetpts=PTS-STARTPTS,aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.9,apad,atrim=end={TOTAL}[v];[2:a]aresample=48000,volume=1.9[s];[v][s]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOTAL-0.5}:d=0.5[a]",
+ "-i",AUD,"-i","sfx3.wav","-filter_complex",f"[1:a]atrim=start={SH},asetpts=PTS-STARTPTS,aresample=48000,pan=stereo|c0=c0|c1=c0,volume=1.9,apad,atrim=end={TOTAL}[v];[2:a]aresample=48000,volume=1.9[s];[v][s]amix=inputs=2:normalize=0:duration=first,afade=t=out:st={TOTAL-0.5}:d=0.5[a]",
  "-map","0:v","-map","[a]","-c:v","libx264","-preset","medium","-crf","18","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-ar","48000","-movflags","+faststart","-t",str(TOTAL),OUTF],stdin=subprocess.PIPE)
 for i in range(N):
     t=i/FPS; enc.stdin.write(frame(t,srcframe(t)).tobytes())
