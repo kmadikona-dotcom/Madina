@@ -5,7 +5,7 @@ AUD="clean.wav"
 OUTF=sys.argv[1]; TEST=[float(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else None
 W,H,FPS=1080,1920,30
 SW,SH0=512,910; CY=200
-VX,VY,VW,VH=159,502,762,1060
+VX,VY,VW,VH=145,470,790,1095
 CB=910
 bg=cv2.imread("bg.png").astype(np.float32)
 Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2"]}
@@ -102,7 +102,7 @@ def frame(t,src):
         a,b=OUT[k],OUT[k+1]
         if a-0.02<=t<b:
             e=eout((t-a)/0.18); fo=min(1,(b-t)/0.08) if k<len(CAP)-1 else min(1,(CTA-t)/0.2)
-            blit(fr,caps[k],540,372+24*(1-e),e*fo)
+            blit(fr,caps[k],540,338+24*(1-e),e*fo)
     return np.clip(fr,0,255).astype(np.uint8)
 dec=subprocess.Popen(["ffmpeg","-v","error","-i",SRC,"-f","rawvideo","-pix_fmt","bgr24","-"],stdout=subprocess.PIPE)
 fsz=SW*SH0*3; cur=-1; cache={}
