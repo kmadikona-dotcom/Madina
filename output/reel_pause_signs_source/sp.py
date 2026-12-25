@@ -8,7 +8,7 @@ body{{margin:0;width:1080px;height:1920px;background:#4F6F67;position:relative;o
 .top{{position:absolute;top:192px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:24px}}
 .top i{{width:150px;height:2px;background:#8CA19C}}
 .badge{{background:#3C5A53;color:#fff;font-weight:700;font-size:28px;padding:10px 24px;border-radius:12px}}
-.frame{{position:absolute;left:153px;top:496px;width:774px;height:1072px;border-radius:42px;background:#F7F3EC;box-shadow:0 30px 60px rgba(0,0,0,.28)}}
+.frame{{position:absolute;left:144px;top:494px;width:792px;height:853px;border-radius:42px;background:#F7F3EC;box-shadow:0 30px 60px rgba(0,0,0,.28)}}
 .brand{{position:absolute;bottom:250px;left:0;right:0;text-align:center;color:#C9D3D0;font-weight:800;letter-spacing:10px;font-size:24px}}
 </style></head><body><div class=moon></div><div class=top><i></i><span class=badge>@global_tajweed ✓</span><i></i></div><div class=frame></div><div class=brand>GLOBAL TAJWEED</div></body></html>"""
 pathlib.Path("bg.html").write_text(bg)
