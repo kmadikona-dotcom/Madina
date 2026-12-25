@@ -5,8 +5,8 @@ AUD="clean.wav"
 OUTF=sys.argv[1]; TEST=[float(x) for x in sys.argv[2].split(",")] if len(sys.argv)>2 else None
 W,H,FPS=1080,1920,30
 SW,SH0=512,910; CY=200
-VX,VY,VW,VH=150,500,780,841
-CB=752
+VX,VY,VW,VH=159,502,762,1060
+CB=910
 bg=cv2.imread("bg.png").astype(np.float32)
 Q={k:cv2.imread(f"{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in ["q1","q2","q3","q4","q5"]}
 caps=[cv2.imread(f"cap{k}.png",cv2.IMREAD_UNCHANGED).astype(np.float32) for k in range(len(CAP))]
@@ -15,16 +15,21 @@ cv2.rectangle(m,(r,0),(VW-r,VH),1,-1); cv2.rectangle(m,(0,r),(VW,VH-r),1,-1)
 for cx,cy in [(r,r),(VW-r,r),(r,VH-r),(VW-r,VH-r)]: cv2.circle(m,(cx,cy),r,1,-1)
 m=cv2.GaussianBlur(m,(3,3),0)[...,None]
 PM=np.zeros((SH0,SW),np.uint8); cv2.rectangle(PM,(148,764),(374,817),255,-1)
-Y0,Y1,X0,X1=762,820,144,378
-_w=np.linspace(0,1,Y1-Y0)[:,None,None].astype(np.float32)
-_fm=np.zeros((Y1-Y0+16,X1-X0+16),np.float32); _fm[8:-8,8:-8]=1; _fm=cv2.GaussianBlur(_fm,(0,0),3)[...,None]
+Y0,Y1,X0,X1=764,818,148,376
+PMK=np.zeros((SH0,SW),np.float32)
+cv2.rectangle(PMK,(X0+27,Y0),(X1-27,Y1),1,-1); cv2.circle(PMK,(X0+27,(Y0+Y1)//2),27,1,-1); cv2.circle(PMK,(X1-27,(Y0+Y1)//2),27,1,-1)
+PMK=cv2.GaussianBlur(cv2.dilate(PMK,np.ones((9,9))),(0,0),2.5)[...,None]
+HH=Y1-Y0+12
 def clean(src):
-    s2=src.copy().astype(np.float32)
-    top=s2[Y0-3:Y0].mean(0,keepdims=True); bot=s2[Y1:Y1+3].mean(0,keepdims=True)
-    fill=top*(1-_w)+bot*_w
-    fill=cv2.GaussianBlur(fill,(0,0),2.5)
-    big=s2[Y0-8:Y1+8,X0-8:X1+8].copy(); big[8:-8,8:-8]=fill[:,X0:X1]
-    s2[Y0-8:Y1+8,X0-8:X1+8]=s2[Y0-8:Y1+8,X0-8:X1+8]*(1-_fm)+big*_fm
+    s2=src.astype(np.float32)
+    up=s2[Y0-6-HH:Y0-6][::-1]     # reflect region above
+    dn=s2[Y1+6:Y1+6+HH][::-1] if Y1+6+HH<=SH0 else up
+    w=np.linspace(0,1,HH)[:,None,None]
+    fill=up*(1-w)+dn*w             # top uses reflection of above, bottom of below
+    reg=s2[Y0-6:Y0-6+HH]
+    fill=cv2.GaussianBlur(fill,(0,0),0.8)
+    m=PMK[Y0-6:Y0-6+HH]
+    s2[Y0-6:Y0-6+HH]=reg*(1-m)+fill*m
     return s2.astype(np.uint8)
 TC=float(np.interp(CUTV,V+[VEND],OUT+[TOTAL]))
 def eout(x): x=min(max(x,0),1); return 1-(1-x)**3
@@ -43,7 +48,7 @@ def frame(t,src):
         reg=fr[VY:VY+VH,VX:VX+VW]
         bb=cv2.GaussianBlur(cv2.resize(reg,(VW//4,VH//4)),(0,0),6); bb=cv2.resize(bb,(VW,VH))*0.62+np.array([31,43,40],np.float32)*0.38
         fr[VY:VY+VH,VX:VX+VW]=reg*(1-bl*m)+bb*(bl*m)
-        for key,ts,y in [("q1",CTA+0.45,630),("q2",CTA+0.9,795),("q3",CTA+1.6,950),("q4",CTA+1.95,1075),("q5",CTA+2.45,1215)]:
+        for key,ts,y in [("q1",CTA+0.45,800),("q2",CTA+0.9,965),("q3",CTA+1.6,1120),("q4",CTA+1.95,1245),("q5",CTA+2.45,1385)]:
             if t>=ts:
                 e=eout((t-ts)/0.3)
                 if key in("q2","q4"):
@@ -68,7 +73,7 @@ def get(idx):
     while cur<idx:
         b=dec.stdout.read(fsz)
         if len(b)<fsz: idx=cur; break
-        cur+=1; cache[cur]=np.frombuffer(b,np.uint8).reshape(SH0,SW,3)
+        cur+=1; cache[cur]=clean(np.frombuffer(b,np.uint8).reshape(SH0,SW,3))
         for k in [k for k in cache if k<cur-40]: del cache[k]
     return cache[idx]
 CF=0.5
