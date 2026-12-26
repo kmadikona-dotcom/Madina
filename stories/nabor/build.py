@@ -1,16 +1,16 @@
 F='../../carousel/kniga/foto/'
 S=[
-dict(img='krasnaya-kniga.jpg',pos='50% 40%',html='''<div class="pill">Набор по арабскому языку</div>
+dict(img='v-rukah.jpg',pos='50% 30%',html='''<div class="pill">Набор по арабскому языку</div>
 <div class="h">ПОЛНОЦЕННАЯ ПРОГРАММА ОБУЧЕНИЯ</div>
 <div class="h g">С НУЛЯ ДО УРОВНЯ БАКАЛАВРА 📚✨</div>'''),
-dict(cut=True,html='''<div class="h">ЧТО ВХОДИТ <span class="g">В НАБОР</span></div>
+dict(img='veer.jpg',pos='50% 20%',html='''<div class="h">ЧТО ВХОДИТ <span class="g">В НАБОР</span></div>
 <div class="list">
 <div class="it"><em>📚</em><div><b>10</b> обучающих книг</div></div>
 <div class="it"><em>🎬</em><div><b>200</b> видеоуроков</div></div>
 <div class="it"><em>⏱️</em><div>Каждый урок — всего <b>10–15 минут</b></div></div>
 <div class="it"><em>🔓</em><div>Доступ ко всем материалам <b>без ограничений</b></div></div>
 </div>'''),
-dict(img='koran.jpg',pos='50% 30%',html='''<div class="h">ЧТО ВЫ ПОЛУЧИТЕ <span class="g">ПОСЛЕ ОБУЧЕНИЯ</span></div>
+dict(img='avtor-chitaet.jpg',pos='50% 0%',html='''<div class="h">ЧТО ВЫ ПОЛУЧИТЕ <span class="g">ПОСЛЕ ОБУЧЕНИЯ</span></div>
 <div class="list chk">
 <div class="it"><em>✔</em><div>Научитесь читать Коран <b>с пониманием на 75–80%</b></div></div>
 <div class="it"><em>✔</em><div>Сможете читать арабские тексты <b>без перевода</b></div></div>
@@ -18,12 +18,12 @@ dict(img='koran.jpg',pos='50% 30%',html='''<div class="h">ЧТО ВЫ ПОЛУЧ
 <div class="it"><em>✔</em><div>Освоите <b>свободное общение</b> на арабском языке</div></div>
 <div class="it"><em>✔</em><div>Пройдёте путь от начального уровня <b>до уровня бакалавра</b></div></div>
 </div>'''),
-dict(img='biblioteka-medina.jpg',pos='50% 0%',html='''<div class="h">КОМУ <span class="g">ПОДОЙДЁТ?</span></div>
+dict(img='avtor-stoit.jpg',pos='50% 20%',html='''<div class="h">КОМУ <span class="g">ПОДОЙДЁТ?</span></div>
 <div class="list">
 <div class="it"><em>🌱</em><div>Тем, кто начинает <b>с нуля</b></div></div>
 <div class="it"><em>📖</em><div>Тем, кто давно хотел <b>глубже понять арабский язык и Коран</b></div></div>
 </div>'''),
-dict(cut=True,final=True,html='''<div class="h c">НАЧНИТЕ ВАШ ПУТЬ К ПОНИМАНИЮ <span class="g">КОРАНА</span></div>
+dict(img='telefon1.jpg',pos='50% 0%',final=True,html='''<div class="h c">НАЧНИТЕ ВАШ ПУТЬ К ПОНИМАНИЮ <span class="g">КОРАНА</span></div>
 <div class="tag"><b>−30%</b><i></i>до конца декабря</div>
 <div class="cta">Чтобы приобрести,<br>напишите <b>«АРАБСКИЙ»</b> в директ 📩</div>'''),
 ]
