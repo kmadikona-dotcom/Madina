@@ -72,7 +72,7 @@ S.append(page("""
 """, moon(90,230,0.9)+lantern(880,40,1.0)+sprig(60,1560,1.1,-10)+flower(830,1580,1.2)+flower(950,1700,0.7,"#F9E2D9")+fly(780,1380,1.0,15)+spark(900,520)+spark(200,1450,0.8)))
 S.append(page("""
  <img src=girl.png style="width:560px;margin-bottom:-10px">
- <div class=kick>Женское пространство</div>
+ <div class=H style="font-size:64px">В нашем <em>женском пространстве</em></div>
  <div class=card>
   <div><i>✦</i>Читаем Коран вместе</div>
   <div><i>✦</i>Сдаём суры и дуа преподавателю</div>
