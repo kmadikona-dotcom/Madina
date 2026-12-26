@@ -1,0 +1,13 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;visibility:hidden;filter:brightness(.72) saturate(.85) sepia(.12)}
+#cap{position:absolute;left:60px;right:60px;top:880px;text-align:center;font:700 64px/1.1 Oswald;color:#fff;text-transform:uppercase;
+ text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}</style></head><body>
+<div id="ims"></div><div id="cap">ГОВОРИТЬ ВСЕМ, ЧТО<br>УЧИШЬ АРАБСКИЙ:</div>
+<script>
+const F='../../carousel/kniga/foto/',L=[['v-rukah','50% 40%'],['prilozhenie','50% 50%'],['telefon2','50% 30%'],['veer','50% 40%'],['koran','50% 50%'],['telefon1','50% 50%'],['gorizont','50% 50%'],['avtor-knigi','50% 60%'],['biblioteka','50% 50%'],['kaaba','50% 50%']];
+const box=document.getElementById('ims');L.forEach(([n,p])=>{const d=document.createElement('div');d.className='ph';d.style.backgroundImage=`url(${F}${n}.jpg)`;d.style.backgroundPosition=p;box.appendChild(d)});
+const S=1.0;window.DUR=L.length*S;
+window.render=t=>{const k=Math.min(L.length-1,Math.floor(t/S));[...box.children].forEach((d,i)=>{d.style.visibility=i==k?'visible':'hidden';if(i==k)d.style.transform=`scale(${1.04+(t-k*S)*.04})`})};
+</script></body></html>
