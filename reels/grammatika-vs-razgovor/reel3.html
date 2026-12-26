@@ -4,12 +4,12 @@
 .ph{position:absolute;inset:0;background-size:cover;background-position:center;visibility:hidden}
 .a{filter:brightness(.78) saturate(.9)}
 .cap{position:absolute;left:60px;right:60px;top:880px;text-align:center;font:700 66px/1.1 Oswald;color:#fff;text-transform:uppercase;visibility:hidden;
- text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}.mm{background:#000}.mm .bl{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.55)}.mm img{position:absolute;left:0;width:1080px;top:830px;transform:translateY(-50%);max-height:1100px;object-fit:cover}</style></head><body>
+ text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}.mm{background:#000}.mm .bl{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.55)}.mm img{position:absolute;left:0;width:1080px;top:830px;transform:translateY(-50%);max-height:1100px;object-fit:cover}#ld{position:absolute;left:190px;right:190px;top:1540px;visibility:hidden}#lt{font:700 34px Oswald;color:#fff;letter-spacing:.06em;margin-bottom:12px;text-shadow:0 0 10px #000}#lb{height:30px;border:4px solid #fff;border-radius:18px;padding:4px;box-shadow:0 0 12px rgba(0,0,0,.6);background:rgba(0,0,0,.35)}#lf{display:block;height:100%;width:0;border-radius:10px;background:linear-gradient(90deg,#A5E0D5,#E9B949)}</style></head><body>
 <div id="ims"></div>
 <div class="cap" id="c1">ГОВОРИТЬ ВСЕМ, ЧТО<br>УЧИШЬ АРАБСКИЙ:</div>
-<div class="cap" id="c2" style="top:1420px">УЧИТЬ АРАБСКИЙ:</div>
+<div class="cap" id="c2" style="top:1420px">УЧИТЬ АРАБСКИЙ:</div><div id="ld"><div id="lt">ЗАГРУЗКА… <span id="lp">0%</span></div><div id="lb"><i id="lf"></i></div></div>
 <script>
-const A=['31679264','36441741','16088727','40244578','31679273','33847037','31373535','8200898','14883468','39831189'];
+const A=['31679264','18850443','36441741','18246332','33847037','6873647','31373535','39831189','20358853','14883468'];
 const B=[['memy/m1.jpg'],['memy/m2.jpg'],['memy/m3.jpg'],['memy/m4.jpg'],['memy/m5.jpg']];
 const T1=11.5,SA=T1/A.length,SB=1.45,END=T1+B.length*SB+0.6;window.DUR=END;
 const box=document.getElementById('ims');
@@ -18,8 +18,8 @@ B.forEach(([n])=>{const d=document.createElement('div');d.className='ph mm';d.in
 const els=[...box.children];
 window.render=t=>{els.forEach(d=>d.style.visibility='hidden');
  const c1=document.getElementById('c1'),c2=document.getElementById('c2');
- if(t<T1){const k=Math.min(A.length-1,Math.floor(t/SA));const d=els[k];d.style.visibility='visible';d.style.transform=`scale(${1.03+(t-k*SA)*.04})`;c1.style.visibility='visible';c2.style.visibility='hidden';}
- else{const u=t-T1,k=Math.floor(u/SB);c1.style.visibility='hidden';c2.style.visibility='visible';
+ if(t<T1){const k=Math.min(A.length-1,Math.floor(t/SA));const d=els[k];d.style.visibility='visible';d.style.transform=`scale(${1.03+(t-k*SA)*.04})`;c1.style.visibility='visible';c2.style.visibility='hidden';document.getElementById('ld').style.visibility='hidden';}
+ else{const u=t-T1,k=Math.floor(u/SB);c1.style.visibility='hidden';c2.style.visibility='visible';document.getElementById('ld').style.visibility='visible';{const v=Math.min(99,Math.round(8+Math.pow(Math.min(1,u/(B.length*SB)),3)*91));const pct=u<1.5?Math.round(u*6):u<5?9:v;document.getElementById('lf').style.width=pct+'%';document.getElementById('lp').textContent=pct+'%';}
   if(k<B.length){const d=els[A.length+k];d.style.visibility='visible';const lt=u-k*SB;d.style.transform=`scale(${1.08+lt*.08}) translate(${Math.sin(lt*30)*4}px,${Math.cos(lt*27)*4}px)`;}}
 };
 </script></body></html>
