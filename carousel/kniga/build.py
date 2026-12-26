@@ -19,8 +19,8 @@ dict(img='veer.jpg',pos='50% 55%',at='top',html='''<div class="num">6</div><div 
 dict(img='gorizont.jpg',pos='40% 50%',at='bottom',html='''<div class="num">7</div><div class="h">ОСНОВАН НА МЕТОДИКЕ <span class="g">ШЕЙХА АБДУРРАХИМА ФА</span></div>
 <p class="sm">Благодаря этой методике изучать арабский язык становится намного легче. Вы сможете <b>заложить прочный фундамент</b>, освоить базовый уровень языка, <b>понимать арабскую речь и начать говорить.</b></p>'''),
 dict(img=None,cut=True,final=True,src='komplekt-bez-fona.png',at='bottom',html='''<div class="fin">
-<div class="h big">ПУТЬ К ПОНИМАНИЮ <span class="g">КОРАНА</span><br>НАЧИНАЕТСЯ ЗДЕСЬ</div>
-<div class="line"><span></span>Скидка <b>−30%</b> до конца декабря<span></span></div>
+<div class="h big">НАЧНИТЕ ВАШ ПУТЬ<br>К ПОНИМАНИЮ <span class="g">КОРАНА</span><br>С ЭТОГО КОМПЛЕКТА</div>
+<div class="tag"><b>−30%</b><i></i>до конца декабря</div>
 <div class="cta2">Для заказа напишите <b>«АРАБСКИЙ»</b> 👇🏻</div>
 </div>'''),
 ]
@@ -54,8 +54,10 @@ p.sm{font-size:34px;line-height:1.4}
 .badge b{font:700 78px/0.9 Oswald}.badge span{font:800 26px/1.15 Montserrat;text-transform:uppercase;margin-top:8px}
 .line{display:flex;align-items:center;gap:22px;font:700 40px Montserrat;color:#F1F7F5;width:100%;justify-content:center}
 .line b{color:#E9B949;font:700 52px Oswald;margin:0 4px}.line span{flex:1;height:2px;background:rgba(165,224,213,.5)}
+.tag{display:flex;align-items:center;gap:22px;background:rgba(233,185,73,.14);border:3px solid #E9B949;border-radius:22px;padding:10px 34px 10px 24px;font:700 36px Montserrat;color:#fff;text-transform:uppercase;letter-spacing:.03em}
+.tag b{font:700 64px/1 Oswald;color:#E9B949;letter-spacing:0}.tag i{width:3px;height:54px;background:#E9B949;opacity:.7}
 .kicker{font:800 italic 40px Montserrat;color:#A5E0D5}
-.big{font-size:72px;line-height:1}
+.big{font-size:66px;line-height:1}
 .cta2{background:#fff;color:#0B302C;border-radius:60px;padding:26px 50px;font:800 38px Montserrat;box-shadow:0 18px 40px rgba(0,0,0,.35)}
 .cta2 b{color:#175852}
 .cta{align-self:stretch;background:#fff;color:#0B302C;border-radius:30px;padding:22px 40px;font:800 32px/1.35 Montserrat;box-shadow:0 18px 40px rgba(0,0,0,.35)}
