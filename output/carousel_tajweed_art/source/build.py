@@ -66,10 +66,9 @@ def page(i,theme,body,moon=False,extra=""):
 <div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
 S=[]
 S.append(page(1,"green","""
- <div class=H>Чтение Корана —<br>это не просто<br><span class=o>чтение текста</span></div>
- <div>
-  <div class=AR style="font-size:108px;line-height:1.4">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
-  <div class=Q style="margin-top:6px">«И читай Коран размеренным чтением»</div>
+  <div>
+  <div class=AR style="font-size:128px;line-height:1.35;margin-top:30px">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
+  <div class=Q style="margin-top:14px;font-size:46px">«И читай Коран размеренным чтением»</div>
   <div class=S>Аль-Муззаммиль, 73:4</div>
  </div>
  <div class=sheet data-tab="Коротко"><p>Коран был ниспослан не для того, чтобы мы торопливо прочитывали его, а для того, чтобы читали вдумчиво, ясно и размеренно, соблюдая все правила чтения.</p><div class=k><p>Важно не только то, сколько мы читаем, но и то, как мы читаем.</p></div></div>
