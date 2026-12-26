@@ -131,12 +131,23 @@ S.append(page(7,"green","""
  <div class="sheet one" data-tab="Навык на всю жизнь" style="margin-top:56px"><p style="font-size:30px">Освойте навык, который останется с вами на всю жизнь и будет сопровождать вас в каждом намазе, каждом чтении Корана и каждом Рамадане, по воле Аллаха.</p></div>
 """,moon=True,extra=C))
 S.append(page(8,"cream","""
- <div class=H style="font-size:68px;text-align:center">Хотите узнать<br>свои ошибки<br><span class=o>в чтении Корана?</span></div>
- <div class="sheet one" data-tab="Пробный урок" style="margin-top:56px"><p style="font-size:32px;text-align:center">Наша устаза послушает ваше чтение, найдёт ошибки и поможет их исправить.</p></div>
+ <div class=H style="font-size:64px;text-align:center">Хотите узнать свои ошибки<br>в чтении Корана<br><span class=o>и как их исправить?</span></div>
+ <div style="text-align:center">
+  <div class=lbl>Пробный урок</div>
+  <div class=tri>
+   <div><i>1</i><p>Устаза послушает ваше чтение</p></div>
+   <div><i>2</i><p>Найдёт ошибки</p></div>
+   <div><i>3</i><p>Подскажет, как их исправить</p></div>
+  </div>
+ </div>
  <div style="text-align:center">
   <p style="font-weight:700;font-size:32px">Напишите в комментариях</p>
   <div class=cta2 style="font-size:72px;padding:14px 56px;margin-top:18px">«ПРОБНЫЙ»</div>
  </div>
-""",extra=C))
+""",extra=C+""".lbl{display:inline-block;font-weight:800;font-size:22px;letter-spacing:6px;text-transform:uppercase;color:#E8742F;border:2.5px solid #E8742F;border-radius:40px;padding:8px 26px;margin-bottom:26px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tri>div{background:#fff;border-radius:28px;padding:34px 18px 28px;box-shadow:0 14px 30px rgba(31,43,40,.08);display:flex;flex-direction:column;align-items:center}
+.tri i{font-style:normal;width:64px;height:64px;border-radius:50%;background:#E8742F;color:#fff;font-family:Oswald;font-weight:700;font-size:36px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.tri p{font-weight:700;font-size:27px;line-height:1.3;color:#1F2B28}"""))
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h)
 print(len(S))
