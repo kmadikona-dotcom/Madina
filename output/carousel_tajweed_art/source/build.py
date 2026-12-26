@@ -67,12 +67,12 @@ def page(i,theme,body,moon=False,extra=""):
 S=[]
 S.append(page(1,"green","""
   <div>
-  <div class=AR style="font-size:128px;line-height:1.35;margin-top:30px">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
+  <div class=AR style="font-size:132px;line-height:1.35">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
   <div class=Q style="margin-top:14px;font-size:46px">«И читай Коран размеренным чтением»</div>
   <div class=S>Аль-Муззаммиль, 73:4</div>
  </div>
  <div class=sheet data-tab="Коротко"><p>Коран был ниспослан не для того, чтобы мы торопливо прочитывали его, а для того, чтобы читали вдумчиво, ясно и размеренно, соблюдая все правила чтения.</p><div class=k><p>Важно не только то, сколько мы читаем, но и то, как мы читаем.</p></div></div>
-""",moon=True))
+""",moon=True,extra=".wrap{justify-content:center;gap:70px}"))
 S.append(page(2,"cream","""
  <div><div class=H>Каждая буква<br>имеет <span class=o>своё право</span></div>
  <div class=sub>Наука таджвида учит нас правильно произносить каждую букву, соблюдая все её особенности.</div></div>
