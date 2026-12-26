@@ -69,7 +69,6 @@ S.append(page("""
  <div class=kick>Важно знать</div>
  <div class=H>Подготовка к Рамадану начинается <em>до Рамадана</em></div>
  <div class=T>А до благословенного месяца осталось <b>совсем немного времени</b>.</div>
- <div class=T>Давайте начнём готовиться вместе — <b>уже сегодня</b>.</div>
 """, moon(90,230,0.9)+lantern(880,40,1.0)+sprig(60,1560,1.1,-10)+flower(830,1580,1.2)+flower(950,1700,0.7,"#F9E2D9")+fly(780,1380,1.0,15)+spark(900,520)+spark(200,1450,0.8)))
 S.append(page("""
  <img src=girl.png style="width:560px;margin-bottom:-10px">
@@ -85,7 +84,6 @@ S.append(page("""
 S.append(page("""
  <div class=kick>Вы не одна</div>
  <div class=H style="font-size:86px">Растите в окружении <em>сестёр-единомышленниц</em></div>
- <div class=T>Знакомьтесь с теми, кто тоже хочет учиться, и становитесь ближе к Корану вместе.</div>
  <div class=pill>Всё это — в нашем бесплатном женском чате</div>
  <div class=T style="font-weight:700;font-size:38px">Хотите присоединиться?<br>Напишите нам слово</div>
  <div class=cta>«ЧАТ»</div>
