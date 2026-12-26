@@ -21,6 +21,8 @@ CSS+="""
 .terms{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}
 .terms>div{border-top:2px solid #E8742F;padding:18px 0 26px}
 .terms .a{font-family:Amiri;font-weight:700;font-size:46px;color:#E8742F;line-height:1.2}
+.terms .tl{display:flex;flex-direction:column;align-items:flex-start}
+.terms .tr{font-family:Lora;font-style:italic;font-weight:600;font-size:26px;color:#4F6F67;margin-top:2px}
 .terms .r{font-weight:700;font-size:27px;line-height:1.3;margin-top:6px}
 .pair{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;text-align:center}
 .pair .a{font-family:Amiri;font-weight:700;font-size:100px;line-height:1.1;color:#1F2B28}
@@ -76,10 +78,10 @@ S.append(page(2,"cream","""
  <div><div class=H>Каждая буква<br>имеет <span class=o>своё право</span></div>
  <div class=sub>Наука таджвида учит нас правильно произносить каждую букву, соблюдая все её особенности.</div></div>
  <div class=terms>
-  <div><div class=a>المخارج</div><div class=r>Места образования букв (махрадж)</div></div>
-  <div><div class=a>الصفات</div><div class=r>Характеристики и свойства букв</div></div>
-  <div><div class=a>أحكام التجويد</div><div class=r>Правила таджвида</div></div>
-  <div><div class=a>الوقف والابتداء</div><div class=r>Правила остановки и начала чтения</div></div>
+  <div><div class=tl><span class=a>المَخْرَج</span><span class=tr>аль-махрадж</span></div><div class=r>Места образования букв</div></div>
+  <div><div class=tl><span class=a>الصِّفَات</span><span class=tr>ас-сыфат</span></div><div class=r>Характеристики и свойства букв</div></div>
+  <div><div class=tl><span class=a>أَحْكَامُ التَّجْوِيد</span><span class=tr>ахкам ат-таджвид</span></div><div class=r>Правила таджвида</div></div>
+  <div><div class=tl><span class=a>الوَقْفُ وَالاِبْتِدَاء</span><span class=tr>аль-вакф валь-ибтида</span></div><div class=r>Правила остановки и начала чтения</div></div>
  </div>
  <div class="sheet one" data-tab="Главное" style="margin-top:20px"><p style="font-family:Lora;font-style:italic;font-weight:600;font-size:34px">Таджвид помогает сохранить правильное произношение слов Всевышнего Аллаха.</p></div>
 """))
