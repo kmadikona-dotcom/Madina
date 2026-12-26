@@ -30,6 +30,7 @@ dict(img='telefon1.jpg',pos='50% 0%',final=True,html='''<div class="h c">НАЧ�
 css='''*{margin:0;padding:0;box-sizing:border-box}body{background:#222}
 .s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B302C;font-family:Montserrat;color:#fff}
 .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fade{position:absolute;left:0;right:0;bottom:0;z-index:1}
 .gb{position:absolute;left:0;right:0;bottom:0;height:72%;background:linear-gradient(to top,rgba(6,32,29,.98) 0%,rgba(6,32,29,.9) 50%,rgba(6,32,29,0) 100%)}
 .bgb{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,#1E6A62,#175852 40%,#0B302C)}
 .pat{position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><g fill='none' stroke='white' stroke-width='2'><rect x='60' y='60' width='60' height='60'/><rect x='60' y='60' width='60' height='60' transform='rotate(45 90 90)'/></g></svg>");background-size:180px}
@@ -51,6 +52,6 @@ css='''*{margin:0;padding:0;box-sizing:border-box}body{background:#222}
 '''
 n=len(S);out=[]
 for i,s in enumerate(S,1):
-    bg=('<div class="bgb"></div><div class="pat"></div><img class="cut" src="'+F+'komplekt-bez-fona.png">') if s.get('cut') else (f'<img class="ph" src="{F}{s["img"]}" style="top:-{s["up"]}px;height:auto;object-fit:fill">' if s.get('up') else f'<img class="ph" src="{F}{s["img"]}" style="object-position:{s["pos"]}">')+'<div class="gb"></div>'
+    bg=('<div class="bgb"></div><div class="pat"></div><img class="cut" src="'+F+'komplekt-bez-fona.png">') if s.get('cut') else (f'<img class="ph" src="{F}{s["img"]}" style="top:-{s["up"]}px;height:auto;object-fit:fill"><div class="fade" style="height:{s["up"]+260}px;background:linear-gradient(to top,#06201D {s["up"]+20}px,rgba(6,32,29,0))"></div>' if s.get('up') else f'<img class="ph" src="{F}{s["img"]}" style="object-position:{s["pos"]}">')+'<div class="gb"></div>'
     out.append(f'<section class="s" id="p{i}">{bg}<div class="brand">ARABIYA FUSKHA</div><div class="cnt">{i:02d} / {n:02d}</div><div class="box">{s["html"]}</div></section>')
 open('nabor.html','w').write(f'''<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Oswald:wght@500;700&display=swap" rel="stylesheet"><style>{css}</style></head><body>{''.join(out)}</body></html>''');print(n)
