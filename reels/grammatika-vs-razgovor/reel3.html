@@ -16,10 +16,10 @@ const box=document.getElementById('ims');
 A.forEach(n=>{const d=document.createElement('div');d.className='ph a';d.style.backgroundImage=`url(${n})`;box.appendChild(d)});
 B.forEach(([n])=>{const d=document.createElement('div');d.className='ph mm';d.innerHTML=`<div class="bl" style="background-image:url(${n})"></div><img src="${n}">`;box.appendChild(d)});
 const els=[...box.children];{const L=document.getElementById('ld');for(let j=0;j<12;j++){const d=document.createElement('i');d.style.transform=`rotate(${j*30}deg)`;L.appendChild(d);}}
-window.render=t=>{els.forEach(d=>d.style.visibility='hidden');
+window.render=t=>{els.forEach(d=>d.style.visibility='hidden');{const b=Math.max(0,Math.min(1,(t-(END-1.3))/1.0));box.style.filter=b?`blur(${b*28}px) brightness(${1-b*.15})`:'';box.style.transform=b?`scale(${1+b*.1})`:'';['c2','ld'].forEach(i=>document.getElementById(i).style.opacity=1-b);}
  const c1=document.getElementById('c1'),c2=document.getElementById('c2');
  if(t<T1){const k=Math.min(A.length-1,Math.floor(t/SA));const d=els[k];d.style.visibility='visible';d.style.transform=`scale(${1.03+(t-k*SA)*.04})`;c1.style.visibility='visible';c2.style.visibility='hidden';document.getElementById('ld').style.visibility='hidden';}
  else{const u=t-T1,k=Math.floor(u/SB);c1.style.visibility='hidden';c2.style.visibility='visible';document.getElementById('ld').style.visibility='visible';{const n=Math.floor(u*12)%12;document.querySelectorAll('#ld i').forEach((d,j)=>{d.style.opacity=(((j-n)%12+12)%12)/11*0.85+0.15;});}
-  if(k<B.length){const d=els[A.length+k];d.style.visibility='visible';const lt=u-k*SB;d.style.transform=`scale(${1.08+lt*.08}) translate(${Math.sin(lt*30)*4}px,${Math.cos(lt*27)*4}px)`;}}
+  {const kk=Math.min(k,B.length-1),d=els[A.length+kk];d.style.visibility='visible';const lt=Math.min(u-kk*SB,SB*1.6);d.style.transform=`scale(${1.08+lt*.08}) translate(${Math.sin(lt*30)*4}px,${Math.cos(lt*27)*4}px)`;}}
 };
 </script></body></html>
