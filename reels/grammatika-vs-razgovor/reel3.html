@@ -4,17 +4,17 @@
 .ph{position:absolute;inset:0;background-size:cover;background-position:center;visibility:hidden}
 .a{filter:brightness(.78) saturate(.9)}
 .cap{position:absolute;left:60px;right:60px;top:880px;text-align:center;font:700 66px/1.1 Oswald;color:#fff;text-transform:uppercase;visibility:hidden;
- text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}</style></head><body>
+ text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}.mm{background:#000}.mm .bl{position:absolute;inset:-60px;background-size:cover;background-position:center;filter:blur(40px) brightness(.55)}.mm img{position:absolute;left:0;width:1080px;top:830px;transform:translateY(-50%);max-height:1100px;object-fit:cover}</style></head><body>
 <div id="ims"></div>
 <div class="cap" id="c1">ГОВОРИТЬ ВСЕМ, ЧТО<br>УЧИШЬ АРАБСКИЙ:</div>
-<div class="cap" id="c2" style="top:1300px">УЧИТЬ АРАБСКИЙ:</div>
+<div class="cap" id="c2" style="top:1420px">УЧИТЬ АРАБСКИЙ:</div>
 <script>
 const A=['31679264','36441741','16088727','40244578','31679273','33847037','31373535','8200898','14883468','39831189'];
-const B=[['6624314','50% 40%'],['3905731','50% 35%'],['8086359','50% 50%'],['6624309','50% 40%'],['7820627','45% 50%'],['8085935','50% 50%']];
-const T1=11.5,SA=T1/A.length,SB=1.2,END=T1+B.length*SB+0.6;window.DUR=END;
+const B=[['memy/m1.jpg'],['memy/m2.jpg'],['memy/m3.jpg'],['memy/m4.jpg'],['memy/m5.jpg']];
+const T1=11.5,SA=T1/A.length,SB=1.45,END=T1+B.length*SB+0.6;window.DUR=END;
 const box=document.getElementById('ims');
 A.forEach(n=>{const d=document.createElement('div');d.className='ph a';d.style.backgroundImage=`url(pexels/${n}.jpg)`;box.appendChild(d)});
-B.forEach(([n,p])=>{const d=document.createElement('div');d.className='ph';d.style.backgroundImage=`url(pexels/${n}.jpg)`;d.style.backgroundPosition=p;box.appendChild(d)});
+B.forEach(([n])=>{const d=document.createElement('div');d.className='ph mm';d.innerHTML=`<div class="bl" style="background-image:url(${n})"></div><img src="${n}">`;box.appendChild(d)});
 const els=[...box.children];
 window.render=t=>{els.forEach(d=>d.style.visibility='hidden');
  const c1=document.getElementById('c1'),c2=document.getElementById('c2');
