@@ -74,7 +74,7 @@ S.append(page(1,"green","""
  <div class=sheet data-tab="Коротко"><p>Коран был ниспослан не для того, чтобы мы торопливо прочитывали его, а для того, чтобы читали вдумчиво, ясно и размеренно, соблюдая все правила чтения.</p><div class=k><p>Важно не только то, сколько мы читаем, но и то, как мы читаем.</p></div></div>
 """,moon=True,extra=".wrap{justify-content:center;gap:70px}"))
 S.append(page(2,"cream","""
- <div><div class=H>Каждая буква<br>имеет <span class=o>свой хакк</span></div>
+ <div><div class=H>Каждая буква<br>имеет <span class=o>свой хакк</span> <span style="font-size:.7em">(право)</span></div>
  <div class=sub>Наука таджвида учит нас правильно произносить каждую букву, соблюдая все её особенности.</div></div>
  <div class=terms>
   <div><div class=tl><span class=a>المَخْرَج</span><span class=tr>аль-махрадж</span></div><div class=r>Места образования букв</div></div>
