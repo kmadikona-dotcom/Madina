@@ -25,7 +25,7 @@ dict(img='avtor-stoit.jpg',pos='50% 35%',html='''<div class="h">КОМУ <span c
 </div>'''),
 dict(img='telefon1.jpg',pos='50% 45%',final=True,html='''<div class="h c">НАЧНИТЕ ВАШ ПУТЬ К ПОНИМАНИЮ <span class="g">КОРАНА</span></div>
 <div class="tag"><b>−30%</b><i></i>до конца декабря</div>
-<div class="cta">Чтобы приобрести,<br>напишите <b>«АРАБСКИЙ»</b> в директ 📩</div>'''),
+<div class="go">Чтобы приобрести набор,<br>переходите <b>по ссылке</b> 👇</div><div style="height:150px"></div>'''),
 ]
 css='''*{margin:0;padding:0;box-sizing:border-box}body{background:#222}
 .s{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0B302C;font-family:Montserrat;color:#fff}
@@ -50,6 +50,7 @@ css='''*{margin:0;padding:0;box-sizing:border-box}body{background:#222}
 css+=""".wrap{position:absolute;left:70px;right:70px;top:330px;bottom:270px;display:flex;flex-direction:column;gap:40px;z-index:3}
 .card{flex:1;min-height:320px;border-radius:40px;overflow:hidden;box-shadow:0 24px 50px rgba(0,0,0,.45);border:4px solid rgba(233,185,73,.55)}
 .card img{width:100%;height:100%;object-fit:cover;display:block}
+.go{text-align:center;font:800 42px/1.35 Montserrat}.go b{color:#A5E0D5}
 .txt{display:flex;flex-direction:column;gap:26px}
 .brand{top:250px}.cnt{top:244px}"""
 n=len(S);out=[]
