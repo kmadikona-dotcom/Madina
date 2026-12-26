@@ -1,0 +1,25 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&display=swap" rel="stylesheet">
+<style>*{margin:0;padding:0}body{width:1080px;height:1920px;overflow:hidden;background:#000}
+.ph{position:absolute;inset:0;background-size:cover;background-position:center;visibility:hidden}
+.a{filter:brightness(.78) saturate(.9)}
+.cap{position:absolute;left:60px;right:60px;top:880px;text-align:center;font:700 66px/1.1 Oswald;color:#fff;text-transform:uppercase;visibility:hidden;
+ text-shadow:-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,3px 3px 0 #000,0 0 14px rgba(0,0,0,.6)}</style></head><body>
+<div id="ims"></div>
+<div class="cap" id="c1">ГОВОРИТЬ ВСЕМ, ЧТО<br>УЧИШЬ АРАБСКИЙ:</div>
+<div class="cap" id="c2" style="top:1300px">УЧИТЬ АРАБСКИЙ:</div>
+<script>
+const A=['11532135','14883468','26755334','16088727','33847037','36179583','20875997','6099938','40638419','8164568'];
+const B=[['6624314','50% 40%'],['3905731','50% 35%'],['8086359','50% 50%'],['6624309','50% 40%'],['7820627','45% 50%'],['8085935','50% 50%']];
+const T1=11.5,SA=T1/A.length,SB=1.2,END=T1+B.length*SB+0.6;window.DUR=END;
+const box=document.getElementById('ims');
+A.forEach(n=>{const d=document.createElement('div');d.className='ph a';d.style.backgroundImage=`url(pexels/${n}.jpg)`;box.appendChild(d)});
+B.forEach(([n,p])=>{const d=document.createElement('div');d.className='ph';d.style.backgroundImage=`url(pexels/${n}.jpg)`;d.style.backgroundPosition=p;box.appendChild(d)});
+const els=[...box.children];
+window.render=t=>{els.forEach(d=>d.style.visibility='hidden');
+ const c1=document.getElementById('c1'),c2=document.getElementById('c2');
+ if(t<T1){const k=Math.min(A.length-1,Math.floor(t/SA));const d=els[k];d.style.visibility='visible';d.style.transform=`scale(${1.03+(t-k*SA)*.04})`;c1.style.visibility='visible';c2.style.visibility='hidden';}
+ else{const u=t-T1,k=Math.floor(u/SB);c1.style.visibility='hidden';c2.style.visibility='visible';
+  if(k<B.length){const d=els[A.length+k];d.style.visibility='visible';const lt=u-k*SB;d.style.transform=`scale(${1.08+lt*.08}) translate(${Math.sin(lt*30)*4}px,${Math.cos(lt*27)*4}px)`;}}
+};
+</script></body></html>
