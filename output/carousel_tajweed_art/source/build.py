@@ -23,11 +23,11 @@ CSS+="""
 .terms .a{font-family:Amiri;font-weight:700;font-size:46px;color:#E8742F;line-height:1.2}
 .terms .r{font-weight:700;font-size:27px;line-height:1.3;margin-top:6px}
 .pair{display:grid;grid-template-columns:1fr 1fr;row-gap:10px;text-align:center}
-.pair .a{font-family:Amiri;font-weight:700;font-size:118px;line-height:1.1;color:#1F2B28}
+.pair .a{font-family:Amiri;font-weight:700;font-size:100px;line-height:1.1;color:#1F2B28}
 .pair .a .o{color:#E8742F}
 .pair .r{margin-top:26px;font-family:Lora;font-style:italic;font-weight:600;font-size:34px;color:#4F6F67}
 .hr{height:2px;background:#ACADA7;grid-column:1/3;margin:4px 60px 34px}
-.ay{display:grid;grid-template-columns:90px 1fr;align-items:center}
+.ay{display:grid;grid-template-columns:90px 1fr;align-items:center;margin-top:-10px}
 .ay .m{border-left:3px solid #F28A4A;height:100%;position:relative}
 .ay .m i{position:absolute;left:-3px;top:50%;width:30px;height:3px;background:#F28A4A}
 .ay .m b{position:absolute;left:40px;top:50%;transform:translateY(-62%);font-family:Lora;font-style:italic;font-weight:600;font-size:40px;color:#F28A4A}
@@ -41,9 +41,20 @@ CSS+="""
 .steps span{display:block;font-weight:500;font-size:24px;line-height:1.35;margin-top:6px;color:#D3DBD9}
 .blk{margin:0 -84px;padding:40px 84px}
 .blk.g{background:#4F6F67;color:#fff}
+.sheet{position:relative;margin-top:44px;border-radius:0 30px 30px 30px;padding:30px 30px 30px 34px;display:grid;grid-template-columns:1.15fr 1fr;gap:26px;align-items:center}
+.green .sheet{background:#F7F3EC;color:#1F2B28}
+.cream .sheet{background:#3C5A53;color:#fff}
+.sheet:before{content:attr(data-tab);position:absolute;left:0;top:-42px;height:44px;padding:0 26px;border-radius:18px 18px 0 0;background:inherit;font-weight:800;font-size:19px;letter-spacing:4px;line-height:46px;text-transform:uppercase;color:#E8742F}
+.cream .sheet:before{color:#F28A4A}
+.sheet p{font-weight:500;font-size:25px;line-height:1.45}
+.sheet .k{background:#E8742F;color:#fff;border-radius:24px;padding:26px 26px 24px;position:relative;box-shadow:0 12px 26px rgba(232,116,47,.28)}
+.sheet .k:before{content:"ГЛАВНОЕ";display:block;font-weight:800;font-size:17px;letter-spacing:4px;opacity:.85;margin-bottom:10px}
+.sheet .k p{font-weight:800;font-size:27px;line-height:1.35}
+.sheet .k p.it{font-family:Lora;font-style:italic;font-weight:600;font-size:29px}
+.sheet.one{grid-template-columns:1fr}
 .cta2{display:inline-block;background:#E8742F;color:#fff;font-family:Oswald;font-weight:700;font-size:50px;letter-spacing:2px;border-radius:20px;padding:10px 34px;margin-top:16px}
 """
-N=7
+N=8
 def page(i,theme,body,moon=False,extra=""):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}{extra}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
@@ -55,11 +66,11 @@ S=[]
 S.append(page(1,"green","""
  <div class=H>Чтение Корана —<br>это не просто<br><span class=o>чтение текста</span></div>
  <div>
-  <div class=AR style="font-size:124px;line-height:1.45">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
+  <div class=AR style="font-size:108px;line-height:1.4">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
   <div class=Q style="margin-top:6px">«И читай Коран размеренным чтением»</div>
   <div class=S>Аль-Муззаммиль, 73:4</div>
  </div>
- <div class=two><p style="color:#E4E9E8">Коран был ниспослан не для того, чтобы мы торопливо прочитывали его, а для того, чтобы читали вдумчиво, ясно и размеренно, соблюдая все правила чтения.</p><p class=b>Важно не только то, сколько мы читаем, но и то, как мы читаем.</p></div>
+ <div class=sheet data-tab="Коротко"><p>Коран был ниспослан не для того, чтобы мы торопливо прочитывали его, а для того, чтобы читали вдумчиво, ясно и размеренно, соблюдая все правила чтения.</p><div class=k><p>Важно не только то, сколько мы читаем, но и то, как мы читаем.</p></div></div>
 """,moon=True))
 S.append(page(2,"cream","""
  <div><div class=H>Каждая буква<br>имеет <span class=o>своё право</span></div>
@@ -70,10 +81,10 @@ S.append(page(2,"cream","""
   <div><div class=a>أحكام التجويد</div><div class=r>Правила таджвида</div></div>
   <div><div class=a>الوقف والابتداء</div><div class=r>Правила остановки и начала чтения</div></div>
  </div>
- <div class=it>Таджвид помогает сохранить правильное произношение слов Всевышнего Аллаха.</div>
+ <div class="sheet one" data-tab="Главное" style="margin-top:20px"><p style="font-family:Lora;font-style:italic;font-weight:600;font-size:34px">Таджвид помогает сохранить правильное произношение слов Всевышнего Аллаха.</p></div>
 """))
 S.append(page(3,"cream","""
- <div class=H>Когда одна буква<br><span class=o>меняет всё</span></div>
+ <div class=H style="margin-bottom:20px">Когда одна буква<br><span class=o>меняет всё</span></div>
  <div class=pair>
   <div><div class=a><span class=o>قَ</span>لْب</div><div class=r>сердце</div></div>
   <div><div class=a><span class=o>كَ</span>لْب</div><div class=r>собака</div></div>
@@ -81,7 +92,7 @@ S.append(page(3,"cream","""
   <div><div class=a><span class=o>عَ</span>لِيم</div><div class=r>Всезнающий</div></div>
   <div><div class=a><span class=o>أَ</span>لِيم</div><div class=r>болезненный</div></div>
  </div>
- <div class=two><p>Незначительное, на первый взгляд, изменение в произношении может привести к появлению совершенно другого слова.</p><p class=b>Именно поэтому правильное произношение каждой буквы имеет такое значение.</p></div>
+ <div class=sheet data-tab="Коротко"><p>Незначительное, на первый взгляд, изменение в произношении может привести к появлению совершенно другого слова.</p><div class=k><p>Именно поэтому правильное произношение каждой буквы имеет такое значение.</p></div></div>
 """))
 S.append(page(4,"green","""
  <div class=H>Совершенство —<br><span class=o>даже в звучании</span></div>
@@ -90,18 +101,18 @@ S.append(page(4,"green","""
   <div class=a><span class=o>وَالضُّحَىٰ</span><br>وَاللَّيْلِ إِذَا <span class=o>سَجَىٰ</span><br>مَا وَدَّعَكَ رَبُّكَ وَمَا <span class=o>قَلَىٰ</span></div>
  </div>
  <div>
-  <div class=S style="text-align:left;margin:0 0 14px">Сура «Ад-Духа», 93:1–3</div>
-  <div class=two style="border:0;padding-top:0"><p style="color:#E4E9E8">Благозвучие окончаний аятов, размеренный ритм и удивительная связь между звучанием и смыслом — всё это относится к неповторимым языковым особенностям Корана.</p><p class=it style="font-size:29px">Его красота заложена в нём самом. Чтецу не нужно создавать её искусственно.</p></div>
+  <div class=S style="text-align:left;margin:0 0 58px">Сура «Ад-Духа», 93:1–3</div>
+  <div class=sheet data-tab="Коротко"><p>Благозвучие окончаний аятов, размеренный ритм и удивительная связь между звучанием и смыслом — всё это относится к неповторимым языковым особенностям Корана.</p><div class=k><p class=it>Его красота заложена в нём самом. Чтецу не нужно создавать её искусственно.</p></div></div>
  </div>
 """,moon=True))
 S.append(page(5,"cream","""
  <div class=H>Красивого голоса<br><span class=o>недостаточно</span></div>
  <div>
-  <div class=AR style="font-size:110px;text-align:right">زَيِّنُوا الْقُرْآنَ<br>بِأَصْوَاتِكُمْ</div>
+  <div class=AR style="font-size:92px;text-align:right;line-height:1.35">زَيِّنُوا الْقُرْآنَ<br>بِأَصْوَاتِكُمْ</div>
   <div class=Q style="text-align:left;margin-top:4px">«Украшайте Коран своими голосами»</div>
   <div class=S style="text-align:left">Сунан Абу Дауд, 1468</div>
  </div>
- <div class=two style="grid-template-columns:1.25fr 1fr"><p>Красивое чтение Корана своим голосом поощряется. Однако стремление сделать голос красивее никогда не должно идти в ущерб правильному произношению букв, установленной продолжительности протяжений и правилам чтения.</p><p class=it style="font-size:34px">Пусть ваш голос подчёркивает величие Корана, а не затмевает его.</p></div>
+ <div class=sheet data-tab="Коротко"><p>Красивое чтение Корана своим голосом поощряется. Однако стремление сделать голос красивее никогда не должно идти в ущерб правильному произношению букв, установленной продолжительности протяжений и правилам чтения.</p><div class=k><p class=it>Пусть ваш голос подчёркивает величие Корана, а не затмевает его.</p></div></div>
 """))
 S.append(page(6,"green","""
  <div class=H>Как правильно<br><span class=o>изучать таджвид?</span></div>
@@ -113,20 +124,18 @@ S.append(page(6,"green","""
   <div><div class=n>05</div><div><b>Развивайте беглость чтения</b><span>Постепенно вырабатывайте регулярность, естественный ритм и уверенность в чтении.</span></div></div>
  </div>
 """,moon=True))
-S.append(page(7,"cream","""
- <div class="blk g" style="margin-top:-20px;padding:30px 84px">
-  <div class=H style="font-size:52px">Сколько времени вы уделяете чтению Корана?</div>
-  <div class=it style="font-size:38px;color:#F28A4A;margin-top:12px">А сколько времени — изучению того, как правильно его читать?</div>
-  <p style="font-weight:500;font-size:24px;line-height:1.45;color:#E4E9E8;margin-top:16px">Освойте навык, который останется с вами на всю жизнь и будет сопровождать вас в каждом намазе, каждом чтении Корана и каждом Рамадане, по воле Аллаха.</p>
+S.append(page(7,"green","""
+ <div class=H style="font-size:62px">Сколько времени вы уделяете <span class=o>чтению Корана?</span></div>
+ <div class=it style="font-size:50px;line-height:1.25;color:#F7F3EC">А сколько времени — изучению того, как правильно его читать?</div>
+ <div class="sheet one" data-tab="Навык на всю жизнь"><p style="font-size:30px">Освойте навык, который останется с вами на всю жизнь и будет сопровождать вас в каждом намазе, каждом чтении Корана и каждом Рамадане, по воле Аллаха.</p></div>
+""",moon=True))
+S.append(page(8,"cream","""
+ <div class=H style="font-size:60px">Хотите узнать, какие ошибки допускаете в чтении Корана,<br><span class=o>и научиться их исправлять?</span></div>
+ <div class="sheet one" data-tab="Пробный урок"><p style="font-size:31px">Приходите на пробный урок: наша устаза послушает ваше чтение, определит ошибки и поможет вам их исправить.</p></div>
+ <div style="text-align:center">
+  <p style="font-weight:700;font-size:30px;line-height:1.35">Чтобы записаться на пробный урок,<br>напишите в комментариях слово</p>
+  <div class=cta2 style="font-size:66px;padding:14px 50px;margin-top:20px">«ПРОБНЫЙ»</div>
  </div>
- <div>
-  <div class=it style="font-size:36px">Хотите узнать, какие ошибки допускаете в чтении Корана, и научиться их исправлять?</div>
-  <p style="font-weight:500;font-size:25px;line-height:1.45;margin-top:14px;padding-top:16px;border-top:2px solid #E8742F">Приходите на пробный урок: наша устаза послушает ваше чтение, определит ошибки и поможет вам их исправить.</p>
- </div>
- <div class="blk g" style="padding:30px 84px 34px">
-  <p style="font-weight:700;font-size:27px;line-height:1.35">Чтобы записаться на пробный урок, напишите в комментариях слово</p>
-  <div class=cta2>«ПРОБНЫЙ»</div>
- </div>
-""",extra=".wrap{bottom:175px}"))
+"""))
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h)
 print(len(S))
