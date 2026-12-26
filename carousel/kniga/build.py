@@ -2,13 +2,13 @@ S=[
 dict(img='koran.jpg',pos='50% 45%',at='bottom',html='''<div class="hook">ПРЕДСТАВЬ: ТЫ СТОИШЬ<br>НА ТАРАВИХ У КААБЫ…</div>
 <div class="hook2">И ПОНИМАЕШЬ <span class="g">КАЖДОЕ<br>СЛОВО ИМАМА</span> 🤍</div>
 <div class="script">С этого чувства началась эта книга 👉</div>'''),
-dict(img='avtor-stoit.jpg',pos='50% 40%',at='bottom',html='''<div class="num">1</div><div class="h">НА СОЗДАНИЕ КНИГИ<br>УШЛО <span class="g">10&nbsp;ЛЕТ</span></div>
+dict(img='krasnaya-kniga.jpg',pos='50% 30%',at='top',html='''<div class="num">1</div><div class="h">НА СОЗДАНИЕ КНИГИ<br>УШЛО <span class="g">10&nbsp;ЛЕТ</span></div>
 <p>Эта книга не появилась спонтанно за один день. Сама идея её создания возникла ещё <b>во время Умры.</b></p>'''),
 dict(img='kaaba.jpg',pos='50% 78%',at='bottom',html='''<p>В <b>2011 году</b> Жолдас Дуйсенбин совершил Умру и присутствовал на таравих-намазе. Во время молитвы он <b>понимал, что читает имам.</b> Тогда появилась мысль:</p>
 <p><span class="q">«Ведь каждый должен иметь возможность понимать Коран именно так».</span></p>'''),
 dict(img='avtor-knigi.jpg',pos='50% 45%',at='bottom',html='''<p>Сразу возникла идея создать учебник арабского языка. Начались поиски подходящей методики. В итоге понравилась <b>простая и доступная методика шейха Абдуррахима Фа.</b> Получив разрешение шейха, в <b>2020 году</b> книга вышла в свет.</p>'''),
-dict(img='biblioteka.jpg',pos='50% 30%',at='bottom',html='''<div class="num">2</div><div class="h">В БИБЛИОТЕКЕ МЕДИНЫ ЕСТЬ ВСЕГО <span class="g">ДВЕ КНИГИ НА КАЗАХСКОМ ЯЗЫКЕ</span></div>
-<p>Одна из них — перевод Корана Халифы Алтая, а вторая — <b>наш комплект по изучению арабского языка.</b></p>'''),
+dict(img='biblioteka-medina.jpg',pos='50% 0%',at='top',html='''<div class="num">2</div><div class="h" style="font-size:54px">В БИБЛИОТЕКЕ МЕДИНЫ ЕСТЬ ВСЕГО <span class="g">ДВЕ КНИГИ НА КАЗАХСКОМ ЯЗЫКЕ</span></div>
+<p class="sm">Одна из них — перевод Корана Халифы Алтая, а вторая — <b>наш комплект по изучению арабского языка.</b></p>'''),
 dict(img='telefon2.jpg',pos='50% 12%',at='bottom',html='''<div class="num">3</div><div class="h">АВТОРСКИЙ <span class="g">ДИЗАЙН</span></div>
 <p class="sm">Дизайн книг разработан специально для этого проекта. Подобраны приятные для глаз цвета, продумана каждая деталь. При оформлении учитывались <b>психологические и визуальные особенности восприятия</b>, чтобы процесс обучения был <b>максимально комфортным и лёгким.</b></p>'''),
 dict(img='prilozhenie.jpg',pos='50% 55%',at='top',html='''<div class="num">4</div><div class="h">КОМПЛЕКТ СОСТОИТ ИЗ <span class="g">10 КНИГ И 200 ВИДЕОУРОКОВ</span></div>
@@ -18,11 +18,9 @@ dict(img='telefon1.jpg',pos='50% 62%',at='top',html='''<div class="num">5</div><
 dict(img='veer.jpg',pos='50% 55%',at='top',html='''<div class="num">6</div><div class="h">КОМПЛЕКТ ПЕРЕВЕДЁН НА <span class="g">28&nbsp;ЯЗЫКОВ</span> МИРА</div>'''),
 dict(img='gorizont.jpg',pos='40% 50%',at='bottom',html='''<div class="num">7</div><div class="h">ОСНОВАН НА МЕТОДИКЕ <span class="g">ШЕЙХА АБДУРРАХИМА ФА</span></div>
 <p class="sm">Благодаря этой методике изучать арабский язык становится намного легче. Вы сможете <b>заложить прочный фундамент</b>, освоить базовый уровень языка, <b>понимать арабскую речь и начать говорить.</b></p>'''),
-dict(img=None,cut=True,final=True,src='komplekt-bez-fona.png',at='bottom',html='''<p class="sm">Вы приобретаете этот комплект один раз, а его плоды сможете <b>пожинать всю жизнь</b> 😍</p>
-<p class="sm">Ведь этот комплект — <b>ступенька, которая приближает вас к пониманию Корана.</b></p>
-<p class="sm">Только представьте, каково это — читать Коран и понимать его смысл.</p>
-<div class="sale">УСПЕЙТЕ ПРИОБРЕСТИ КОМПЛЕКТ СО СКИДКОЙ 30% ДО КОНЦА ДЕКАБРЯ!</div>
-<div class="cta">Для заказа напишите в комментариях слово <b>«Арабский»</b> 👇🏻</div>'''),
+dict(img=None,cut=True,final=True,src='komplekt-bez-fona.png',at='bottom',html='''<div class="h" style="font-size:60px">ЭТОТ КОМПЛЕКТ — <span class="g">СТУПЕНЬКА, КОТОРАЯ ПРИБЛИЖАЕТ ВАС К ПОНИМАНИЮ КОРАНА</span> 🤍</div>
+<div class="sale">УСПЕЙТЕ ПРИОБРЕСТИ КОМПЛЕКТ СО СКИДКОЙ −30% ДО КОНЦА ДЕКАБРЯ!</div>
+<div class="cta">Для заказа напишите слово <b>«Арабский»</b> 👇🏻</div>'''),
 ]
 css='''*{margin:0;padding:0;box-sizing:border-box}body{background:#222}
 .s{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0B302C;font-family:Montserrat;color:#fff}
@@ -56,7 +54,7 @@ n=len(S);out=[]
 for i,s in enumerate(S,1):
     if s.get('cut'):
         top=170 if not s.get('final') else 100
-        bg=f'<div class="bgb"></div><div class="pat"></div><div class="glow" style="top:{top+20}px"></div><img class="cut" style="top:{top}px;{"width:760px;transform:translateX(-50%)" if s.get("src") else ""}" src="foto/{s.get("src","knigi-bez-fona.png")}">'
+        bg=f'<div class="bgb"></div><div class="pat"></div><div class="glow" style="top:{top+20}px"></div><img class="cut" style="top:{top}px;{"width:880px;transform:translateX(-50%)" if s.get("src") else ""}" src="foto/{s.get("src","knigi-bez-fona.png")}">'
     else:
         bg=f'<img class="ph" src="foto/{s["img"]}" style="object-position:{s["pos"]}"><div class="{"gb" if s["at"]=="bottom" else "gt"}"></div>'
     extra='<div class="gt" style="height:22%;opacity:.7"></div>' if s['at']=='bottom' and not s.get('cut') else ''
