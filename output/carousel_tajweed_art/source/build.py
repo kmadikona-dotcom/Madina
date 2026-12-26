@@ -76,7 +76,7 @@ S.append(page(2,"cream","""
  <div><div class=H>Каждая буква<br>имеет <span class=o>своё право</span></div>
  <div class=sub>Наука таджвида учит нас правильно произносить каждую букву, соблюдая все её особенности.</div></div>
  <div class=terms>
-  <div><div class=a>المخارج</div><div class=r>Места образования звуков (махаридж)</div></div>
+  <div><div class=a>المخارج</div><div class=r>Места образования букв (махрадж)</div></div>
   <div><div class=a>الصفات</div><div class=r>Характеристики и свойства букв</div></div>
   <div><div class=a>أحكام التجويد</div><div class=r>Правила таджвида</div></div>
   <div><div class=a>الوقف والابتداء</div><div class=r>Правила остановки и начала чтения</div></div>
