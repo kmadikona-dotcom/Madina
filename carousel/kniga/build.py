@@ -1,5 +1,5 @@
 S=[
-dict(img='v-rukah.jpg',pos='50% 55%',at='top',html='''<div class="hook">ПРЕДСТАВЬ: ТЫ СТОИШЬ<br>НА ТАРАВИХ У КААБЫ…</div>
+dict(img='koran.jpg',pos='50% 45%',at='bottom',html='''<div class="hook">ПРЕДСТАВЬ: ТЫ СТОИШЬ<br>НА ТАРАВИХ У КААБЫ…</div>
 <div class="hook2">И ПОНИМАЕШЬ <span class="g">КАЖДОЕ<br>СЛОВО ИМАМА</span> 🤍</div>
 <div class="script">С этого чувства началась эта книга 👉</div>'''),
 dict(img='avtor-stoit.jpg',pos='50% 40%',at='bottom',html='''<div class="num">1</div><div class="h">НА СОЗДАНИЕ КНИГИ<br>УШЛО <span class="g">10&nbsp;ЛЕТ</span></div>
@@ -19,7 +19,7 @@ dict(img='telefon1.jpg',pos='50% 62%',at='top',html='''<div class="num">5</div><
 dict(img='veer.jpg',pos='50% 55%',at='top',html='''<div class="num">6</div><div class="h">КОМПЛЕКТ ПЕРЕВЕДЁН НА <span class="g">28&nbsp;ЯЗЫКОВ</span> МИРА&nbsp;🌍</div>'''),
 dict(img='gorizont.jpg',pos='40% 50%',at='bottom',html='''<div class="num">7</div><div class="h">ОСНОВАН НА МЕТОДИКЕ <span class="g">ШЕЙХА АБДУРРАХИМА ФА</span></div>
 <p>С ней арабский даётся намного легче: вы заложите <b>прочный фундамент</b>, начнёте <b>понимать арабскую речь и говорить.</b></p>'''),
-dict(img=None,cut=True,final=True,at='bottom',html='''<p style="font-size:34px">Вы приобретаете комплект один раз —<br>а его плоды <b>пожинаете всю жизнь</b> 😍</p>
+dict(img=None,cut=True,final=True,src='komplekt-bez-fona.png',at='bottom',html='''<p style="font-size:34px">Вы приобретаете комплект один раз —<br>а его плоды <b>пожинаете всю жизнь</b> 😍</p>
 <div class="h" style="font-size:58px">ЭТО СТУПЕНЬКА <span class="g">К ПОНИМАНИЮ КОРАНА</span> 🤍</div>
 <div class="sale">−30% ДО КОНЦА ДЕКАБРЯ</div>
 <div class="cta">Напишите <b>АРАБСКИЙ</b> в комментариях 👇</div>'''),
@@ -54,8 +54,8 @@ p b{color:#A5E0D5;font-weight:800}
 n=len(S);out=[]
 for i,s in enumerate(S,1):
     if s.get('cut'):
-        top=170 if not s.get('final') else 140
-        bg=f'<div class="bgb"></div><div class="pat"></div><div class="glow" style="top:{top+20}px"></div><img class="cut" style="top:{top}px" src="foto/knigi-bez-fona.png">'
+        top=170 if not s.get('final') else 110
+        bg=f'<div class="bgb"></div><div class="pat"></div><div class="glow" style="top:{top+20}px"></div><img class="cut" style="top:{top}px;{"width:900px;transform:translateX(-50%)" if s.get("src") else ""}" src="foto/{s.get("src","knigi-bez-fona.png")}">'
     else:
         bg=f'<img class="ph" src="foto/{s["img"]}" style="object-position:{s["pos"]}"><div class="{"gb" if s["at"]=="bottom" else "gt"}"></div>'
     extra='<div class="gt" style="height:22%;opacity:.7"></div>' if s['at']=='bottom' and not s.get('cut') else ''
