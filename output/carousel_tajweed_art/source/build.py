@@ -67,7 +67,7 @@ def page(i,theme,body,moon=False,extra=""):
 S=[]
 S.append(page(1,"green","""
   <div>
-  <div class=AR style="font-size:132px;line-height:1.35">وَرَتِّلِ الْقُرْآنَ<br>تَرْتِيلًا</div>
+  <div class=AR style="font-size:132px;line-height:1.35">ورتل القرآن<br>ترتيلا</div>
   <div class=Q style="margin-top:14px;font-size:46px">«И читай Коран размеренным чтением»</div>
   <div class=S>Аль-Муззаммиль, 73:4</div>
  </div>
