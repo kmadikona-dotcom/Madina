@@ -30,10 +30,10 @@ page("green",'''
  <div class=t style="font-size:42px;line-height:1.35;margin-top:50px;color:#E4E9E8">Спасибо каждому, кто выбрал<br>«Хильят ат-тилява»</div>
 ''',moon=True),
 page("cream",'''
- <div class=kick>Уже читаете эту книгу?</div>
+ <div class=kick>Уже пользуетесь этой книгой?</div>
  <div class=h style="font-size:84px">Поделитесь <span class=o>своим отзывом</span></div>
- <div class=t style="font-size:42px;line-height:1.45;width:900px;margin-top:34px">Напишите в окошке ниже, чем вам помогла «Хильят ат-тилява».</div>
- <div class=t style="font-size:40px;line-height:1.45;width:900px;margin-top:26px;color:#4F6F67">Пусть и другие узнают, как эта книга помогает <b class=o>углубить знания</b> и <b class=o>украсить чтение Корана</b>, ин шаа Аллах.</div>
+ <div class=t style="font-size:42px;line-height:1.45;width:900px;margin-top:34px">Оставьте здесь свой отзыв о книге: как она помогает вам <b class=o>углублять знания таджвида</b> и <b class=o>украшать чтение Корана</b>.</div>
+ <div class=t style="font-size:36px;line-height:1.4;width:900px;margin-top:26px;color:#4F6F67">(Будем очень рады вашей отметке <b>@global_tajweed</b>)</div>
  <svg width="90" height="110" viewBox="0 0 90 110" style="margin-top:40px"><path d="M45 6 V92 M14 64 L45 98 L76 64" stroke="#E8742F" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <div style="height:420px"></div>
 '''),
