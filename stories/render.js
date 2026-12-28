@@ -1,54 +1,63 @@
-// node render.js outdir  -> story_1..6.png (1080x1920)
+// node render.js [outdir] -> story_1..6.png (1080x1920), Kazakhstan Very Nice informative style
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
-const fdir=path.join(__dirname,'..','carousel','fonts');
-const f=w=>'data:font/woff2;base64,'+fs.readFileSync(path.join(fdir,`poppins-latin-${w}-normal.woff2`)).toString('base64');
+const F=n=>'data:font/woff2;base64,'+fs.readFileSync(path.join(__dirname,'fonts',n)).toString('base64');
+const logo='data:image/png;base64,'+fs.readFileSync(path.join(__dirname,'fonts','logo.png')).toString('base64');
 const out=process.argv[2]||path.join(__dirname,'out');fs.mkdirSync(out,{recursive:true});
-// deterministic snowflakes
-let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const snow=()=>Array.from({length:70},()=>{const s=3+rnd()*9;return `<i style="left:${rnd()*1080}px;top:${rnd()*1920}px;width:${s}px;height:${s}px;opacity:${.25+rnd()*.6}"></i>`}).join('');
-const mountains=`<svg class="mt" viewBox="0 0 1080 420" preserveAspectRatio="none"><path d="M0 420 L0 250 L120 170 L210 230 L330 90 L430 200 L520 140 L640 260 L760 60 L880 210 L960 150 L1080 240 L1080 420Z" fill="#2a5590"/><path d="M330 90 L300 130 L345 120 L370 140 L392 160 Z M760 60 L725 110 L770 98 L800 120 L815 95Z" fill="#e9f0f8" opacity=".85"/><path d="M0 420 L0 330 L160 280 L300 340 L470 270 L620 330 L800 290 L950 340 L1080 300 L1080 420Z" fill="#13305a"/></svg>`;
+let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const snow=()=>Array.from({length:40},()=>{const s=10+rnd()*26;return `<b class="sf" style="left:${rnd()*1040}px;top:${rnd()*1880}px;font-size:${s}px;opacity:${.25+rnd()*.45}">❄</b>`}).join('');
 const css=`
-@font-face{font-family:P;font-weight:600;src:url(${f(600)})}@font-face{font-family:P;font-weight:700;src:url(${f(700)})}
+@font-face{font-family:M;font-weight:600;src:url(${F('montserrat-latin-600-normal.woff2')})}
+@font-face{font-family:M;font-weight:700;src:url(${F('montserrat-latin-700-normal.woff2')})}
+@font-face{font-family:M;font-weight:800;src:url(${F('montserrat-latin-800-normal.woff2')})}
+@font-face{font-family:M;font-weight:700;font-style:italic;src:url(${F('montserrat-latin-700-italic.woff2')})}
+@font-face{font-family:C;font-weight:600;src:url(${F('caveat-latin-600-normal.woff2')})}
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:P,'Noto Color Emoji';color:#FEF7E4;
- background:radial-gradient(ellipse at 50% 0%,#2b5a9a 0%,#16335f 45%,#0b1d3a 100%)}
-i{position:absolute;border-radius:50%;background:#fff;filter:blur(.6px)}
-.mt{position:absolute;left:0;bottom:0;width:1080px;height:420px}
-.wrap{position:absolute;left:90px;right:90px;top:270px}
-.tag{display:inline-block;font-weight:600;font-size:30px;letter-spacing:4px;color:#0b1d3a;background:#FFDE59;padding:10px 24px;border-radius:40px}
-h1{font-weight:600;font-size:84px;line-height:1.1;margin-top:46px;text-shadow:0 4px 24px rgba(0,0,0,.35)}
-.y{color:#FFDE59;font-weight:700}
-.big{font-weight:700;font-size:150px;line-height:1;color:#FFDE59;margin-top:10px;text-shadow:0 4px 26px rgba(0,0,0,.35)}
-p{font-size:46px;line-height:1.35;margin-top:34px;font-weight:600;opacity:.95}
-.card{background:rgba(254,247,228,.10);border:2px solid rgba(254,247,228,.25);border-radius:34px;padding:34px 40px;margin-top:34px}
-.card b{display:block;color:#FFDE59;font-weight:700;font-size:54px}
-.card span{display:block;font-size:40px;line-height:1.3;margin-top:6px;font-weight:600}
-ul{list-style:none;margin-top:40px}li{font-size:56px;font-weight:600;line-height:1.25;margin:22px 0}
-.hint{position:absolute;left:0;right:0;bottom:300px;text-align:center;font-size:36px;font-weight:600;opacity:.8}
-.brand{position:absolute;left:0;right:0;bottom:120px;text-align:center;font-weight:700;font-size:34px;letter-spacing:5px;color:#FEF7E4;opacity:.9}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,'Noto Color Emoji';color:#1f3b8f;
+ background:linear-gradient(180deg,#f7fbff 0%,#e6f1fc 45%,#cfe3f7 100%)}
+.sf{position:absolute;color:#fff;font-family:'Noto Sans Symbols 2',M;text-shadow:0 0 6px rgba(120,170,230,.5)}
+.head{position:absolute;top:210px;left:0;right:0;text-align:center}
+.head img{width:120px;height:120px}
+.head div{font-weight:600;font-size:28px;color:#2b3f73;margin-top:10px}
+.wrap{position:absolute;left:80px;right:80px;top:440px;text-align:center}
+h1{font-weight:800;font-size:76px;line-height:1.12;text-transform:uppercase;
+ background:linear-gradient(90deg,#2a4fb5 0%,#5a5fd0 55%,#9b5bd4 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.y{background:#FFDE59;color:#1f3b8f;-webkit-text-fill-color:#1f3b8f;padding:0 14px;border-radius:14px;-webkit-box-decoration-break:clone}
+.pill{display:inline-block;background:#2453EE;color:#fff;font-weight:700;font-style:italic;font-size:40px;line-height:1.25;padding:22px 46px;border-radius:60px;box-shadow:0 10px 30px rgba(36,83,238,.25)}
+.script{font-family:C;font-weight:600;font-size:74px;color:#2a63d8;margin-top:26px;transform:rotate(-3deg)}
+.script:after{content:'';display:block;width:340px;height:6px;margin:4px auto 0;border-radius:4px;background:#1f2a44;transform:rotate(-2deg)}
+p{font-weight:600;font-size:42px;line-height:1.4;color:#2b3f73;margin-top:30px}
+p .hl{color:#2453EE;font-weight:800}
+.card{background:#fff;border-radius:34px;padding:30px 40px;margin-top:28px;text-align:left;box-shadow:0 14px 40px rgba(31,59,143,.12)}
+.card b{display:block;font-weight:800;font-size:50px;color:#2453EE}
+.card span{display:block;font-weight:600;font-size:36px;line-height:1.35;margin-top:6px;color:#2b3f73}
+ul{list-style:none;margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+li{background:#fff;border-radius:30px;padding:28px 20px;font-weight:700;font-size:38px;line-height:1.25;box-shadow:0 14px 40px rgba(31,59,143,.12)}
+li em{display:block;font-style:normal;font-size:70px;margin-bottom:8px}
+.tap{position:absolute;right:70px;bottom:250px;background:#2453EE;color:#fff;font-weight:700;font-style:italic;font-size:32px;padding:14px 34px;border-radius:40px}
 `;
 const S=[
-`<div class="wrap"><span class="tag">NEW YEAR IN KAZAKHSTAN</span>
-<h1>Did you know Kazakhstan celebrates New Year…</h1><div class="big">3 TIMES?</div></div>
-<div class="hint">Tap to find out 👉</div>`,
-`<div class="wrap" style="top:430px"><span class="tag">3 NEW YEARS 🎉</span>
-<div class="card"><b>January 1</b><span>The main New Year celebration 🎆</span></div>
+`<div class="wrap"><span class="pill">New Year in Kazakhstan 🎄</span>
+<h1 style="margin-top:56px">Did you know Kazakhstan celebrates New Year…</h1>
+<h1 style="font-size:130px;margin-top:20px"><span class="y">3 times?</span></h1></div>
+<div class="tap">Tap →</div>`,
+`<div class="wrap" style="top:430px"><span class="pill">3 New Years 🎉</span>
+<div class="card" style="margin-top:50px"><b>January 1</b><span>The main New Year celebration 🎆</span></div>
 <div class="card"><b>January 14</b><span>“Old New Year”, by the old calendar ❄️</span></div>
 <div class="card"><b>March 21–23</b><span>Nauryz, the traditional Kazakh New Year, on the spring equinox 🌷</span></div></div>`,
-`<div class="wrap"><span class="tag">MEET AYAZ ATA 🎅</span>
-<h1>Santa Claus here is called <span class="y">Ayaz Ata</span></h1>
-<p>“Grandfather Frost”. He comes with his granddaughter <span class="y">Akshakar</span>, the Snow Maiden ❄️</p></div>`,
-`<div class="wrap" style="top:560px"><span class="tag">FUN FACT 🎄</span>
-<h1>Here it’s a <span class="y">New Year tree</span>, not a Christmas tree!</h1>
-<p>Christmas is celebrated later, on <span class="y">January 7</span>, and it’s a public holiday in Kazakhstan.</p></div>`,
-`<div class="wrap"><span class="tag">NEW YEAR TABLE 🍽</span>
-<h1>What’s on the table in Kazakhstan?</h1>
-<ul><li>🥗 Olivier salad</li><li>🍊 Tangerines</li><li>🍖 Kazy &amp; beshbarmak</li><li>🥂 Champagne at midnight</li></ul></div>`,
-`<div class="wrap" style="text-align:center"><span class="tag">HAPPY NEW YEAR ✨</span>
-<h1>Spend your winter holidays in <span class="y">Almaty</span> with us 🏔</h1>
-<p>Book your winter trip via WhatsApp 📲</p></div>`
+`<div class="wrap"><span class="pill">Meet Ayaz Ata 🎅</span>
+<h1 style="margin-top:56px">Santa Claus here is called <span class="y">Ayaz Ata</span></h1>
+<p>“Grandfather Frost”. He comes with his granddaughter <span class="hl">Akshakar</span>, the Snow Maiden ❄️</p></div>`,
+`<div class="wrap" style="top:500px"><span class="pill">Fun fact 🎄</span>
+<h1 style="margin-top:56px">Here it’s a <span class="y">New Year tree</span>, not a Christmas tree!</h1>
+<p>Christmas is celebrated later, on <span class="hl">January&nbsp;7</span>, and it’s a public holiday in Kazakhstan.</p></div>`,
+`<div class="wrap"><span class="pill">New Year table 🍽</span>
+<h1 style="margin-top:50px">What’s on the table in Kazakhstan?</h1>
+<ul><li><em>🥗</em>Olivier salad</li><li><em>🍊</em>Tangerines</li><li><em>🍖</em>Kazy &amp; beshbarmak</li><li><em>🥂</em>Champagne at midnight</li></ul></div>`,
+`<div class="wrap"><span class="pill">Happy New Year ✨</span>
+<h1 style="margin-top:56px">Spend your winter holidays in <span class="y">Almaty</span> with us</h1>
+<div class="script">Book your winter trip!</div></div>`
 ];
 (async()=>{const b=await chromium.launch();const pg=await b.newPage({viewport:{width:1080,height:1920}});
-for(const [k,h] of S.entries()){await pg.setContent(`<html><head><style>${css}</style></head><body>${snow()}${mountains}${h}<div class="brand">KAZAKHSTAN VERY NICE</div></body></html>`);
+for(const [k,h] of S.entries()){await pg.setContent(`<html><head><style>${css}</style></head><body>${snow()}<div class="head"><img src="${logo}"><div>@kazakhstanverynice</div></div>${h}</body></html>`);
 await pg.evaluate(()=>document.fonts.ready);await pg.screenshot({path:path.join(out,`story_${k+1}.png`)});}
 await b.close();})();
