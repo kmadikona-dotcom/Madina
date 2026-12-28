@@ -13,8 +13,8 @@ const css=`
 @font-face{font-family:C;font-weight:600;src:url(${F('caveat-latin-600-normal.woff2')})}
 *{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;position:relative;overflow:hidden;font-family:M,'Noto Color Emoji';color:#1f3b8f;
- background:linear-gradient(180deg,#f7fbff 0%,#e6f1fc 45%,#cfe3f7 100%)}
-.sf{position:absolute;color:#fff;font-family:'Noto Sans Symbols 2',M;text-shadow:0 0 6px rgba(120,170,230,.5)}
+ background:linear-gradient(180deg,#bfe7fc 0%,#8fd3f5 50%,#62bdec 100%)}
+.sf{position:absolute;color:#fff;font-family:'Noto Sans Symbols 2',M;text-shadow:0 0 6px rgba(255,255,255,.6)}
 .head{position:absolute;top:210px;left:0;right:0;text-align:center}
 .head img{width:120px;height:120px}
 .head div{font-weight:600;font-size:28px;color:#2b3f73;margin-top:10px}
