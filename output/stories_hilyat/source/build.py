@@ -45,8 +45,7 @@ page("green",'''
  <div class=t style="font-size:40px;line-height:1.4;width:920px;margin-top:46px">Автор: <b>доктор Рехаб<br>Мухаммад Муфид Шакаки</b><br>Под руководством<br><b class=o>шейха Аймана Сувейда</b></div>
 ''',moon=True),
 page("cream",'''
- <div class=kick>Что внутри</div>
- <div class=h style="font-size:84px">Для глубокого <span class=o>понимания таджвида</span></div>
+ <div class=h style="font-size:88px">Что вы найдёте <span class=o>в этой книге?</span></div>
  <div class=lst>
   <div class=li>{CK}Подробное объяснение правил таджвида</div>
   <div class=li>{CK}Разбор тонкостей правильного чтения Корана</div>
