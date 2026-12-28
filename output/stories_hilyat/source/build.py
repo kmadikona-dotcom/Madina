@@ -30,13 +30,21 @@ page("green",'''
  <div class=t style="font-size:42px;line-height:1.35;margin-top:50px;color:#E4E9E8">Спасибо каждому, кто выбрал<br>«Хильят ат-тилява»</div>
 ''',moon=True),
 page("cream",'''
- <div class=kick>О книге</div>
- <div class=h style="font-size:96px">«Хильят <span class=o>ат-тилява»</span></div>
- <div class=t style="font-size:42px;margin-top:14px;color:#4F6F67">«Украшение чтения Корана»</div>
- <img src="c_spread.png" style="width:900px;margin-top:46px;filter:drop-shadow(0 22px 30px rgba(31,43,40,.22))">
- <div class=t style="font-size:40px;line-height:1.4;width:920px;margin-top:46px">Автор: <b>доктор Рехаб<br>Мухаммад Муфид Шакаки</b><br>Под руководством<br><b class=o>шейха Аймана Сувейда</b></div>
+ <div class=kick>Уже читаете эту книгу?</div>
+ <div class=h style="font-size:84px">Поделитесь <span class=o>своим отзывом</span></div>
+ <div class=t style="font-size:42px;line-height:1.45;width:900px;margin-top:34px">Напишите в окошке ниже, чем вам помогла «Хильят ат-тилява».</div>
+ <div class=t style="font-size:40px;line-height:1.45;width:900px;margin-top:26px;color:#4F6F67">Пусть и другие узнают, как эта книга помогает <b class=o>углубить знания</b> и <b class=o>украсить чтение Корана</b>, ин шаа Аллах.</div>
+ <svg width="90" height="110" viewBox="0 0 90 110" style="margin-top:40px"><path d="M45 6 V92 M14 64 L45 98 L76 64" stroke="#E8742F" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+ <div style="height:420px"></div>
 '''),
 page("green",'''
+ <div class=kick>О книге</div>
+ <div class=h style="font-size:96px">«Хильят <span class=o>ат-тилява»</span></div>
+ <div class=t style="font-size:42px;margin-top:14px;color:#E4E9E8">«Украшение чтения Корана»</div>
+ <img src="c_spread.png" style="width:900px;margin-top:46px;filter:drop-shadow(0 22px 30px rgba(31,43,40,.22))">
+ <div class=t style="font-size:40px;line-height:1.4;width:920px;margin-top:46px">Автор: <b>доктор Рехаб<br>Мухаммад Муфид Шакаки</b><br>Под руководством<br><b class=o>шейха Аймана Сувейда</b></div>
+''',moon=True),
+page("cream",'''
  <div class=kick>Что внутри</div>
  <div class=h style="font-size:84px">Для глубокого <span class=o>понимания таджвида</span></div>
  <div class=lst>
@@ -45,18 +53,18 @@ page("green",'''
   <div class=li>{CK}Углублённое изучение наук Корана</div>
   <div class=li>{CK}Ответы на более чем 80 вопросов о Коране</div>
  </div>
- <div class=t style="font-size:38px;line-height:1.4;margin-top:44px;color:#E4E9E8">Для преподавателей таджвида<br>и для учеников</div>
-'''.replace("{CK}",CK),moon=True),
-page("cream",'''
+ <div class=t style="font-size:38px;line-height:1.4;margin-top:44px;color:#4F6F67">Для преподавателей таджвида<br>и для учеников</div>
+'''.replace("{CK}",CK)),
+page("green",'''
  <div class=kick>Новый тираж</div>
  <div class=big style="font-size:250px">10</div>
  <div class=h style="font-size:110px;margin-top:-6px">января</div>
- <div class=t style="font-size:40px;margin-top:10px;color:#4F6F67">ин шаа Аллах</div>
+ <div class=t style="font-size:40px;margin-top:10px;color:#E4E9E8">ин шаа Аллах</div>
  <div class=h style="font-size:64px;margin-top:60px">Хотите получить книгу <span class=o>одними из первых?</span></div>
  <div class=t style="font-size:42px;line-height:1.4;margin-top:24px">Оформите предзаказ —<br><b>напишите нашему менеджеру</b></div>
  <svg width="90" height="110" viewBox="0 0 90 110" style="margin-top:34px"><path d="M45 6 V92 M14 64 L45 98 L76 64" stroke="#E8742F" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
  <div style="height:200px"></div>
-'''),
+''',moon=True),
 ]
 for i,h in enumerate(S,1): (D/f"s{i}.html").write_text(h)
 print(len(S))
