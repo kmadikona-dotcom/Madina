@@ -15,12 +15,13 @@ body{{width:1080px;height:1920px;background:#F7F3EC;font-family:Montserrat;posit
 .lg span{{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;letter-spacing:3px;color:#1F2B28}}
 .lg i{{width:26px;height:26px;border-radius:8px}}
 .cta{{position:absolute;top:1452px;left:72px;width:856px;display:flex;align-items:center;justify-content:center;gap:24px;text-align:left;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:58px;line-height:1.05;color:#1F2B28}}.cta small{{font-size:38px;color:#1F2B28}}
+.cta{{position:absolute;top:1488px;left:72px;width:856px;text-align:center;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:64px;color:#1F2B28;letter-spacing:1px}}
 .c{{position:absolute;width:{CW}px;height:{CH}px;background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(31,43,40,.05)}}
 .c span{{font-family:Amiri;font-weight:700;font-size:120px;color:#D3CDC1;direction:rtl;line-height:1;margin-top:6px}}
 </style></head><body><div class=badge>@global_tajweed ✓</div>
 <div class=h>Буква Ра:<br><span class=o>твёрдо</span> или <span class=g>мягко</span>?</div>
 <div class=lg><span><i style="background:#E8742F"></i>ТВЁРДО</span><span><i style="background:#4F6F67"></i>МЯГКО</span></div>
-{cells}</body></html>"""
+{cells}<div class=cta>Проверьте <span class=o>своё чтение</span></div></body></html>"""
 (D/"bg.html").write_text(bg)
 for k,(a,x,y,kind) in enumerate(ITEMS):
     col,fill,lab=("#E8742F","#FDEBDD","ТВЁРДО") if kind=="t" else ("#4F6F67","#E4EDE9","МЯГКО")

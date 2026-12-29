@@ -9,7 +9,6 @@ out[:len(v)]+=v
 def thump(d=0.22):
     n=int(d*SR);t=np.arange(n)/SR;f=70+180*np.exp(-t*35)
     s=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-t*18);s[:30]*=np.linspace(0,1,30);return s/np.abs(s).max()
-place(chime(1568,0.9),4.0,g=-27)
 place(whoosh(0.4,200,5000),E-0.05,g=-17)
 place(pop(700,330),E+0.3,g=-16)
 place(pop(620,300,0.09),E+0.75,g=-21)

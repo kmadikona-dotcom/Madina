@@ -35,7 +35,6 @@ for fi in frames:
     t=fi/30
     if t<E:
         fr=BG.copy()
-        if t>=4.0: blit(fr,EP['tease'],500,1525+12*(1-ss((t-4.0)/0.8)),ss((t-4.0)/0.8))
         k=max([i for i in range(8) if ST[i]-0.12<=t],default=-1)
         if k>=0:
             st=ST[k]-0.12
@@ -43,7 +42,7 @@ for fi in frames:
             x,y=IT[k]; blit(fr,ACT[k],x+CW/2,y+CH/2,min(1,(t-st)/0.12),1.0+0.08*eb((t-st)/0.3))
     else:
         if FREEZE is None:
-            tt=E-0.01; fr0=BG.copy(); blit(fr0,EP['tease'],500,1525); k=7; x,y=IT[k]; blit(fr0,CAP[CAPI[k]],520,1372); blit(fr0,ACT[k],x+CW/2,y+CH/2,1,1.0)
+            tt=E-0.01; fr0=BG.copy(); k=7; x,y=IT[k]; blit(fr0,CAP[CAPI[k]],520,1372); blit(fr0,ACT[k],x+CW/2,y+CH/2,1,1.0)
             FREEZE=fr0
         r=(t-E)/0.3; s=ss(r)
         fr=cv2.GaussianBlur(FREEZE,(0,0),0.5+22*s) if s>0.01 else FREEZE.copy()
