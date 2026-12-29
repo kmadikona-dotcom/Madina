@@ -93,18 +93,20 @@ page(1,"green","""
  <div class=h style="font-size:104px">Знаете ли вы<br><span class=o>арабские буквы?</span></div>
  <div style="font-family:Amiri;font-weight:700;font-size:110px;color:#F7F3EC;direction:rtl;margin-top:40px;letter-spacing:30px">ا ب ت ث</div>
  <div class=gap></div>""",True),
-page(2,"cream","""
- <div class=qmark>?</div>
- <div class=h style="font-size:82px">Хотели бы вы<br>начать читать Коран<br><span class=o>уже в этот Рамадан?</span></div>
- <div class=gap></div>"""),
+page(2,"cream",f"""
+ <div style="transform:scale(1.1);margin:0 0 50px">{GIFT.replace('height="160" rx="16" fill="#F7F3EC"','height="160" rx="16" fill="#4F6F67"').replace('<path d="M60 200l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#F7F3EC"/>','<path d="M60 200l6 13 13 6-13 6-6 13-6-13-13-6 13-6z" fill="#E8742F"/>')}</div>
+ <div class=bub style="gap:30px;margin-top:0">
+  <div>Для тех, кто <b class=o>ещё не знает</b> арабских букв</div>
+  <div>И для тех, кто когда-то изучал их, но по некоторым причинам <b class=o>забросил</b></div>
+ </div>
+ <div class=h style="font-size:92px;margin-top:70px">У нас для вас<br><span class=o>особенная новость!</span></div>"""),
 page(3,"green",f"""
- <div style="transform:scale(.6);margin:-70px 0 -70px">{GIFT}</div>
- <div class=kick style="color:#F28A4A;font-size:36px">Тогда у нас для вас<br>особенная новость!</div>
- <div class=t style="color:#D3DBD9;margin-top:6px">В честь наступления Рамадана<br><b style="color:#fff">Global Tajweed</b> дарит</div>
- <div class=big style="font-size:230px;margin-top:0">100</div>
+ <div class=kick style="color:#F28A4A;font-size:40px">Подарок к Рамадану</div>
+ <div class=t style="color:#D3DBD9;margin-top:0">В честь наступления Рамадана<br><b style="color:#fff">Global Tajweed</b> дарит</div>
+ <div class=big style="font-size:300px;margin-top:10px">100</div>
  <div class=h style="font-size:72px;margin-top:20px">подарочных доступов<br>к онлайн-курсу <span class=o>«АлифБа»</span></div>
  <div class=t style="margin-top:26px;color:#D3DBD9">для изучения Корана с нуля</div>
- <div class=card style="margin-top:34px;display:flex;align-items:center;gap:30px;background:#F7F3EC;color:#1F2B28;font-size:40px">
+ <div class=card style="margin-top:50px;display:flex;align-items:center;gap:30px;background:#F7F3EC;color:#1F2B28;font-size:40px">
   <div style="flex:none;width:170px;border-radius:22px;overflow:hidden;text-align:center;background:#fff"><div style="background:#E8742F;color:#fff;font-weight:800;font-size:22px;letter-spacing:3px;padding:8px 0">ДОСТУП</div><div style="font-family:Oswald;font-size:90px;line-height:1.1;color:#1F2B28">7</div><div style="font-weight:800;font-size:22px;letter-spacing:3px;padding-bottom:10px">ДНЕЙ</div></div>
   <div>Каждая участница получит <b class=o style="white-space:nowrap">7 дней доступа</b> к обучению</div></div>""",True),
 page(4,"cream","""
