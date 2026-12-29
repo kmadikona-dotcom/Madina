@@ -53,14 +53,14 @@ GIFT='''<svg width="440" height="330" viewBox="0 0 440 330">
 CHK='<svg width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#F28A4A"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S=[
 page(1,"green","""
- <div class=kick style="color:#F28A4A">В преддверии Рамадана</div>
- <div class=t style="font-size:40px;color:#D3DBD9">Global Tajweed дарит</div>
+ <div class=h style="font-size:62px;color:#fff">В преддверии <span class=o>Рамадана</span></div>
+ <div class=t style="font-size:40px;margin-top:14px;color:#D3DBD9"><b style="color:#fff">Global Tajweed</b> дарит</div>
  <div class=big style="font-size:300px;margin-top:10px">100</div>
- <div class=h style="font-size:74px">мест на онлайн-курсе<br><span class=o>«АлифБа»</span></div>
+ <div class=h style="font-size:74px">мест на онлайн-курс<br><span class=o>«АлифБа»</span></div>
  <div class=t style="font-size:36px;margin-top:22px;color:#D3DBD9">для тех, кто хочет изучать Коран с нуля</div>
  <div class=card style="margin-top:40px;display:flex;align-items:center;gap:28px;background:#F7F3EC;color:#1F2B28">
   <div style="flex:none;width:150px;border-radius:20px;overflow:hidden;text-align:center;background:#fff"><div style="background:#E8742F;color:#fff;font-weight:800;font-size:20px;letter-spacing:3px;padding:6px 0">ДОСТУП</div><div style="font-family:Oswald;font-size:76px;line-height:1.1;color:#1F2B28">7</div><div style="font-weight:800;font-size:20px;letter-spacing:3px;padding-bottom:8px">ДНЕЙ</div></div>
-  <div>Каждая участница получит <b>бесплатный доступ</b> к обучению <b class=o>на 7 дней!</b></div></div>""",True),
+  <div>Каждая участница получит <b>доступ</b> к обучению <b class=o>на 7 дней!</b></div></div>""",True),
 page(2,"cream","""
  <div class=kick>Что вас ждёт?</div>
  <div class=h style="font-size:76px">За время обучения <span class=o>вы</span></div>
