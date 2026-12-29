@@ -7,14 +7,14 @@ BG=cv2.imread(D+"bg.png").astype(np.float32)
 rd=lambda f: cv2.imread(D+f,cv2.IMREAD_UNCHANGED).astype(np.float32)
 ACT=[rd(f"act{k}.png") for k in range(8)]
 CAP=[None]+[rd(f"cap{k}.png") for k in range(1,g["NC"])]
-J=json.load(open(D+"tl.json")); ST=J["starts"]; E=J["dur"]-0.55; DUR=E+10.6
-EP={n:rd(f"e_{n}.png") for n in ["h1","l2","l4","st","h2","s1","s2","prof0","prof1"]}
+J=json.load(open(D+"tl.json")); ST=J["starts"]; E=J["dur"]-0.55; DUR=E+9.0
+EP={n:rd(f"e_{n}.png") for n in ["h1","l2","l4","st","h2","s1","s2","prof0","prof1","tease"]}
 NUM={n:rd(f"e_n{n}.png") for n in list(range(0,100,5))+[100]}
 BTN=[rd(f"e_b{k}.png") for k in range(7)]
-P1=[("h1",0.25,370),("l2",0.7,598),("num",1.1,790),("l4",1.85,985),("st",2.45,1190)]
-P2=[("h2",5.0,330),("s1",5.35,560),("prof",5.7,765),("s2",7.0,965)]
-TAP=6.45
-BT=7.4; TY=[7.6+0.14*k for k in range(6)]
+P1=[("h1",0.25,470),("l2",0.7,690),("num",1.1,880),("l4",1.85,1075)]
+P2=[("h2",3.45,330),("s1",3.8,560),("prof",4.15,765),("s2",5.45,965)]
+TAP=4.9
+BT=5.85; TY=[6.05+0.14*k for k in range(6)]
 FREEZE=None
 CAPI=[7,8,9,2,3,4,5,6]
 def blit(fr,sp,cx,cy,a=1.0,sc=1.0):
@@ -35,6 +35,7 @@ for fi in frames:
     t=fi/30
     if t<E:
         fr=BG.copy()
+        if t>=4.0: blit(fr,EP['tease'],500,1525+12*(1-ss((t-4.0)/0.8)),ss((t-4.0)/0.8))
         k=max([i for i in range(8) if ST[i]-0.12<=t],default=-1)
         if k>=0:
             st=ST[k]-0.12
@@ -42,13 +43,13 @@ for fi in frames:
             x,y=IT[k]; blit(fr,ACT[k],x+CW/2,y+CH/2,min(1,(t-st)/0.12),1.0+0.08*eb((t-st)/0.3))
     else:
         if FREEZE is None:
-            tt=E-0.01; fr0=BG.copy(); k=7; x,y=IT[k]; blit(fr0,CAP[CAPI[k]],520,1372); blit(fr0,ACT[k],x+CW/2,y+CH/2,1,1.0)
+            tt=E-0.01; fr0=BG.copy(); blit(fr0,EP['tease'],500,1525); k=7; x,y=IT[k]; blit(fr0,CAP[CAPI[k]],520,1372); blit(fr0,ACT[k],x+CW/2,y+CH/2,1,1.0)
             FREEZE=fr0
         r=(t-E)/0.3; s=ss(r)
         fr=cv2.GaussianBlur(FREEZE,(0,0),0.5+22*s) if s>0.01 else FREEZE.copy()
         fr=fr*(1-0.88*s)+np.array([236,243,247],np.float32)*0.88*s
         u=t-E
-        out1=ss((u-4.7)/0.28)
+        out1=ss((u-3.15)/0.25)
         for n,t0,cy in P1:
             if u<t0: continue
             x=(u-t0)
@@ -69,5 +70,10 @@ for fi in frames:
             blit(fr,BTN[k],540,1170,min(1,x/0.15),sc)
     o=np.clip(fr,0,255).astype(np.uint8)
     if TEST: cv2.imwrite(D+f"t_{t:.1f}.png",o)
-    else: enc.stdin.write(o.tobytes())
-if enc: enc.stdin.close(); enc.wait(); print("done")
+    else:
+        try: enc.stdin.write(o.tobytes())
+        except BrokenPipeError: break
+if enc:
+    try: enc.stdin.close()
+    except BrokenPipeError: pass
+    enc.wait(); print("done")
