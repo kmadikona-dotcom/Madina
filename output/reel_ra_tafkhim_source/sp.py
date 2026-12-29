@@ -28,15 +28,9 @@ body{{background:transparent}}#c{{margin:30px;width:{CW}px;height:{CH}px;backgro
 #c span{{font-family:Amiri;font-weight:700;font-size:128px;color:#1F2B28;direction:rtl;line-height:1;margin-top:-8px}}
 #c em{{position:absolute;bottom:-20px;font-style:normal;background:{col};color:#fff;font-family:Montserrat;font-weight:800;font-size:22px;letter-spacing:3px;padding:7px 18px;border-radius:20px}}
 </style></head><body><div id=c><span>{a}</span><em>{lab}</em></div></body></html>""")
-CAPS=["Слушайте и <b class=o>повторяйте</b>",
-"Краткая гласная&nbsp;—<br><b class=o>не удлиняем</b>",
-"Ра с сукуном после фатхи&nbsp;—<br>читаем <b class=o>твёрдо</b>",
-"Ра с сукуном после касры&nbsp;—<br>читаем <b class=g>мягко</b>",
-"Ра с сукуном после даммы&nbsp;—<br>читаем <b class=o>твёрдо</b>",
-"Ра с даммой и Ра с сукуном<br>после даммы — <b class=o>обе твёрдо</b>",
-"Ра с касрой и Ра с сукуном<br>после касры — <b class=g>обе мягко</b>"]
+CAPS=["","<b class=o>Ра</b> · <b class=g>Ри</b> · <b class=o>Ру</b>","<b class=o>Ар</b>","<b class=g>Ир</b>","<b class=o>Ур</b>","<b class=o>Рур</b>","<b class=g>Рир</b>","<b class=o>Ра</b>","<b class=g>Ри</b>","<b class=o>Ру</b>"]
 for k,c in enumerate(CAPS):
     (D/f"cap{k}.html").write_text(f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{FONT}
-body{{background:transparent}}#c{{margin:24px;width:720px;background:#fff;border-radius:30px;padding:30px 30px;text-align:center;font-family:Montserrat;font-weight:700;font-size:40px;line-height:1.3;color:#1F2B28;box-shadow:0 12px 30px rgba(31,43,40,.08)}}
+body{{background:transparent}}#c{{margin:24px;min-width:300px;display:inline-block;background:#fff;border-radius:30px;padding:18px 60px;text-align:center;font-family:Oswald;font-weight:700;font-size:96px;line-height:1.15;letter-spacing:2px;color:#1F2B28;box-shadow:0 12px 30px rgba(31,43,40,.08)}}
 .o{{color:#E8742F}}.g{{color:#4F6F67}}b{{font-weight:800}}</style></head><body><div id=c>{c}</div></body></html>""")
 json.dump({"items":[[x,y] for a,x,y,k in ITEMS],"CW":CW,"CH":CH,"NC":len(CAPS)},open(D/"geo.json","w"))

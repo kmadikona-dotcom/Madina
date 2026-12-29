@@ -6,8 +6,8 @@ g=json.load(open(D+"geo.json")); IT=g["items"]; CW,CH=g["CW"],g["CH"]
 BG=cv2.imread(D+"bg.png").astype(np.float32)
 rd=lambda f: cv2.imread(D+f,cv2.IMREAD_UNCHANGED).astype(np.float32)
 ACT=[rd(f"act{k}.png") for k in range(8)]
-CAP=[rd(f"cap{k}.png") for k in range(g["NC"])]
-TL=[(0,[],0),(1.6,[0],0),(6.5,[1],0),(13.8,[2],0),(22.0,[0,1,2],1),(31.8,[0],1),(32.4,[1],1),(33.4,[2],1),(34.1,[0,1,2],1),(36.1,[0],1),(36.7,[1],1),(37.3,[2],1),(39.7,[3],2),(51.0,[4],3),(64.2,[5],4),(77.0,[6],5),(95.8,[7],6),(999,[],6)]
+CAP=[None]+[rd(f"cap{k}.png") for k in range(1,g["NC"])]
+TL=[(0,[],0),(1.6,[0],7),(6.5,[1],8),(13.8,[2],9),(22.0,[0,1,2],1),(31.8,[0],7),(32.4,[1],8),(33.4,[2],9),(34.1,[0,1,2],1),(36.1,[0],7),(36.7,[1],8),(37.3,[2],9),(39.7,[3],2),(51.0,[4],3),(64.2,[5],4),(77.0,[6],5),(95.8,[7],6),(999,[],6)]
 DUR=108.55
 def blit(fr,sp,cx,cy,a=1.0,sc=1.0):
     if a<=0.001: return
@@ -28,7 +28,7 @@ for fi in frames:
     seg=max(i for i in range(len(TL)) if TL[i][0]<=t); st,act,cap=TL[seg]
     # caption: find when caption index started
     cs=max(TL[i][0] for i in range(len(TL)) if TL[i][2]==cap and TL[i][0]<=t and (i==0 or TL[i-1][2]!=cap))
-    blit(fr,CAP[cap],520,1410+14*(1-ss((t-cs)/0.3)),min(1,(t-cs)/0.2) if cs>0 else 1,0.92+0.08*eb((t-cs)/0.4) if cs>0 else 1)
+    if cap: blit(fr,CAP[cap],520,1410+14*(1-ss((t-cs)/0.3)),min(1,(t-cs)/0.2) if cs>0 else 1,0.92+0.08*eb((t-cs)/0.4) if cs>0 else 1)
     for k in act:
         x,y=IT[k]; e=(t-st)/0.3
         blit(fr,ACT[k],x+CW/2,y+CH/2,min(1,(t-st)/0.12),1.0+0.08*eb(e))
