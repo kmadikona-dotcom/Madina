@@ -84,7 +84,6 @@ page(4,"cream","""
   <div class=tile><div class=ex><i>كَتَبَ</i></div><p>Научитесь читать первые слоги и слова</p></div>
  </div>"""),
 page(5,"green",f"""
- <div class=kick style="color:#F28A4A">Для кого этот курс?</div>
  <div class=h style="font-size:84px">Для вас, <span class=o>если вы</span></div>
  <div class=chk>
   <div>{CHK}Ещё не знаете арабских букв</div>
