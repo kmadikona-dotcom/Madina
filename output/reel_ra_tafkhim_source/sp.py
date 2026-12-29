@@ -14,13 +14,13 @@ body{{width:1080px;height:1920px;background:#F7F3EC;font-family:Montserrat;posit
 .lg{{position:absolute;top:470px;left:0;right:0;display:flex;justify-content:center;gap:22px}}
 .lg span{{display:flex;align-items:center;gap:12px;font-weight:800;font-size:26px;letter-spacing:3px;color:#1F2B28}}
 .lg i{{width:26px;height:26px;border-radius:8px}}
-.cta{{position:absolute;top:1488px;left:72px;width:900px;text-align:center;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:64px;color:#1F2B28;letter-spacing:1px}}
+.cta{{position:absolute;top:1452px;left:72px;width:856px;display:flex;align-items:center;justify-content:center;gap:24px;text-align:left;font-family:Oswald;font-weight:700;text-transform:uppercase;font-size:58px;line-height:1.05;color:#1F2B28}}.cta small{{font-size:38px;color:#1F2B28}}
 .c{{position:absolute;width:{CW}px;height:{CH}px;background:#fff;border-radius:30px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(31,43,40,.05)}}
 .c span{{font-family:Amiri;font-weight:700;font-size:120px;color:#D3CDC1;direction:rtl;line-height:1;margin-top:6px}}
 </style></head><body><div class=badge>@global_tajweed ✓</div>
 <div class=h>Буква Ра:<br><span class=o>твёрдо</span> или <span class=g>мягко</span>?</div>
 <div class=lg><span><i style="background:#E8742F"></i>ТВЁРДО</span><span><i style="background:#4F6F67"></i>МЯГКО</span></div>
-{cells}<div class=cta>Проверьте <span class=o>своё чтение</span></div></body></html>"""
+{cells}<div class=cta><svg width="96" height="96" viewBox="0 0 64 64"><rect x="8" y="26" width="48" height="32" rx="5" fill="#4F6F67"/><rect x="5" y="18" width="54" height="12" rx="4" fill="#E8742F"/><rect x="29" y="18" width="6" height="40" fill="#F7F3EC"/><path d="M32 18c-4-10-16-12-16-4 0 4 8 4 16 4zm0 0c4-10 16-12 16-4 0 4-8 4-16 4z" fill="none" stroke="#E8742F" stroke-width="4"/></svg><div><small>Досмотрите до конца —</small><br><span class=o>вас ждёт подарок</span></div></div></body></html>"""
 (D/"bg.html").write_text(bg)
 for k,(a,x,y,kind) in enumerate(ITEMS):
     col,fill,lab=("#E8742F","#FDEBDD","ТВЁРДО") if kind=="t" else ("#4F6F67","#E4EDE9","МЯГКО")
