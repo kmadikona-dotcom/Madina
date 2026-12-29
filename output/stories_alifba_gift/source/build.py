@@ -142,7 +142,7 @@ page(7,"green","""
  <div class=t style="color:#D3DBD9">Начните свой путь к Корану<br><b style="color:#F28A4A">уже сегодня!</b></div>""",True),
 page(8,"cream","""
  <div class=pl><svg width="110" height="110" viewBox="0 0 64 64"><path d="M6 30L58 8 46 56 32 38z" fill="#fff"/><path d="M32 38L58 8 24 34z" fill="#F7D9C6"/><path d="M24 34l8 4-6 12z" fill="#fff"/></svg></div>
- <div class=h style="font-size:72px;line-height:1.18">Хотите стать причиной<br>приближения<br><span class=o>вашего ближнего к Корану?</span></div>
+ <div class=h style="font-size:72px;line-height:1.18">Хотите стать причиной<br>приближения<br><span class=o>вашего ближнего<br>к Корану?</span></div>
  <div class=card style="margin-top:64px;text-align:center;font-size:42px">Тогда отправьте <b style="color:#F28A4A">предыдущую сторис</b> своему брату или сестре по вере</div>"""),
 ]
 for i,h in enumerate(S,1): (D/f"c{i}.html").write_text(h,encoding="utf-8")
