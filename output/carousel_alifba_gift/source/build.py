@@ -28,8 +28,18 @@ CSS+="""
 .steps{display:flex;flex-direction:column;gap:18px;width:900px;margin-top:34px}
 .steps div{display:flex;align-items:center;gap:24px;background:#4F6F67;color:#fff;border-radius:26px;padding:22px 30px;text-align:left;font-weight:800;font-size:36px}
 .steps em{flex:none;font-style:normal;width:66px;height:66px;border-radius:50%;background:#F28A4A;font-family:Oswald;font-size:40px;display:flex;align-items:center;justify-content:center}
+
+.rv{position:relative;width:900px;margin-top:36px;background:#fff;border-radius:40px;padding:70px 56px 44px;text-align:left;box-shadow:0 16px 40px rgba(31,43,40,.09);color:#1F2B28}
+.green .rv{background:#F7F3EC}
+.rv .q{position:absolute;top:-58px;left:50px;font-family:Lora;font-size:200px;line-height:1;color:#E8742F}
+.rv p{font-weight:600;font-size:34px;line-height:1.45;margin:0 0 18px}
+.rv p.hl{font-family:Lora;font-style:italic;font-weight:600;font-size:44px;line-height:1.3;color:#E8742F}
+.who{display:flex;align-items:center;gap:22px;margin-top:30px;padding-top:26px;border-top:2px solid #E7E1D6}
+.who .av{width:84px;height:84px;border-radius:50%;background:#4F6F67;color:#fff;font-family:Oswald;font-size:44px;display:flex;align-items:center;justify-content:center}
+.who b{display:block;font-weight:800;font-size:36px}
+.who span{font-weight:600;font-size:24px;color:#65817A}
 """
-N=4
+N=7
 def page(i,theme,body,moon=False):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
@@ -78,7 +88,19 @@ page(3,"green",f"""
   <div>{CHK}Хотите освоить чтение Корана с самого начала</div>
  </div>
  <div class=note>Начать можно <b>с любого уровня</b> — даже если сейчас вы совершенно не знакомы с арабским алфавитом.</div>""",True),
-page(4,"cream","""
+page(4,"cream",f"""
+ <div class=kick >Отзывы наших учениц</div>
+ <div class=rv><div class=q>“</div><p>Спасибо за такой урок!</p><p class=hl>Я впервые произнесла первую букву и познакомилась с ней</p><p>и поняла, что они бывают разные. Произносила во время урока постоянно — у меня даже челюсть чуть болела :)</p><p>Звуки выходили разные, хотя я думала, что чётко поняла, как правильно произносить. В итоге поняла. Рахмет, устаза!</p>
+  <div class=who><div class=av>Г</div><div><b>Гаухар</b><span>ученица курса «АлифБа»</span></div></div></div>""",False),
+page(5,"green",f"""
+ <div class=kick style="color:#F28A4A">Отзывы наших учениц</div>
+ <div class=rv><div class=q>“</div><p>Устаза, джазакиЛлаху хайран вам!</p><p class=hl>Очень доступно и понятно всё объясняете.</p><p>Пусть Аллах примет все ваши дуа. Я прям рада и благодарна Аллаху, что Он дал мне такую возможность — научиться нескольким буквам. ДжазакиЛлаху хайран!</p>
+  <div class=who><div class=av>К</div><div><b>Кымбат</b><span>ученица курса «АлифБа»</span></div></div></div>""",True),
+page(6,"cream",f"""
+ <div class=kick >Отзывы наших учениц</div>
+ <div class=rv><div class=q>“</div><p>Да, у меня слёзы радости! Я так мечтала делать правильный намаз и уметь читать Коран, но самостоятельно я допускаю ошибки.</p><p>ИншаАллах, с вами я преодолею страх и приобрету знания.</p><p class=hl>Я с мурашками после прочтения и со слезами радости.</p><p>Спасибо вам большое за такую возможность!</p>
+  <div class=who><div class=av>О</div><div><b>Оксана</b><span>ученица курса «АлифБа»</span></div></div></div>""",False),
+page(7,"cream","""
  <div class=stats><div><b>100</b><span>мест</span></div><div><b>7</b><span>дней доступа</span></div><div><b>1</b><span>шаг к Корану</span></div></div>
  <div class=h style="font-size:66px;margin-top:44px">Чтобы получить<br><span class=o>доступ к курсу</span></div>
  <div class=steps><div><em>1</em>Подпишитесь на страницу</div><div><em>2</em>Напишите в комментариях слово</div></div>
