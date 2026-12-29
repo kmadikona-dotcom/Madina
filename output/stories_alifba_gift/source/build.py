@@ -59,8 +59,13 @@ body{width:1080px;height:1920px}
 .rv3 .nm i{width:60px;height:60px;border-radius:50%;background:#4F6F67;color:#fff;font-style:normal;font-family:Oswald;font-size:32px;display:flex;align-items:center;justify-content:center}
 .stats span{color:#1F2B28}
 .rv3 .nm span{font-weight:600;font-size:24px;color:#65817A}
+
+.qmark{font-family:Oswald;font-weight:700;font-size:150px;line-height:1;color:#F28A4A;margin-bottom:20px}
+.cream .qmark{color:#E8742F}
+.gap{height:560px}
+.pl{display:flex;align-items:center;justify-content:center;width:200px;height:200px;border-radius:50%;background:#E8742F;margin-bottom:46px}
 """
-N=7
+N=8
 def page(i,theme,body,moon=False):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
@@ -83,28 +88,25 @@ GIFT='''<svg width="440" height="330" viewBox="0 0 440 330">
 </svg>'''
 CHK='<svg width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#F28A4A"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S=[
-page(1,"green",f"""
- <div class=kick style="color:#F28A4A">Подарок к Рамадану</div>
- <div style="transform:scale(1.25);margin:40px 0 50px">{GIFT}</div>
- <div class=h style="font-size:96px">Дарим <span class=big style="font-size:200px;vertical-align:-20px">100</span><br>подписчикам</div>
- <div class=chip style="margin-top:34px;font-size:64px">наш курс «АЛИФБА»</div>
- <div class=t style="margin-top:50px;color:#D3DBD9">Начните этот Рамадан<br><b style="color:#fff">с Кораном!</b></div>""",True),
+page(1,"green","""
+ <div class=qmark>?</div>
+ <div class=h style="font-size:82px">Хотели бы вы<br>начать читать Коран<br><span class=o>уже в этот Рамадан?</span></div>
+ <div class=gap></div>""",True),
 page(2,"cream","""
- <div class=h style="font-size:100px">Знакомо<br><span class=o>это чувство?</span></div>
- <div class=bub style="gap:30px;margin-top:60px">
-  <div>Давно хотели научиться читать Коран, но не знали, с чего начать?</div>
-  <div>Не знаете арабских букв или пока не умеете соединять их в слова?</div>
- </div>
- <div class=news style="margin-top:70px;font-size:40px;white-space:nowrap"><svg width="50" height="50" viewBox="0 0 64 64"><path d="M32 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="#F28A4A"/></svg>У нас для вас особенная новость!</div>"""),
-page(3,"green","""
- <div class=kick style="color:#F28A4A;font-size:40px">В преддверии Рамадана</div>
- <div class=t style="color:#D3DBD9">Global Tajweed дарит</div>
- <div class=big style="font-size:330px;margin-top:0">100</div>
- <div class=h style="font-size:80px;margin-top:36px">мест на онлайн-курс<br><span class=o>«АлифБа»</span></div>
- <div class=t style="margin-top:30px;color:#D3DBD9">для тех, кто хочет изучать<br>Коран с нуля</div>
- <div class=card style="margin-top:50px;display:flex;align-items:center;gap:30px;background:#F7F3EC;color:#1F2B28;font-size:40px">
+ <div class=qmark>?</div>
+ <div class=h style="font-size:104px">А знаете ли вы<br><span class=o>арабские буквы?</span></div>
+ <div style="font-family:Amiri;font-weight:700;font-size:110px;color:#4F6F67;direction:rtl;margin-top:40px;letter-spacing:30px">ا ب ت ث</div>
+ <div class=gap></div>"""),
+page(3,"green",f"""
+ <div style="transform:scale(.6);margin:-70px 0 -70px">{GIFT}</div>
+ <div class=kick style="color:#F28A4A;font-size:36px">Тогда у нас для вас<br>особенная новость!</div>
+ <div class=t style="color:#D3DBD9;margin-top:6px">В честь наступления Рамадана<br><b style="color:#fff">Global Tajweed</b> дарит</div>
+ <div class=big style="font-size:230px;margin-top:0">100</div>
+ <div class=h style="font-size:72px;margin-top:20px">подарочных доступов<br>к онлайн-курсу <span class=o>«АлифБа»</span></div>
+ <div class=t style="margin-top:26px;color:#D3DBD9">для изучения Корана с нуля</div>
+ <div class=card style="margin-top:34px;display:flex;align-items:center;gap:30px;background:#F7F3EC;color:#1F2B28;font-size:40px">
   <div style="flex:none;width:170px;border-radius:22px;overflow:hidden;text-align:center;background:#fff"><div style="background:#E8742F;color:#fff;font-weight:800;font-size:22px;letter-spacing:3px;padding:8px 0">ДОСТУП</div><div style="font-family:Oswald;font-size:90px;line-height:1.1;color:#1F2B28">7</div><div style="font-weight:800;font-size:22px;letter-spacing:3px;padding-bottom:10px">ДНЕЙ</div></div>
-  <div>Каждая участница получит <b>доступ</b> к обучению <b class=o style="white-space:nowrap">на 7 дней!</b></div></div>""",True),
+  <div>Каждая участница получит <b class=o style="white-space:nowrap">7 дней доступа</b> к обучению</div></div>""",True),
 page(4,"cream","""
  <div class=kick>Что вас ждёт?</div>
  <div class=h style="font-size:90px">За время обучения<br><span class=o>вы</span></div>
@@ -115,26 +117,31 @@ page(4,"cream","""
   <div class=tile><div class=ex><i>كَتَبَ</i></div><p>Научитесь читать первые слоги и слова</p></div>
  </div>"""),
 page(5,"green",f"""
- <div class=h style="font-size:104px">Для вас,<br><span class=o>если вы</span></div>
+ <div class=h style="font-size:82px">Курс подойдёт вам,<br><span class=o>если вы</span></div>
  <div class=chk style="margin-top:56px;gap:26px">
   <div>{CHK}Ещё не знаете арабских букв</div>
   <div>{CHK}Хотите научиться правильно их произносить</div>
   <div>{CHK}Хотите освоить чтение Корана с самого начала</div>
  </div>
- <div class=note style="margin-top:44px">Начать можно <b>с любого уровня</b> — даже если сейчас вы совершенно не знакомы с арабским алфавитом.</div>""",True),
+ <div class=note style="margin-top:44px">Неважно, знакомы ли вы уже с арабским алфавитом или начинаете с нуля. <b>Главное — ваше желание учиться!</b></div>""",True),
 page(6,"cream","""
- <div class=kick>Отзывы наших учениц</div>
- <div class=h style="font-size:84px">Первые буквы —<br><span class=o>первые эмоции</span></div>
- <div class=rv3>
+ <div class=h style="font-size:74px">Первые шаги к Корану<br><span class=o>могут быть проще,<br>чем кажется</span></div>
+ <div class=t style="font-size:36px;margin-top:22px;color:#65817A">Чем делятся наши ученицы после обучения:</div>
+ <div class=rv3 style="margin-top:44px">
   <div><div class=q>“</div><p>Я <b>впервые произнесла первую букву</b> и познакомилась с ней. Рахмет, устаза!</p><div class=nm><i>Г</i><div>Гаухар<br><span>ученица курса «АлифБа»</span></div></div></div>
   <div><div class=q>“</div><p><b>Очень доступно и понятно</b> всё объясняете. Благодарна Аллаху за такую возможность!</p><div class=nm><i>К</i><div>Кымбат<br><span>ученица курса «АлифБа»</span></div></div></div>
   <div><div class=q>“</div><p>Я <b>с мурашками</b> после прочтения <b>и со слезами радости.</b> Спасибо за такую возможность!</p><div class=nm><i>О</i><div>Оксана<br><span>ученица курса «АлифБа»</span></div></div></div>
  </div>"""),
 page(7,"green","""
- <div class=stats style="margin-top:0"><div><b>100</b><span>мест</span></div><div><b>7</b><span>дней доступа</span></div><div><b>1</b><span>шаг к Корану</span></div></div>
+ <div class=stats style="margin-top:0"><div><b>100</b><span>подарочных мест</span></div><div><b>7</b><span>дней доступа</span></div><div><b>1</b><span>шаг к Корану</span></div></div>
  <div class=h style="font-size:84px;margin-top:60px">Чтобы получить<br><span class=o>доступ к курсу</span></div>
- <div class=steps style="margin-top:44px;gap:22px"><div style="background:#65817A;font-size:42px"><em>1</em>Подпишитесь на страницу</div><div style="background:#65817A;font-size:42px"><em>2</em>Переходите по ссылке</div></div>
+ <div class=steps style="margin-top:44px;gap:22px"><div style="background:#65817A;font-size:40px"><em>1</em>Подпишитесь на нашу страницу</div><div style="background:#65817A;font-size:40px"><em>2</em>Переходите по ссылке и оставляйте заявку</div></div>
  <div style="height:230px"></div>
- <div class=t style="color:#D3DBD9">Встретьте этот Рамадан <b style="color:#F28A4A">с Кораном!</b></div>""",True),
+ <div class=t style="color:#D3DBD9">Начните свой путь к Корану<br><b style="color:#F28A4A">уже сегодня!</b></div>""",True),
+page(8,"cream","""
+ <div class=pl><svg width="110" height="110" viewBox="0 0 64 64"><path d="M6 30L58 8 46 56 32 38z" fill="#fff"/><path d="M32 38L58 8 24 34z" fill="#F7D9C6"/><path d="M24 34l8 4-6 12z" fill="#fff"/></svg></div>
+ <div class=h style="font-size:84px">Знаете того, кто давно хочет<br><span class=o>научиться читать Коран?</span></div>
+ <div class=t style="margin-top:40px">Поделитесь этой возможностью<br>с близкими</div>
+ <div class=card style="margin-top:56px;text-align:center;font-size:40px">Возможно, именно <b style="color:#F28A4A">ваш репост</b> станет для кого-то первым шагом навстречу Корану!</div>"""),
 ]
 for i,h in enumerate(S,1): (D/f"c{i}.html").write_text(h,encoding="utf-8")
