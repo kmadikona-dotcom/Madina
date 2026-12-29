@@ -90,12 +90,12 @@ CHK='<svg width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="
 S=[
 page(1,"green","""
  <div class=qmark>?</div>
- <div class=h style="font-size:82px">Хотели бы вы<br>начать читать Коран<br><span class=o>уже в этот Рамадан?</span></div>
+ <div class=h style="font-size:104px">А знаете ли вы<br><span class=o>арабские буквы?</span></div>
+ <div style="font-family:Amiri;font-weight:700;font-size:110px;color:#F7F3EC;direction:rtl;margin-top:40px;letter-spacing:30px">ا ب ت ث</div>
  <div class=gap></div>""",True),
 page(2,"cream","""
  <div class=qmark>?</div>
- <div class=h style="font-size:104px">А знаете ли вы<br><span class=o>арабские буквы?</span></div>
- <div style="font-family:Amiri;font-weight:700;font-size:110px;color:#4F6F67;direction:rtl;margin-top:40px;letter-spacing:30px">ا ب ت ث</div>
+ <div class=h style="font-size:82px">Хотели бы вы<br>начать читать Коран<br><span class=o>уже в этот Рамадан?</span></div>
  <div class=gap></div>"""),
 page(3,"green",f"""
  <div style="transform:scale(.6);margin:-70px 0 -70px">{GIFT}</div>
