@@ -29,7 +29,7 @@ CSS+="""
 .steps div{display:flex;align-items:center;gap:24px;background:#4F6F67;color:#fff;border-radius:26px;padding:22px 30px;text-align:left;font-weight:800;font-size:36px}
 .steps em{flex:none;font-style:normal;width:66px;height:66px;border-radius:50%;background:#F28A4A;font-family:Oswald;font-size:40px;display:flex;align-items:center;justify-content:center}
 """
-N=6
+N=4
 def page(i,theme,body,moon=False):
     dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
@@ -52,20 +52,7 @@ GIFT='''<svg width="440" height="330" viewBox="0 0 440 330">
 </svg>'''
 CHK='<svg width="58" height="58" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#F28A4A"/><path d="M19 33l9 9 17-19" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 S=[
-page(1,"green",f"""
- <div class=kick style="color:#F28A4A;font-size:30px">Подарок к Рамадану</div>
- {GIFT}
- <div class=h style="font-size:74px;margin-top:20px">Дарим <span class=big style="font-size:150px;vertical-align:-14px">100</span> подписчикам</div>
- <div class=chip style="margin-top:22px">наш курс «АЛИФБА»</div>
- <div class=t style="margin-top:34px;font-size:38px;color:#D3DBD9">Начните этот Рамадан <b style="color:#fff">с Кораном!</b></div>""",True),
-page(2,"cream","""
- <div class=h style="font-size:78px">Знакомо<br><span class=o>это чувство?</span></div>
- <div class=bub>
-  <div>Давно хотели научиться читать Коран, но не знали, с чего начать?</div>
-  <div>Не знаете арабских букв или пока не умеете соединять их в слова?</div>
- </div>
- <div class=news><svg width="44" height="44" viewBox="0 0 64 64"><path d="M32 4l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" fill="#F28A4A"/></svg>У нас для вас особенная новость!</div>"""),
-page(3,"green","""
+page(1,"green","""
  <div class=kick style="color:#F28A4A">В преддверии Рамадана</div>
  <div class=t style="font-size:40px;color:#D3DBD9">Global Tajweed дарит</div>
  <div class=big style="font-size:300px;margin-top:10px">100</div>
@@ -74,7 +61,7 @@ page(3,"green","""
  <div class=card style="margin-top:40px;display:flex;align-items:center;gap:28px;background:#F7F3EC;color:#1F2B28">
   <div style="flex:none;width:150px;border-radius:20px;overflow:hidden;text-align:center;background:#fff"><div style="background:#E8742F;color:#fff;font-weight:800;font-size:20px;letter-spacing:3px;padding:6px 0">ДОСТУП</div><div style="font-family:Oswald;font-size:76px;line-height:1.1;color:#1F2B28">7</div><div style="font-weight:800;font-size:20px;letter-spacing:3px;padding-bottom:8px">ДНЕЙ</div></div>
   <div>Каждая участница получит <b>бесплатный доступ</b> к обучению <b class=o>на 7 дней!</b></div></div>""",True),
-page(4,"cream","""
+page(2,"cream","""
  <div class=kick>Что вас ждёт?</div>
  <div class=h style="font-size:76px">За время обучения <span class=o>вы</span></div>
  <div class=grid>
@@ -83,7 +70,7 @@ page(4,"cream","""
   <div class=tile><div class=ex><span>أَبْ</span><i>أَتْ</i></div><p>Познакомитесь с махраджами и сифатами букв</p></div>
   <div class=tile><div class=ex><i>كَتَبَ</i></div><p>Научитесь читать первые слоги и слова</p></div>
  </div>"""),
-page(5,"green",f"""
+page(3,"green",f"""
  <div class=h style="font-size:84px">Для вас, <span class=o>если вы</span></div>
  <div class=chk>
   <div>{CHK}Ещё не знаете арабских букв</div>
@@ -91,7 +78,7 @@ page(5,"green",f"""
   <div>{CHK}Хотите освоить чтение Корана с самого начала</div>
  </div>
  <div class=note>Начать можно <b>с любого уровня</b> — даже если сейчас вы совершенно не знакомы с арабским алфавитом.</div>""",True),
-page(6,"cream","""
+page(4,"cream","""
  <div class=stats><div><b>100</b><span>мест</span></div><div><b>7</b><span>дней доступа</span></div><div><b>1</b><span>шаг к Корану</span></div></div>
  <div class=h style="font-size:66px;margin-top:44px">Чтобы получить<br><span class=o>доступ к курсу</span></div>
  <div class=steps><div><em>1</em>Подпишитесь на страницу</div><div><em>2</em>Напишите в комментариях слово</div></div>
