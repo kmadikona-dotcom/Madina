@@ -30,7 +30,7 @@ body{font-family:Montserrat,sans-serif;position:relative;background:var(--bg);co
 N=11
 def page(i,theme,body,extra=""):
     return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class="{theme}{" onph" if "class=bg" in extra else ""}">{extra}
-<div class=badge><i>GT</i>global_tajweed</div><div class=pg>{i:02d}/{N:02d}</div>
+<div class=badge><img src="{I}logo.png" style="width:76px;height:76px;border-radius:50%;border:3px solid #fff">global_tajweed</div><div class=pg>{i:02d}/{N:02d}</div>
 {body}<div class=foot>ИТОГИ 2026 · GLOBAL TAJWEED</div></body></html>"""
 def ph(n,w,h,st="",pos="center"): return f'<div class=ph style="width:{w}px;height:{h}px;{st}"><img src="{I}{n}.png" style="object-position:{pos}"></div>'
 BG=lambda n,pos="center": f'<div class=bg><img src="{I}{n}.png" style="object-position:{pos}"></div>'
