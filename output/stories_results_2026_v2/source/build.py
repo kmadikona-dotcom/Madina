@@ -39,10 +39,10 @@ S=[
 page(1,"green",f"""
 <div class=wrap style="bottom:300px">
  <div class=k>Global Tajweed · итоги года</div>
- <div class=big style="font-size:330px;color:transparent;-webkit-text-stroke:6px #F28A4A;margin-top:10px">2026</div>
- <div class=h style="font-size:96px;color:#fff;margin-top:10px">Чего мы достигли<br><span class=o>вместе?</span></div>
+ <div class=big style="font-size:330px;color:transparent;-webkit-text-stroke:6px #F28A4A;margin-top:6px;font-size:250px">2026</div>
+ <div class=h style="font-size:84px;color:#fff;margin-top:10px">Чего мы достигли<br><span class=o>вместе?</span></div>
  <div class=pill style="background:#fff;color:#1F2B28;margin-top:40px;align-self:flex-start">Смотрите дальше →</div>
-</div>""",BG("001-006")+'<div class=shade style="background:linear-gradient(180deg,rgba(31,43,40,.35) 0%,rgba(31,43,40,0) 30%,rgba(47,67,62,.85) 58%,#3F5A53 100%)"></div>'),
+</div>""",f'<div class=bg><img src="{I}001-006.png" style="position:absolute;top:-240px;left:0;width:1080px;height:1800px"></div>'+'<div class=shade style="background:linear-gradient(180deg,rgba(31,43,40,.4) 0px,rgba(31,43,40,0) 300px,rgba(31,43,40,0) 820px,#3F5A53 1060px,#3F5A53 100%)"></div>'),
 # 2 five years — ring
 page(2,"cream",f"""
 <div class=wrap style="top:330px;bottom:300px;align-items:center;justify-content:center;text-align:center">
@@ -144,7 +144,7 @@ page(11,"cream",f"""
   <div class=big style="font-size:300px;color:#F28A4A">100</div><div class=h style="font-size:56px">мест</div>
 </div>
  <div class=h style="font-size:60px;margin-top:40px">на онлайн-курс <span class=o>«АлифБа»</span></div>
- <div class=t style="margin-top:30px;font-size:38px">1. Подпишитесь на нашу страницу<br>2. Напишите в комментариях слово</div>
+ <div class=t style="margin-top:30px;font-size:38px">1. Подпишитесь на нашу страницу<br>2. Напишите нам в директ слово</div>
  <div style="margin-top:30px;background:#E8742F;color:#fff;font-family:Oswald;font-weight:700;font-size:84px;letter-spacing:4px;border-radius:30px;padding:16px 70px;box-shadow:0 16px 34px rgba(232,116,47,.35)">АЛИФБА</div>
 </div>"""),
 ]
