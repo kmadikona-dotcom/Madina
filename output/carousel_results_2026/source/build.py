@@ -122,7 +122,7 @@ page(10,"cream",f"""
  <div style="font-family:Amiri;font-weight:700;font-size:58px;color:#E8742F;margin-top:24px;direction:rtl">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div>
  <div style="font-family:Lora;font-style:italic;font-weight:600;font-size:38px;color:#4F6F67;margin-top:14px;line-height:1.35">Да примет Аллах от нас и от вас!<br>Пусть Он сделает наши знания полезными<br>и дарует в них баракат. Амин</div>"""),
 page(11,"green","""
- <div class=h style="font-size:64px">Встретьте 2027 год<br><span class=o>с Кораном</span></div>
+ <div style="font-family:Lora;font-style:italic;font-weight:500;font-size:58px;color:#fff;line-height:1.25">Встретьте 2027 год<br>с Кораном</div>
  <div class=t style="color:#D3DBD9;margin-top:24px">В честь Рамадана Global Tajweed дарит</div>
  <div class=big style="font-size:210px;margin-top:0">100</div>
  <div class=h style="font-size:64px;margin-top:10px">мест на онлайн-курс<br><span class=o>«АлифБа»</span></div>
