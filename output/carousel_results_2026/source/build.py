@@ -8,7 +8,7 @@ CSS+="""
 .ph img{width:100%;height:100%;object-fit:cover;display:block}
 .big{font-family:Oswald;font-weight:700;line-height:.95;color:#E8742F}
 .green .big{color:#F28A4A}
-.unit{font-weight:800;font-size:30px;letter-spacing:5px;text-transform:uppercase}
+.unit{font-weight:800;font-size:32px;letter-spacing:5px;text-transform:uppercase}
 .row{display:flex;gap:24px;align-items:stretch}
 .ic{display:flex;align-items:center;gap:26px;text-align:left;font-weight:700;font-size:36px;line-height:1.3}
 .ic b.n{flex:none;width:96px;height:96px;border-radius:50%;background:#4F6F67;color:#fff;font-family:Oswald;font-size:50px;display:flex;align-items:center;justify-content:center}
@@ -16,12 +16,17 @@ CSS+="""
 .stat{flex:1;background:#fff;border-radius:30px;padding:30px 26px;text-align:left;color:#1F2B28;box-shadow:0 12px 30px rgba(31,43,40,.08)}
 .green .stat{background:#F7F3EC}
 .stat .big{font-size:110px}
-.stat p{font-weight:600;font-size:28px;line-height:1.35;margin-top:10px}
+.stat p{font-weight:600;font-size:32px;line-height:1.35;margin-top:10px}
 .bk{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.08);border-radius:26px;padding:12px 24px 12px 12px;text-align:left}
 .bk img{flex:none;width:100px;height:100px;border-radius:18px;object-fit:cover}
 .bk em{flex:none;font-style:normal;font-family:Oswald;font-size:46px;color:#F28A4A;width:60px}
-.bk b{display:block;font-weight:800;font-size:31px;color:#fff}
-.bk span{display:block;font-weight:600;font-size:24px;color:#D3DBD9;margin-top:4px;line-height:1.3}
+.bk b{display:block;font-weight:800;font-size:33px;color:#fff}
+.bk span{display:block;font-weight:600;font-size:27px;color:#D3DBD9;margin-top:4px;line-height:1.3}
+.chip{display:inline-block;background:#E8742F;color:#fff;font-family:Oswald;font-weight:700;border-radius:50px}
+.ar{flex:none;width:170px;height:170px;border-radius:50%;background:#4F6F67;color:#fff;font-family:Amiri;font-weight:700;font-size:58px;display:flex;align-items:center;justify-content:center;direction:rtl}
+.ring{width:440px;height:440px;border-radius:50%;border:14px solid #E8742F;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:44px 0;box-shadow:0 18px 40px rgba(31,43,40,.1)}
+.tl{flex:1;background:#4F6F67;color:#fff;border-radius:28px;padding:30px 18px;font-weight:800;font-size:30px;line-height:1.25;display:flex;flex-direction:column;align-items:center;gap:16px;hyphens:manual}
+.tl i{width:76px;height:76px;border-radius:50%;background:#F28A4A;display:flex;align-items:center;justify-content:center}
 .dep{display:flex;align-items:center;gap:22px;background:#fff;border-radius:24px;padding:22px 30px;font-weight:800;font-size:32px;text-align:left;box-shadow:0 10px 24px rgba(31,43,40,.07)}
 .dep i{flex:none;width:64px;height:64px;border-radius:50%;background:#4F6F67;display:flex;align-items:center;justify-content:center}
 """
@@ -39,14 +44,19 @@ ICO={"t":'<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="9" cy="8" 
 "l":'<svg width="36" height="36" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1" fill="#fff"/><path d="M14 9h4l4 4v3h-8z" fill="#fff"/><circle cx="6" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/><circle cx="18" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/></svg>'}
 S=[
 page(1,"green",f"""
- <div class=kick style="color:#F28A4A;font-size:28px">Global Tajweed · 2026</div>
- {ph("001-006",500,660,"border:6px solid #F28A4A;transform:rotate(-2deg)")}
- <div class=h style="font-size:110px;margin-top:40px">Итоги <span class=o>2026</span> года</div>""",True),
+ <div class=row style="gap:18px;align-items:flex-end">{ph("003-034",250,330,"transform:rotate(-4deg)")}{ph("001-006",300,400,"border:6px solid #F28A4A;z-index:2")}{ph("004-051",250,330,"transform:rotate(4deg)")}</div>
+ <div class=kick style="color:#F28A4A;font-size:30px;margin-top:50px">Global Tajweed · итоги года</div>
+ <div class=h style="font-size:92px">Чего мы достигли<br><span class=o>вместе в 2026?</span></div>
+ <div class=row style="margin-top:36px;gap:16px">
+  <div class=chip style="font-size:40px;padding:10px 28px">12 000 книг</div>
+  <div class=chip style="font-size:40px;padding:10px 28px;background:#F7F3EC;color:#1F2B28">1 000 учеников</div>
+ </div>
+ <div class=t style="margin-top:30px;font-size:32px;color:#D3DBD9">Листайте, чтобы узнать →</div>""",True),
 page(2,"cream",f"""
  <div class=kick>Global Tajweed</div>
  <div class=h style="font-size:72px"><span class=big style="font-size:200px;vertical-align:-30px">5 лет</span><br>на пути знаний</div>
  <div style="display:flex;flex-direction:column;gap:22px;width:860px;margin-top:44px">
-  <div class=ic><b class=n>5</b>Издано 5 книг</div>
+  <div class=ic><b class=n>1</b>Издано 5 книг</div>
   <div class=ic><b class=n>2</b>Разработано 2 углублённых курса</div>
   <div class=ic><b class=n>3</b>Три направления: Коран, сира, арабский язык</div>
  </div>
@@ -62,21 +72,21 @@ page(4,"cream",f"""
  <div style="display:flex;align-items:center;gap:30px;margin-top:44px;width:880px;text-align:left">
   <div><div class=big style="font-size:150px">≈300</div><div class=unit>книг</div></div>
   <div><div class=h style="font-size:46px">Наш общий вклад<br><span class=o>в образование</span></div>
-  <div class=t style="font-size:30px;margin-top:12px">Книги, подаренные медресе, мечетям и детским домам. В этом благом деле участвовали и наши читатели.</div></div>
+  <div class=t style="font-size:33px;margin-top:12px">Книги, подаренные медресе, мечетям и детским домам. В этом благом деле участвовали и наши читатели.</div></div>
  </div>"""),
 page(5,"green",f"""
  <div class=h style="font-size:96px">Учимся <span class=o>вместе</span></div>
- {ph("006-064",880,470,"margin-top:40px")}
+ <div class=row style="gap:22px;margin-top:40px">{ph("006-067",430,480)}{ph("007-072",430,480,"background:#fff")}</div>
  <div class=row style="width:880px;margin-top:30px">
   <div class=stat><div class=big>≈1 000</div><div class=unit>учеников</div><p>изучают с нами таджвид и арабский язык</p></div>
   <div class=stat><div class=big>≈200</div><div class=unit>уроков</div><p>проведено за год в наших открытых чатах</p></div>
  </div>""",True),
 page(6,"cream",f"""
  <div class=kick>Наши курсы</div>
- <div class=h style="font-size:84px">Растём <span class=o>и развиваемся</span></div>
- <div class=row style="width:900px;margin-top:44px;gap:22px">
-  <div class=stat style="padding:0;overflow:hidden">{ph("008-084",439,300,"border-radius:0;box-shadow:none")}<div style="padding:26px 28px 30px"><div class=unit style="color:#E8742F">Курс таджвида</div><div class=big style="font-size:80px;margin-top:8px">3 года</div><p>Уже три года обучаем учеников и постоянно совершенствуем методику.</p></div></div>
-  <div class=stat style="padding:0;overflow:hidden">{ph("009-089",439,300,"border-radius:0;box-shadow:none")}<div style="padding:26px 28px 30px"><div class=unit style="color:#E8742F">Арабский язык</div><div class=big style="font-size:80px;margin-top:8px">до B1</div><p>Методисты совершенствуют программу. Наша цель — качественный, востребованный курс.</p></div></div>
+ <div class=h style="font-size:76px">Растём <span class=o>и развиваемся</span></div>
+ <div style="display:flex;flex-direction:column;gap:22px;width:920px;margin-top:40px">
+  <div class=stat style="display:flex;align-items:center;gap:30px;padding:30px 34px"><div class=ar>تَجْوِيد</div><div><div class=unit style="color:#E8742F">Курс таджвида</div><div class=big style="font-size:84px;margin-top:6px">3 года</div><p>Уже три года обучаем учеников и постоянно совершенствуем методику.</p></div></div>
+  <div class=stat style="display:flex;align-items:center;gap:30px;padding:30px 34px"><div class=ar>عَرَبِيّ</div><div><div class=unit style="color:#E8742F">Курс арабского языка</div><div class=big style="font-size:84px;margin-top:6px">до B1</div><p>Методисты совершенствуют программу. Наша цель — качественный, востребованный курс.</p></div></div>
  </div>"""),
 page(7,"green",f"""
  <div class=row style="gap:22px">{ph("010-103",420,500)}{ph("011-108",420,500)}</div>
@@ -84,15 +94,15 @@ page(7,"green",f"""
  <div class=row style="width:880px;margin-top:30px">
   <div class=stat style="text-align:center"><div class=big style="font-size:90px">1</div><p>офлайн-встреча с читателями</p></div>
   <div class=stat style="text-align:center"><div class=big style="font-size:90px">3</div><p>специальные ярмарки</p></div>
-  <div class=stat style="text-align:center"><div class=big style="font-size:90px">VR</div><p>обновили видеоролики и повысили качество</p></div>
+  <div class=stat style="text-align:center"><div class=big style="font-size:90px">VR</div><p>обновили видеоролики</p></div>
  </div>""",True),
 page(8,"cream",f"""
- <div class=kick>Наша команда выросла</div>
- <div class=card style="width:880px;text-align:center;padding:50px 40px"><div class=big style="font-size:220px;color:#F28A4A">≈20</div><div class=unit style="color:#fff;margin-top:10px">преподавателей</div></div>
- <div style="display:flex;flex-direction:column;gap:18px;width:880px;margin-top:30px">
-  <div class=dep><i>{ICO['t']}</i>Преподавательский состав</div>
-  <div class=dep><i>{ICO['m']}</i>Отделы маркетинга и продаж</div>
-  <div class=dep><i>{ICO['l']}</i>Отдел логистики</div>
+ <div class=h style="font-size:92px">Наша команда<br><span class=o>выросла</span></div>
+ <div class=ring><div class=big style="font-size:170px">≈20</div><div class=unit>преподавателей</div></div>
+ <div class=row style="width:920px;gap:20px">
+  <div class=tl><i>{ICO['t']}</i>Преподава&shy;тельский состав</div>
+  <div class=tl><i>{ICO['m']}</i>Маркетинг и продажи</div>
+  <div class=tl><i>{ICO['l']}</i>Отдел логистики</div>
  </div>"""),
 page(9,"green",f"""
  <div class=h style="font-size:72px">Пять книг —<br><span class=o>пять историй</span></div>
