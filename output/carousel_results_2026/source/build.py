@@ -61,7 +61,7 @@ page(2,"cream",f"""
  <div style="display:flex;flex-direction:column;gap:22px;width:860px;margin-top:44px">
   <div class=ic><b class=n>1</b>Издано 5 книг</div>
   <div class=ic><b class=n>2</b>Разработано 2 углублённых курса</div>
-  <div class=ic><b class=n>3</b>Три направления: Коран, сира, арабский язык</div>
+  <div class=ic><b class=n>3</b>Развиваемся в 3 направлениях: Коран, сира и арабский язык</div>
  </div>
  <div class=row style="margin-top:44px;gap:16px">{''.join(ph(n,160,160) for n in ["002-017","002-020","002-023","002-026","002-029"])}</div>"""),
 page(3,"green",f"""
