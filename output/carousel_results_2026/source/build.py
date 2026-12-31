@@ -1,0 +1,112 @@
+import pathlib
+D=pathlib.Path(__file__).parent
+I="file://"+str(D/"img")+"/"
+base=(D/"../carousel/build.py").read_text()
+CSS=base.split('CSS="""',1)[1].split('"""\nN=6',1)[0]
+CSS+="""
+.ph{border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(31,43,40,.18)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.big{font-family:Oswald;font-weight:700;line-height:.95;color:#E8742F}
+.green .big{color:#F28A4A}
+.unit{font-weight:800;font-size:30px;letter-spacing:5px;text-transform:uppercase}
+.row{display:flex;gap:24px;align-items:stretch}
+.ic{display:flex;align-items:center;gap:26px;text-align:left;font-weight:700;font-size:36px;line-height:1.3}
+.ic b.n{flex:none;width:96px;height:96px;border-radius:50%;background:#4F6F67;color:#fff;font-family:Oswald;font-size:50px;display:flex;align-items:center;justify-content:center}
+.green .ic b.n{background:#F28A4A}
+.stat{flex:1;background:#fff;border-radius:30px;padding:30px 26px;text-align:left;color:#1F2B28;box-shadow:0 12px 30px rgba(31,43,40,.08)}
+.green .stat{background:#F7F3EC}
+.stat .big{font-size:110px}
+.stat p{font-weight:600;font-size:28px;line-height:1.35;margin-top:10px}
+.bk{display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.08);border-radius:26px;padding:12px 24px 12px 12px;text-align:left}
+.bk img{flex:none;width:100px;height:100px;border-radius:18px;object-fit:cover}
+.bk em{flex:none;font-style:normal;font-family:Oswald;font-size:46px;color:#F28A4A;width:60px}
+.bk b{display:block;font-weight:800;font-size:31px;color:#fff}
+.bk span{display:block;font-weight:600;font-size:24px;color:#D3DBD9;margin-top:4px;line-height:1.3}
+.dep{display:flex;align-items:center;gap:22px;background:#fff;border-radius:24px;padding:22px 30px;font-weight:800;font-size:32px;text-align:left;box-shadow:0 10px 24px rgba(31,43,40,.07)}
+.dep i{flex:none;width:64px;height:64px;border-radius:50%;background:#4F6F67;display:flex;align-items:center;justify-content:center}
+"""
+N=10
+def page(i,theme,body,moon=False):
+    dots="".join(f"<b class={'on' if k==i else ''}></b>" for k in range(1,N+1))
+    return f"""<!DOCTYPE html><html><head><meta charset=utf-8><style>{CSS}</style></head><body class={theme}>{'<div class=moon></div>' if moon else ''}
+<div class=top><i></i><span class=badge>@global_tajweed ✓</span><i></i></div>
+<div class=num>{i:02d} / {N}</div>
+<div class=wrap>{body}</div>
+<div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
+def ph(n,w,h,extra=""): return f'<div class=ph style="width:{w}px;height:{h}px;{extra}"><img src="{I}{n}.png"></div>'
+ICO={"t":'<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#fff"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6z" fill="#fff"/><rect x="15" y="4" width="7" height="6" rx="1" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
+"m":'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 10v4h3l7 4V6L6 10z" fill="#fff"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
+"l":'<svg width="36" height="36" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1" fill="#fff"/><path d="M14 9h4l4 4v3h-8z" fill="#fff"/><circle cx="6" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/><circle cx="18" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/></svg>'}
+S=[
+page(1,"green",f"""
+ <div class=kick style="color:#F28A4A;font-size:28px">Global Tajweed · 2026</div>
+ {ph("001-006",500,660,"border:6px solid #F28A4A;transform:rotate(-2deg)")}
+ <div class=h style="font-size:110px;margin-top:40px">Итоги <span class=o>2026</span> года</div>""",True),
+page(2,"cream",f"""
+ <div class=kick>Global Tajweed</div>
+ <div class=h style="font-size:72px"><span class=big style="font-size:200px;vertical-align:-30px">5 лет</span><br>на пути знаний</div>
+ <div style="display:flex;flex-direction:column;gap:22px;width:860px;margin-top:44px">
+  <div class=ic><b class=n>5</b>Издано 5 книг</div>
+  <div class=ic><b class=n>2</b>Разработано 2 углублённых курса</div>
+  <div class=ic><b class=n>3</b>Три направления: Коран, сира, арабский язык</div>
+ </div>
+ <div class=row style="margin-top:44px;gap:16px">{''.join(ph(n,160,160) for n in ["002-017","002-020","002-023","002-026","002-029"])}</div>"""),
+page(3,"green",f"""
+ <div class=kick style="color:#F28A4A">Наши книги нашли своих читателей</div>
+ <div class=big style="font-size:210px">≈12 000</div>
+ <div class=unit style="margin-top:6px">экземпляров</div>
+ <div class=t style="color:#D3DBD9;margin-top:14px;font-size:34px">книг получили читатели за этот год</div>
+ <div class=row style="margin-top:46px;gap:18px">{''.join(ph(n,210,250) for n in ["004-042","004-045","004-048","004-051"])}</div>""",True),
+page(4,"cream",f"""
+ <div class=row style="gap:22px">{ph("005-056",420,520)}{ph("005-059",420,520)}</div>
+ <div style="display:flex;align-items:center;gap:30px;margin-top:44px;width:880px;text-align:left">
+  <div><div class=big style="font-size:150px">≈300</div><div class=unit>книг</div></div>
+  <div><div class=h style="font-size:46px">Наш общий вклад<br><span class=o>в образование</span></div>
+  <div class=t style="font-size:30px;margin-top:12px">Книги, подаренные медресе, мечетям и детским домам. В этом благом деле участвовали и наши читатели.</div></div>
+ </div>"""),
+page(5,"green",f"""
+ <div class=h style="font-size:96px">Учимся <span class=o>вместе</span></div>
+ {ph("006-064",880,470,"margin-top:40px")}
+ <div class=row style="width:880px;margin-top:30px">
+  <div class=stat><div class=big>≈1 000</div><div class=unit>учеников</div><p>изучают с нами таджвид и арабский язык</p></div>
+  <div class=stat><div class=big>≈200</div><div class=unit>уроков</div><p>проведено за год в наших открытых чатах</p></div>
+ </div>""",True),
+page(6,"cream",f"""
+ <div class=kick>Наши курсы</div>
+ <div class=h style="font-size:84px">Растём <span class=o>и развиваемся</span></div>
+ <div class=row style="width:900px;margin-top:44px;gap:22px">
+  <div class=stat style="padding:0;overflow:hidden">{ph("008-084",439,300,"border-radius:0;box-shadow:none")}<div style="padding:26px 28px 30px"><div class=unit style="color:#E8742F">Курс таджвида</div><div class=big style="font-size:80px;margin-top:8px">3 года</div><p>Уже три года обучаем учеников и постоянно совершенствуем методику.</p></div></div>
+  <div class=stat style="padding:0;overflow:hidden">{ph("009-089",439,300,"border-radius:0;box-shadow:none")}<div style="padding:26px 28px 30px"><div class=unit style="color:#E8742F">Арабский язык</div><div class=big style="font-size:80px;margin-top:8px">до B1</div><p>Методисты совершенствуют программу. Наша цель — качественный, востребованный курс.</p></div></div>
+ </div>"""),
+page(7,"green",f"""
+ <div class=row style="gap:22px">{ph("010-103",420,500)}{ph("011-108",420,500)}</div>
+ <div class=h style="font-size:66px;margin-top:40px">Встречи <span class=o>и технологии</span></div>
+ <div class=row style="width:880px;margin-top:30px">
+  <div class=stat style="text-align:center"><div class=big style="font-size:90px">1</div><p>офлайн-встреча с читателями</p></div>
+  <div class=stat style="text-align:center"><div class=big style="font-size:90px">3</div><p>специальные ярмарки</p></div>
+  <div class=stat style="text-align:center"><div class=big style="font-size:90px">VR</div><p>обновили видеоролики и повысили качество</p></div>
+ </div>""",True),
+page(8,"cream",f"""
+ <div class=kick>Наша команда выросла</div>
+ <div class=card style="width:880px;text-align:center;padding:50px 40px"><div class=big style="font-size:220px;color:#F28A4A">≈20</div><div class=unit style="color:#fff;margin-top:10px">преподавателей</div></div>
+ <div style="display:flex;flex-direction:column;gap:18px;width:880px;margin-top:30px">
+  <div class=dep><i>{ICO['t']}</i>Преподавательский состав</div>
+  <div class=dep><i>{ICO['m']}</i>Отделы маркетинга и продаж</div>
+  <div class=dep><i>{ICO['l']}</i>Отдел логистики</div>
+ </div>"""),
+page(9,"green",f"""
+ <div class=h style="font-size:72px">Пять книг —<br><span class=o>пять историй</span></div>
+ <div style="display:flex;flex-direction:column;gap:12px;width:900px;margin-top:28px">
+  <div class=bk><img src="{I}014-154.png"><em>01</em><div><b>Арабский язык: Мединский курс</b><span>Шейх Абдуррахим · наш первый изданный комплект</span></div></div>
+  <div class=bk><img src="{I}015-159.png"><em>02</em><div><b>Иллюстрированный таджвид</b><span>Шейх Айман Рушди Сувейд · 10 000 экземпляров за год, второй тираж — 4 000</span></div></div>
+  <div class=bk><img src="{I}016-173.png"><em>03</em><div><b>Комплект «Джуз Амма»</b><span>Шейх Осман Таха · учебник и рабочая тетрадь</span></div></div>
+  <div class=bk><img src="{I}017-178.png"><em>04</em><div><b>Детский таджвид</b><span>Комплект, который пробуждает у детей интерес к Корану</span></div></div>
+  <div class=bk><img src="{I}018-186.png"><em>05</em><div><b>Красивое чтение Корана</b><span>Важная новинка года · на казахском и русском</span></div></div>
+ </div>""",True),
+page(10,"cream",f"""
+ <div class=row style="gap:22px">{ph("014-151",420,520)}{ph("015-162",420,520)}</div>
+ <div class=h style="font-size:84px;margin-top:44px">Это наше<br><span class=o>общее достижение!</span></div>
+ <div class=t style="margin-top:22px;font-size:34px">Благодарим каждого читателя, ученика и преподавателя.</div>
+ <div style="font-family:Lora;font-style:italic;font-weight:600;font-size:38px;color:#4F6F67;margin-top:18px;line-height:1.35">Пусть Аллах примет наш труд<br>и сделает наши знания полезными!</div>"""),
+]
+for i,h in enumerate(S,1): (D/f"c{i}.html").write_text(h,encoding="utf-8")
