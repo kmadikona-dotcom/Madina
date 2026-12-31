@@ -83,15 +83,13 @@ page(5,"green",f"""
 </div>"""),
 # 6 courses — two tall color blocks
 page(6,"cream",f"""
-<div class=wrap style="top:310px;bottom:290px;gap:30px">
- <div class=k>Наши курсы</div>
- <div class=h style="font-size:100px;margin-top:-10px">Растём<br><span class=o>и развиваемся</span></div>
- <div style="position:relative;background:#4F6F67;color:#fff;border-radius:40px;padding:50px 50px;overflow:hidden">
+<div class=wrap style="top:310px;bottom:290px;gap:40px;justify-content:center">
+ <div style="position:relative;background:#4F6F67;color:#fff;border-radius:40px;padding:80px 56px;overflow:hidden">
   <div style="position:absolute;right:-20px;top:-30px;font-family:Amiri;font-weight:700;font-size:230px;color:#65817A;direction:rtl">تجويد</div>
-  <div style="position:relative"><div class=k style="color:#F28A4A">Курс таджвида</div><div class=big style="font-size:150px;color:#fff;margin-top:10px">3 года</div><div class=t style="margin-top:14px">обучаем учеников и постоянно совершенствуем методику</div></div></div>
- <div style="position:relative;background:#E8742F;color:#fff;border-radius:40px;padding:50px 50px;overflow:hidden">
+  <div style="position:relative"><div class=k style="color:#F28A4A">Курс таджвида</div><div class=big style="font-size:190px;color:#fff;margin-top:14px">3 года</div><div class=t style="margin-top:14px">обучаем учеников и постоянно совершенствуем методику</div></div></div>
+ <div style="position:relative;background:#E8742F;color:#fff;border-radius:40px;padding:80px 56px;overflow:hidden">
   <div style="position:absolute;right:-20px;top:-30px;font-family:Amiri;font-weight:700;font-size:230px;color:#F0935A;direction:rtl">عربي</div>
-  <div style="position:relative"><div class=k style="color:#fff">Курс арабского языка</div><div class=big style="font-size:150px;color:#fff;margin-top:10px">до B1</div><div class=t style="margin-top:14px">методисты совершенствуют программу, чтобы курс стал по-настоящему востребованным</div></div></div>
+  <div style="position:relative"><div class=k style="color:#fff">Курс арабского языка</div><div class=big style="font-size:190px;color:#fff;margin-top:14px">до B1</div><div class=t style="margin-top:14px">методисты совершенствуют программу, чтобы курс стал по-настоящему востребованным</div></div></div>
 </div>"""),
 # 7 meetings — polaroids
 page(7,"green",f"""
