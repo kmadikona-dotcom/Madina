@@ -41,7 +41,7 @@ def page(i,theme,body,moon=False):
 <div class=num>{i:02d} / {N}</div>
 <div class=wrap>{body}</div>
 <div class=foot><div class=dots>{dots}</div><div class=brand>GLOBAL TAJWEED</div></div></body></html>"""
-def ph(n,w,h,extra=""): return f'<div class=ph style="width:{w}px;height:{h}px;{extra}"><img src="{I}{n}.png"></div>'
+def ph(n,w,h,extra="",pos="center"): return f'<div class=ph style="width:{w}px;height:{h}px;{extra}"><img src="{I}{n}.png" style="object-position:{pos}"></div>'
 ICO={"t":'<svg width="34" height="34" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" fill="#fff"/><path d="M2 20c0-4 3-6 7-6s7 2 7 6z" fill="#fff"/><rect x="15" y="4" width="7" height="6" rx="1" fill="none" stroke="#fff" stroke-width="1.8"/></svg>',
 "m":'<svg width="34" height="34" viewBox="0 0 24 24"><path d="M3 10v4h3l7 4V6L6 10z" fill="#fff"/><path d="M16 9c1.5 1.5 1.5 4.5 0 6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
 "l":'<svg width="36" height="36" viewBox="0 0 24 24"><rect x="1" y="6" width="13" height="10" rx="1" fill="#fff"/><path d="M14 9h4l4 4v3h-8z" fill="#fff"/><circle cx="6" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/><circle cx="18" cy="18" r="2.2" fill="#4F6F67" stroke="#fff" stroke-width="1.6"/></svg>'}
@@ -117,13 +117,12 @@ page(9,"green",f"""
   <div class=bk><img src="{I}018-186.png"><em>05</em><div><b>Украшение чтения Корана</b><span>Важная новинка года · на казахском и русском</span></div></div>
  </div>""",True),
 page(10,"cream",f"""
- <div class=row style="gap:22px">{ph("014-151",400,460)}{ph("015-162",400,460)}</div>
+ <div class=row style="gap:22px">{ph("014-151",400,460,"","center top")}{ph("015-162",400,460)}</div>
  <div class=h style="font-size:80px;margin-top:36px">Это наше<br><span class=o>общее достижение!</span></div>
  <div style="font-family:Amiri;font-weight:700;font-size:58px;color:#E8742F;margin-top:24px;direction:rtl">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ</div>
  <div style="font-family:Lora;font-style:italic;font-weight:600;font-size:38px;color:#4F6F67;margin-top:14px;line-height:1.35">Да примет Аллах от нас и от вас!<br>Пусть Он сделает наши знания полезными<br>и дарует в них баракат. Амин</div>"""),
 page(11,"green","""
- <div style="font-family:Lora;font-style:italic;font-weight:500;font-size:58px;color:#fff;line-height:1.25">Встретьте 2027 год<br>с Кораном</div>
- <div class=t style="color:#D3DBD9;margin-top:24px">В честь Рамадана Global Tajweed дарит</div>
+  <div class=t style="color:#D3DBD9;font-size:40px">В честь Рамадана Global Tajweed дарит</div>
  <div class=big style="font-size:210px;margin-top:0">100</div>
  <div class=h style="font-size:64px;margin-top:10px">мест на онлайн-курс<br><span class=o>«АлифБа»</span></div>
  
