@@ -65,7 +65,7 @@ page(3,"green",f"""
  <div class=kick style="color:#F28A4A">Наши книги нашли своих читателей</div>
  <div class=big style="font-size:210px">≈12 000</div>
  <div class=unit style="margin-top:6px">экземпляров</div>
- <div class=t style="color:#D3DBD9;margin-top:14px;font-size:34px">книг получили читатели за этот год</div>
+ <div class=t style="color:#D3DBD9;margin-top:14px;font-size:36px">книг продано за 2026 год</div>
  <div class=row style="margin-top:46px;gap:18px">{''.join(ph(n,210,250) for n in ["004-042","004-045","004-048","004-051"])}</div>""",True),
 page(4,"cream",f"""
  <div class=row style="gap:22px">{ph("005-056",420,520)}{ph("005-059",420,520)}</div>
@@ -76,7 +76,25 @@ page(4,"cream",f"""
  </div>"""),
 page(5,"green",f"""
  <div class=h style="font-size:96px">Учимся <span class=o>вместе</span></div>
- <div class=row style="gap:22px;margin-top:40px">{ph("006-067",430,480)}{ph("007-072",430,480,"background:#fff")}</div>
+ <div class=row style="gap:22px;margin-top:40px"><div class=ph style="width:430px;height:480px"><svg width="430" height="480" viewBox="0 0 430 480"><rect width="430" height="480" rx="30" fill="#F7F3EC"/>
+<circle cx="215" cy="210" r="150" fill="#E4EDE9"/>
+<rect x="70" y="110" width="290" height="190" rx="16" fill="#1F2B28"/><rect x="84" y="124" width="262" height="162" rx="8" fill="#fff"/>
+<text x="285" y="200" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="64" fill="#4F6F67">ا</text><text x="215" y="200" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="64" fill="#4F6F67">ب</text><text x="145" y="200" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="64" fill="#E8742F">ت</text>
+<rect x="110" y="232" width="210" height="14" rx="7" fill="#E8742F" opacity=".85"/><rect x="140" y="256" width="150" height="10" rx="5" fill="#D3CDC1"/>
+<path d="M40 300h350l-26 34H66z" fill="#65817A"/><rect x="180" y="304" width="70" height="8" rx="4" fill="#4F6F67"/>
+<circle cx="345" cy="120" r="38" fill="#E8742F"/><path d="M332 104v32l26-16z" fill="#fff"/>
+<path d="M70 380c0-40 30-60 60-60" stroke="#4F6F67" stroke-width="12" fill="none" stroke-linecap="round"/><rect x="52" y="372" width="30" height="46" rx="12" fill="#4F6F67"/>
+<rect x="120" y="390" width="190" height="22" rx="11" fill="#fff"/><rect x="120" y="424" width="130" height="22" rx="11" fill="#fff"/>
+<circle cx="360" cy="410" r="30" fill="#F28A4A"/><path d="M348 410l8 8 16-18" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div class=ph style="width:430px;height:480px"><svg width="430" height="480" viewBox="0 0 430 480"><rect width="430" height="480" rx="30" fill="#F7F3EC"/>
+<circle cx="215" cy="240" r="170" fill="#FDEBDD"/>
+<rect x="120" y="40" width="190" height="400" rx="30" fill="#1F2B28"/><rect x="132" y="62" width="166" height="356" rx="20" fill="#fff"/>
+<rect x="132" y="62" width="166" height="46" rx="20" fill="#4F6F67"/><circle cx="156" cy="85" r="12" fill="#F7F3EC"/><rect x="176" y="79" width="80" height="12" rx="6" fill="#F7F3EC"/>
+<rect x="146" y="124" width="120" height="44" rx="14" fill="#E4EDE9"/><rect x="156" y="138" width="90" height="8" rx="4" fill="#65817A"/><rect x="156" y="152" width="60" height="8" rx="4" fill="#65817A"/>
+<rect x="166" y="182" width="118" height="70" rx="14" fill="#E8742F"/><circle cx="198" cy="217" r="18" fill="#fff"/><path d="M193 207v20l16-10z" fill="#E8742F"/><rect x="224" y="206" width="48" height="8" rx="4" fill="#fff"/><rect x="224" y="220" width="34" height="8" rx="4" fill="#fff"/>
+<rect x="146" y="266" width="130" height="44" rx="14" fill="#E4EDE9"/><rect x="156" y="280" width="100" height="8" rx="4" fill="#65817A"/><rect x="156" y="294" width="70" height="8" rx="4" fill="#65817A"/>
+<rect x="176" y="324" width="108" height="44" rx="14" fill="#FDEBDD"/><text x="230" y="356" text-anchor="middle" font-family="Amiri" font-weight="700" font-size="30" fill="#E8742F">بِسْمِ</text>
+<circle cx="335" cy="110" r="40" fill="#4F6F67"/><path d="M318 100h34v22h-22l-12 10z" fill="#fff"/>
+<circle cx="90" cy="330" r="34" fill="#F28A4A"/><text x="90" y="342" text-anchor="middle" font-family="Oswald" font-weight="700" font-size="30" fill="#fff">200</text></svg></div></div>
  <div class=row style="width:880px;margin-top:30px">
   <div class=stat><div class=big>≈1 000</div><div class=unit>учеников</div><p>изучают с нами таджвид и арабский язык</p></div>
   <div class=stat><div class=big>≈200</div><div class=unit>уроков</div><p>проведено за год в наших открытых чатах</p></div>
