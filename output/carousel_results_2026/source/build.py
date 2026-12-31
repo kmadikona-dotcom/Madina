@@ -92,7 +92,7 @@ page(6,"cream",f"""
   <div class=stat style="display:flex;align-items:center;gap:30px;padding:30px 34px"><div class=ar>عَرَبِيّ</div><div><div class=unit style="color:#E8742F">Курс арабского языка</div><div class=big style="font-size:84px;margin-top:6px">до B1</div><p>Методисты совершенствуют программу. Наша цель — качественный, востребованный курс.</p></div></div>
  </div>"""),
 page(7,"green",f"""
- <div class=row style="gap:22px">{ph("010-100",420,500)}{ph("011-108",420,500)}</div>
+ <div class=row style="gap:22px">{ph("meet",420,500,"")}{ph("011-108",420,500)}</div>
  <div class=h style="font-size:66px;margin-top:40px">Встречи <span class=o>и технологии</span></div>
  <div class=row style="width:880px;margin-top:30px">
   <div class=stat style="text-align:center"><div class=big style="font-size:90px">1</div><p>офлайн-встреча с читателями</p></div>
